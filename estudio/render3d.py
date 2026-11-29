@@ -86,6 +86,16 @@ def efectos(ev, dur, sr=44100):
         elif e["tipo"] == "sello":  # (2026-11-28) sello de goma sobre papel: golpe grave + palmada de papel
             m = (t >= st) & (t < st + .35); tt = t[m] - st
             sig[m] += 1.0 * np.exp(-tt * 22) * np.sin(2 * np.pi * (95 + 80 * np.exp(-tt * 40)) * tt) + .55 * rng.standard_normal(m.sum()) * np.exp(-tt * 45)
+        elif e["tipo"] == "cascabel":  # (2026-11-29) cascabeles navideños: campanitas metálicas agudas que tintinean
+            L = e.get("d", .8)
+            for j, kk in enumerate(np.arange(st, st + L, .055)):
+                kk += (j * 31 % 5) * .006; m = (t >= kk) & (t < kk + .25); tt = t[m] - kk; f0 = 2600 + (j * 97 % 7) * 180
+                sig[m] += .09 * np.exp(-tt * 22) * (np.sin(2 * np.pi * f0 * tt) + .6 * np.sin(2 * np.pi * f0 * 2.76 * tt) + .3 * np.sin(2 * np.pi * f0 * 5.4 * tt)) * np.exp(-(kk - st) / L * 1.5)
+        elif e["tipo"] == "hojas":  # (2026-11-29) hojitas que se cierran: susurro corto (ruido filtrado que sube y baja) + fiu suave
+            L = .55; m = (t >= st) & (t < st + L); tt = t[m] - st; n = rng.standard_normal(m.sum()); y = np.zeros_like(n); acc = 0
+            for j in range(len(n)): acc += .45 * (n[j] - acc); y[j] = acc
+            hp = y - np.concatenate([[0], y[:-1]])
+            sig[m] += .9 * hp * np.sin(np.pi * tt / L) ** 2 * (1 + .5 * np.sin(2 * np.pi * 18 * tt)) + .12 * np.sin(2 * np.pi * (900 - 500 * tt / L) * tt) * np.sin(np.pi * tt / L)
         elif e["tipo"] == "teclas":
             for kk in np.arange(st, st + e.get("d", 1), .11):
                 m = (t >= kk) & (t < kk + .03); sig[m] += .35 * rng.standard_normal(m.sum()) * np.exp(-(t[m] - kk) * 200)
