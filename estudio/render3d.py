@@ -96,6 +96,14 @@ def efectos(ev, dur, sr=44100):
             for j in range(len(n)): acc += .45 * (n[j] - acc); y[j] = acc
             hp = y - np.concatenate([[0], y[:-1]])
             sig[m] += .9 * hp * np.sin(np.pi * tt / L) ** 2 * (1 + .5 * np.sin(2 * np.pi * 18 * tt)) + .12 * np.sin(2 * np.pi * (900 - 500 * tt / L) * tt) * np.sin(np.pi * tt / L)
+        elif e["tipo"] == "zumbido":  # (2026-11-30) dron: zumbido de hélices (armónicos ~190 Hz con vibrato) que entra y sale
+            L = e.get("d", 2.0); m = (t >= st) & (t < st + L); tt = t[m] - st; f = 190 + 6 * np.sin(2 * np.pi * 3.1 * tt); ph = 2 * np.pi * np.cumsum(f) / sr
+            env = np.minimum(1, tt / .4) * np.minimum(1, (L - tt) / .6); sig[m] += .07 * env * (np.sin(ph) + .6 * np.sin(2 * ph) + .45 * np.sin(3 * ph) + .3 * np.sin(4.02 * ph)) * (1 + .3 * np.sin(2 * np.pi * 23 * tt))
+        elif e["tipo"] == "ding":  # (2026-11-30) campana del ascensor: dos notas (agudo → grave) con cola larga
+            for kk, f0 in ((0, 1318.5), (.28, 1046.5)):
+                m = (t >= st + kk) & (t < st + kk + 1.2); tt = t[m] - st - kk; sig[m] += .22 * np.exp(-tt * 3.5) * (np.sin(2 * np.pi * f0 * tt) + .35 * np.sin(2 * np.pi * f0 * 2.01 * tt) + .15 * np.sin(2 * np.pi * f0 * 3 * tt))
+        elif e["tipo"] == "beep2":  # (2026-11-30) bip suave de cada piso del ascensor
+            m = (t >= st) & (t < st + .09); tt = t[m] - st; sig[m] += .12 * np.sin(2 * np.pi * 1500 * tt) * np.exp(-tt * 25)
         elif e["tipo"] == "teclas":
             for kk in np.arange(st, st + e.get("d", 1), .11):
                 m = (t >= kk) & (t < kk + .03); sig[m] += .35 * rng.standard_normal(m.sum()) * np.exp(-(t[m] - kk) * 200)
