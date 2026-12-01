@@ -1,0 +1,445 @@
+{
+ "formato": "v2",
+ "tipo": "promo",
+ "paleta": "lila",
+ "marca": true,
+ "resaltar": [
+  "miel",
+  "desodorante",
+  "aluminio",
+  "lavanda",
+  "citronela",
+  "abuela",
+  "Colombia",
+  "pagas"
+ ],
+ "scenes": [
+  {
+   "id": "b1",
+   "plantilla": "celular",
+   "text": "Mi abuela me escribió: ¿y esa miel que está en el baño? Era mi desodorante.",
+   "p": {
+    "pantalla": "chat",
+    "mensajes": [
+     [
+      "e",
+      "¿Y esa miel, mijo? 🍯"
+     ],
+     [
+      "c",
+      "¿Cuál miel? 😳"
+     ],
+     [
+      "e",
+      "La del baño 🤔"
+     ],
+     [
+      "c",
+      "¡Es mi desodorante!"
+     ]
+    ],
+    "contacto": "Abuela 💜"
+   }
+  },
+  {
+   "id": "b2",
+   "plantilla": "persona",
+   "text": "Y es que el frasco es de vidrio, de seis lados, con tapa dorada. Parece de panal.",
+   "p": {
+    "escenario": "habitacion",
+    "accion": "pensar",
+    "frasco": true,
+    "aroma": "lavanda",
+    "persona": {
+     "tono": 2,
+     "peinado": "moño",
+     "barba": false,
+     "ropa": "#2a9d8f",
+     "pelo": "#d9d6d0"
+    },
+    "sticker": "¿ES MIEL? 🍯",
+    "stickerY": 1380
+   }
+  },
+  {
+   "id": "b3",
+   "plantilla": "botones",
+   "text": "¿Miel o desodorante? Desodorante natural EcoVital, abuela. Ese no se come.",
+   "p": {
+    "frase": "¿Qué hay en el <b>frasco</b>?",
+    "a": "MIEL",
+    "b": "DESODORANTE",
+    "correcta": 1,
+    "resultado": "¡NO SE COME! 🙈",
+    "heroe": "frasco",
+    "aroma": "lavanda"
+   }
+  },
+  {
+   "id": "b4",
+   "plantilla": "lupa",
+   "text": "Le leí la etiqueta: se aplica sobre la piel limpia y seca, y no trae aluminio.",
+   "p": {
+    "titulo": "ECOVITAL · LAVANDA",
+    "lineas": [
+     "CÓMO SE USA:",
+     "Sobre piel limpia y seca",
+     "Aroma: lavanda y manzanilla",
+     "Sin aluminio ✓"
+    ],
+    "clave": 3,
+    "pie": "Frasco de vidrio · 60 g",
+    "sticker": "CERO ALUMINIO 🌿"
+   }
+  },
+  {
+   "id": "b5",
+   "plantilla": "versus",
+   "text": "El antitranspirante tapa el sudor con aluminio. Este desodorante te deja sudar y cuida el olor.",
+   "p": {
+    "a": "frasco",
+    "b": "aerosol",
+    "aromaA": "lavanda",
+    "etA": "Cuida el olor 🌿",
+    "etB": "Tapa el sudor"
+   }
+  },
+  {
+   "id": "b6",
+   "plantilla": "ingredientes",
+   "text": "Lo hay de lavanda con manzanilla, y de citronela con árbol de té.",
+   "p": {
+    "aroma": "lavanda",
+    "chips": [
+     "💜 Lavanda",
+     "🌼 Manzanilla",
+     "💚 Citronela",
+     "🌿 Árbol de té"
+    ]
+   }
+  },
+  {
+   "id": "b7",
+   "plantilla": "persona",
+   "text": "Lo olió, dijo que huele a su jardín, y ahora quiere uno de lavanda para ella.",
+   "p": {
+    "escenario": "baño",
+    "accion": "oler",
+    "frasco": true,
+    "aroma": "lavanda",
+    "persona": {
+     "tono": 2,
+     "peinado": "moño",
+     "barba": false,
+     "ropa": "#c77dff",
+     "pelo": "#d9d6d0"
+    },
+    "sticker": "HUELE A MI JARDÍN 🌸",
+    "stickerY": 1380
+   }
+  },
+  {
+   "id": "b8",
+   "plantilla": "teleferico",
+   "text": "Se lo mandamos hasta su casa en la montaña: a toda Colombia, y pagas cuando te llega a la puerta.",
+   "p": {
+    "aroma": "lavanda",
+    "lugar": "DONDE LA ABUELA",
+    "sticker": "PAGAS AL RECIBIR 💵",
+    "stickerY": 1480
+   }
+  },
+  {
+   "id": "b9",
+   "plantilla": "comentario",
+   "text": "Comenta lavanda o citronela, y etiqueta a quien lo confundiría con miel.",
+   "p": {
+    "heroe": "frasco2",
+    "palabra": "LAVANDA",
+    "encima": "¿Miel o <b>desodorante</b>? 👇"
+   }
+  }
+ ],
+ "durations": [
+  3.174,
+  4.025,
+  4.038,
+  3.958,
+  4.955,
+  3.042,
+  3.588,
+  4.357,
+  3.862
+ ],
+ "words": [
+  [
+   {
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "s": 0.2,
+    "e": 0.42
+   },
+   {
+    "s": 0.42,
+    "e": 0.54
+   },
+   {
+    "s": 0.54,
+    "e": 0.94
+   },
+   {
+    "s": 0.94,
+    "e": 1.14
+   },
+   {
+    "s": 1.14,
+    "e": 1.28
+   },
+   {
+    "s": 1.28,
+    "e": 1.5
+   },
+   {
+    "s": 1.5,
+    "e": 1.6
+   },
+   {
+    "s": 1.6,
+    "e": 1.72
+   },
+   {
+    "s": 1.72,
+    "e": 1.82
+   },
+   {
+    "s": 1.82,
+    "e": 1.88
+   },
+   {
+    "s": 1.88,
+    "e": 2.14
+   },
+   {
+    "s": 2.14,
+    "e": 2.38
+   },
+   {
+    "s": 2.38,
+    "e": 2.5
+   },
+   {
+    "s": 2.5,
+    "e": 3.02
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "s": 0.2,
+    "e": 0.3
+   },
+   {
+    "s": 0.3,
+    "e": 0.42
+   },
+   {
+    "s": 0.42,
+    "e": 0.6
+   },
+   {
+    "s": 0.6,
+    "e": 0.9
+   },
+   {
+    "s": 0.9,
+    "e": 0.96
+   },
+   {
+    "s": 0.96,
+    "e": 1.04
+   },
+   {
+    "s": 1.04,
+    "e": 1.36
+   },
+   {
+    "s": 1.46,
+    "e": 1.56
+   },
+   {
+    "s": 1.56,
+    "e": 1.74
+   },
+   {
+    "s": 1.74,
+    "e": 2.0
+   },
+   {
+    "s": 2.0,
+    "e": 2.28
+   },
+   {
+    "s": 2.28,
+    "e": 2.44
+   },
+   {
+    "s": 2.44,
+    "e": 2.86
+   },
+   {
+    "s": 3.16,
+    "e": 3.44
+   },
+   {
+    "s": 3.44,
+    "e": 3.6
+   },
+   {
+    "s": 3.6,
+    "e": 3.9
+   }
+  ],
+  null,
+  [
+   {
+    "s": 0.0,
+    "e": 0.24
+   },
+   {
+    "s": 0.24,
+    "e": 0.46
+   },
+   {
+    "s": 0.46,
+    "e": 0.56
+   },
+   {
+    "s": 0.56,
+    "e": 1.02
+   },
+   {
+    "s": 1.28,
+    "e": 1.38
+   },
+   {
+    "s": 1.38,
+    "e": 1.66
+   },
+   {
+    "s": 1.66,
+    "e": 1.82
+   },
+   {
+    "s": 1.82,
+    "e": 1.96
+   },
+   {
+    "s": 1.96,
+    "e": 2.12
+   },
+   {
+    "s": 2.12,
+    "e": 2.54
+   },
+   {
+    "s": 2.54,
+    "e": 2.58
+   },
+   {
+    "s": 2.58,
+    "e": 2.94
+   },
+   {
+    "s": 2.94,
+    "e": 3.14
+   },
+   {
+    "s": 3.14,
+    "e": 3.24
+   },
+   {
+    "s": 3.24,
+    "e": 3.42
+   },
+   {
+    "s": 3.42,
+    "e": 3.82
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.22
+   },
+   {
+    "s": 0.22,
+    "e": 1.06
+   },
+   {
+    "s": 1.06,
+    "e": 1.4
+   },
+   {
+    "s": 1.4,
+    "e": 1.56
+   },
+   {
+    "s": 1.56,
+    "e": 1.86
+   },
+   {
+    "s": 1.86,
+    "e": 1.96
+   },
+   {
+    "s": 1.96,
+    "e": 2.46
+   },
+   {
+    "s": 2.72,
+    "e": 2.92
+   },
+   {
+    "s": 2.92,
+    "e": 3.44
+   },
+   {
+    "s": 3.44,
+    "e": 3.7
+   },
+   {
+    "s": 3.7,
+    "e": 3.88
+   },
+   {
+    "s": 3.88,
+    "e": 4.28
+   },
+   {
+    "s": 4.28,
+    "e": 4.38
+   },
+   {
+    "s": 4.38,
+    "e": 4.58
+   },
+   {
+    "s": 4.58,
+    "e": 4.66
+   },
+   {
+    "s": 4.66,
+    "e": 4.82
+   }
+  ],
+  null,
+  null,
+  null,
+  null
+ ]
+}

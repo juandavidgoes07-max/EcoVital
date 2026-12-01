@@ -104,6 +104,20 @@ def efectos(ev, dur, sr=44100):
                 m = (t >= st + kk) & (t < st + kk + 1.2); tt = t[m] - st - kk; sig[m] += .22 * np.exp(-tt * 3.5) * (np.sin(2 * np.pi * f0 * tt) + .35 * np.sin(2 * np.pi * f0 * 2.01 * tt) + .15 * np.sin(2 * np.pi * f0 * 3 * tt))
         elif e["tipo"] == "beep2":  # (2026-11-30) bip suave de cada piso del ascensor
             m = (t >= st) & (t < st + .09); tt = t[m] - st; sig[m] += .12 * np.sin(2 * np.pi * 1500 * tt) * np.exp(-tt * 25)
+        elif e["tipo"] == "palo":  # (2026-12-01) palo de madera contra la piñata: toc hueco (madera + cartón) con ruido corto
+            m = (t >= st) & (t < st + .3); tt = t[m] - st
+            sig[m] += .8 * np.exp(-tt * 28) * (np.sin(2 * np.pi * 310 * tt) + .5 * np.sin(2 * np.pi * 620 * tt) + .3 * np.sin(2 * np.pi * 145 * tt)) + .45 * rng.standard_normal(m.sum()) * np.exp(-tt * 70)
+        elif e["tipo"] == "crujido":  # (2026-12-01) la piñata revienta: crujido de papel y cartón (ráfaga de chasquidos que se apagan)
+            L = .7
+            for j, kk in enumerate(np.arange(st, st + L, .018)):
+                kk += (j * 29 % 7) * .003; m = (t >= kk) & (t < kk + .03); tt = t[m] - kk; sig[m] += .55 * np.exp(-(kk - st) * 4.5) * rng.standard_normal(m.sum()) * np.exp(-tt * 160)
+            m = (t >= st) & (t < st + .4); tt = t[m] - st; sig[m] += .7 * np.exp(-tt * 14) * np.sin(2 * np.pi * (90 + 60 * np.exp(-tt * 25)) * tt)
+        elif e["tipo"] == "cable":  # (2026-12-01) teleférico: zumbido grave del cable + tac-tac de las ruedas al pasar
+            L = e.get("d", 2.0); m = (t >= st) & (t < st + L); tt = t[m] - st; env = np.minimum(1, tt / .4) * np.minimum(1, (L - tt) / .5)
+            sig[m] += .09 * env * (np.sin(2 * np.pi * 82 * tt) + .5 * np.sin(2 * np.pi * 164.5 * tt)) * (1 + .25 * np.sin(2 * np.pi * 5 * tt))
+            for kk in np.arange(st + .3, st + L - .2, .42):
+                for dd in (0, .07):
+                    m2 = (t >= kk + dd) & (t < kk + dd + .05); t2 = t[m2] - kk - dd; sig[m2] += .18 * np.exp(-t2 * 90) * np.sin(2 * np.pi * 900 * t2)
         elif e["tipo"] == "teclas":
             for kk in np.arange(st, st + e.get("d", 1), .11):
                 m = (t >= kk) & (t < kk + .03); sig[m] += .35 * rng.standard_normal(m.sum()) * np.exp(-(t[m] - kk) * 200)
