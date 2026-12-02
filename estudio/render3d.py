@@ -118,6 +118,25 @@ def efectos(ev, dur, sr=44100):
             for kk in np.arange(st + .3, st + L - .2, .42):
                 for dd in (0, .07):
                     m2 = (t >= kk + dd) & (t < kk + dd + .05); t2 = t[m2] - kk - dd; sig[m2] += .18 * np.exp(-t2 * 90) * np.sin(2 * np.pi * 900 * t2)
+        elif e["tipo"] == "pito":  # (2026-12-02) pito de tren de vapor: acorde de 3 tonos con soplo, sube al empezar y se apaga
+            L = e.get("d", 1.0); m = (t >= st) & (t < st + L); tt = t[m] - st; env = np.minimum(1, tt / .08) * np.minimum(1, (L - tt) / .25); n = rng.standard_normal(m.sum())
+            ac = sum(np.sin(2 * np.pi * f * (1 + .01 * np.minimum(1, tt / .15)) * tt) for f in (523.25, 659.25, 783.99))
+            sig[m] += .085 * env * ac * (1 + .08 * np.sin(2 * np.pi * 6 * tt)) + .05 * env * n
+        elif e["tipo"] == "chucu":  # (2026-12-02) chucu-chucu del tren: soplos de vapor que se van espaciando mientras frena
+            L = e.get("d", 2.0); kk = st; j = 0
+            while kk < st + L:
+                fr = (kk - st) / max(L, .01); dt = .14 + .32 * fr ** 2; m = (t >= kk) & (t < kk + .1); tt = t[m] - kk; n = rng.standard_normal(m.sum()); y = np.zeros_like(n); acc = 0
+                for q in range(len(n)): acc += .3 * (n[q] - acc); y[q] = acc
+                sig[m] += (.9 if j % 2 == 0 else .55) * (1 - .4 * fr) * y * np.exp(-tt * 30); kk += dt; j += 1
+        elif e["tipo"] == "noticia":  # (2026-12-02) cortina de noticiero: 4 notas de metales que suben + golpe grave
+            for kk, f0 in ((0, 392.0), (.12, 523.25), (.24, 659.25), (.36, 783.99)):
+                m = (t >= st + kk) & (t < st + kk + .55); tt = t[m] - st - kk; ph = 2 * np.pi * f0 * tt
+                sig[m] += .1 * np.exp(-tt * 5) * np.minimum(1, tt / .01) * (np.sin(ph) + .5 * np.sin(2 * ph) + .33 * np.sin(3 * ph) + .2 * np.sin(4 * ph))
+            m = (t >= st + .36) & (t < st + .9); tt = t[m] - st - .36; sig[m] += .7 * np.exp(-tt * 8) * np.sin(2 * np.pi * (60 + 50 * np.exp(-tt * 20)) * tt)
+        elif e["tipo"] == "pio":  # (2026-12-02) pajarito: 2–3 trinos cortos con barrido rápido de tono
+            for j, kk in enumerate((0, .1, .2)):
+                m = (t >= st + kk) & (t < st + kk + .07); tt = t[m] - st - kk; f = 3200 + 1800 * np.sin(np.pi * tt / .07) - j * 250
+                sig[m] += .12 * np.sin(2 * np.pi * np.cumsum(f) / sr) * np.sin(np.pi * tt / .07)
         elif e["tipo"] == "teclas":
             for kk in np.arange(st, st + e.get("d", 1), .11):
                 m = (t >= kk) & (t < kk + .03); sig[m] += .35 * rng.standard_normal(m.sum()) * np.exp(-(t[m] - kk) * 200)
