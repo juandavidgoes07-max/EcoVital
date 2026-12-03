@@ -1,0 +1,575 @@
+{
+ "formato": "v2",
+ "tipo": "promo",
+ "paleta": "menta",
+ "pasos": 5,
+ "marca": true,
+ "resaltar": [
+  "ranking",
+  "diciembre",
+  "número",
+  "aluminio",
+  "olor",
+  "costa",
+  "recibir"
+ ],
+ "scenes": [
+  {
+   "id": "c1",
+   "plantilla": "persona",
+   "text": "En diciembre en Colombia se suda. Este es el ranking de los cinco momentos, y el uno es el peor.",
+   "p": {
+    "escenario": "calle",
+    "accion": "celebrar",
+    "sudor": true,
+    "persona": {
+     "tono": 1,
+     "peinado": "rizos",
+     "ropa": "#e9c46a"
+    },
+    "sticker": "RANKING DICIEMBRE 🥵",
+    "stickerY": 1380,
+    "stickerT": 0.15
+   }
+  },
+  {
+   "id": "c2",
+   "plantilla": "paso",
+   "paso": 1,
+   "text": "Número cinco: la fila eterna del centro comercial buscando los regalos.",
+   "p": {
+    "n": 5,
+    "heroe": "regalo",
+    "titulo": "La fila de los regalos"
+   }
+  },
+  {
+   "id": "c3",
+   "plantilla": "persona",
+   "paso": 2,
+   "text": "Número cuatro: el bus lleno de las seis de la tarde, sin una ventana abierta.",
+   "p": {
+    "escenario": "bus",
+    "accion": "asco",
+    "sudor": true,
+    "persona": {
+     "tono": 4,
+     "peinado": "calvo",
+     "barba": true,
+     "ropa": "#264653"
+    },
+    "sticker": "#4 EL BUS LLENO",
+    "stickerY": 1380
+   }
+  },
+  {
+   "id": "c4",
+   "plantilla": "dato",
+   "paso": 3,
+   "text": "Número tres: hacer los buñuelos al lado de la paila caliente.",
+   "p": {
+    "objeto": "bunuelos",
+    "etiqueta": "#3 Buñuelos",
+    "giro": 0.25,
+    "escala": 1.2,
+    "y": 1.0
+   }
+  },
+  {
+   "id": "c5",
+   "plantilla": "persona",
+   "paso": 4,
+   "text": "Número dos: la novena, cuando después de los villancicos todo el mundo se pone a bailar.",
+   "p": {
+    "escenario": "habitacion",
+    "accion": "celebrar",
+    "sudor": true,
+    "persona": {
+     "tono": 2,
+     "peinado": "largo",
+     "ropa": "#9b5de5"
+    },
+    "sticker": "#2 ¡A BAILAR!",
+    "stickerY": 1380
+   }
+  },
+  {
+   "id": "c6",
+   "plantilla": "paso",
+   "paso": 5,
+   "text": "Y el número uno: el paseo a la costa, con ese calor que derrite.",
+   "p": {
+    "n": 1,
+    "heroe": "palmera",
+    "titulo": "El paseo a la costa",
+    "giroHeroe": 0.25,
+    "heroeY": 1.6
+   }
+  },
+  {
+   "id": "c7",
+   "plantilla": "versus",
+   "text": "Para todos esos días, uno natural sin aluminio: no tapa el sudor, cuida el olor.",
+   "p": {
+    "a": "frasco",
+    "b": "aerosol",
+    "aromaA": "citronela",
+    "etA": "Cuida el olor",
+    "etB": "Tapa el sudor"
+   }
+  },
+  {
+   "id": "c8",
+   "plantilla": "lancha",
+   "text": "Y te llega hasta la costa: enviamos a toda Colombia, y lo pagas cuando lo tienes en la mano.",
+   "p": {
+    "aroma": "lavanda",
+    "lugar": "LA COSTA",
+    "sticker": "PAGAS AL RECIBIR 💵",
+    "stickerY": 1560
+   }
+  },
+  {
+   "id": "c9",
+   "plantilla": "comentario",
+   "text": "Comenta lavanda o citronela, y dime cuál de los cinco momentos es tu peor.",
+   "p": {
+    "heroe": "frasco2",
+    "palabra": "LAVANDA"
+   }
+  }
+ ],
+ "durations": [
+  4.633,
+  3.425,
+  3.367,
+  2.671,
+  3.54,
+  2.978,
+  3.896,
+  3.74,
+  3.389
+ ],
+ "words": [
+  null,
+  [
+   {
+    "s": 0.0,
+    "e": 0.34
+   },
+   {
+    "s": 0.34,
+    "e": 0.58
+   },
+   {
+    "s": 0.96,
+    "e": 1.08
+   },
+   {
+    "s": 1.08,
+    "e": 1.28
+   },
+   {
+    "s": 1.28,
+    "e": 1.62
+   },
+   {
+    "s": 1.62,
+    "e": 1.74
+   },
+   {
+    "s": 1.74,
+    "e": 2.0
+   },
+   {
+    "s": 2.0,
+    "e": 2.38
+   },
+   {
+    "s": 2.38,
+    "e": 2.7
+   },
+   {
+    "s": 2.7,
+    "e": 2.92
+   },
+   {
+    "s": 2.92,
+    "e": 3.32
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.36
+   },
+   {
+    "s": 0.36,
+    "e": 0.58
+   },
+   {
+    "s": 0.88,
+    "e": 0.98
+   },
+   {
+    "s": 0.98,
+    "e": 1.12
+   },
+   {
+    "s": 1.12,
+    "e": 1.36
+   },
+   {
+    "s": 1.36,
+    "e": 1.42
+   },
+   {
+    "s": 1.42,
+    "e": 1.52
+   },
+   {
+    "s": 1.52,
+    "e": 1.72
+   },
+   {
+    "s": 1.72,
+    "e": 1.84
+   },
+   {
+    "s": 1.84,
+    "e": 1.9
+   },
+   {
+    "s": 1.9,
+    "e": 2.14
+   },
+   {
+    "s": 2.36,
+    "e": 2.46
+   },
+   {
+    "s": 2.46,
+    "e": 2.6
+   },
+   {
+    "s": 2.6,
+    "e": 2.88
+   },
+   {
+    "s": 2.88,
+    "e": 3.24
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.38
+   },
+   {
+    "s": 0.38,
+    "e": 0.58
+   },
+   {
+    "s": 0.86,
+    "e": 1.04
+   },
+   {
+    "s": 1.04,
+    "e": 1.16
+   },
+   {
+    "s": 1.16,
+    "e": 1.5
+   },
+   {
+    "s": 1.5,
+    "e": 1.58
+   },
+   {
+    "s": 1.58,
+    "e": 1.72
+   },
+   {
+    "s": 1.72,
+    "e": 1.84
+   },
+   {
+    "s": 1.84,
+    "e": 1.92
+   },
+   {
+    "s": 1.92,
+    "e": 2.18
+   },
+   {
+    "s": 2.18,
+    "e": 2.5
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.42
+   },
+   {
+    "s": 0.42,
+    "e": 0.56
+   },
+   {
+    "s": 0.7,
+    "e": 0.76
+   },
+   {
+    "s": 0.76,
+    "e": 1.28
+   },
+   {
+    "s": 1.36,
+    "e": 1.5
+   },
+   {
+    "s": 1.5,
+    "e": 1.78
+   },
+   {
+    "s": 1.78,
+    "e": 1.88
+   },
+   {
+    "s": 1.88,
+    "e": 1.98
+   },
+   {
+    "s": 1.98,
+    "e": 2.42
+   },
+   {
+    "s": 2.5,
+    "e": 2.64
+   },
+   {
+    "s": 2.64,
+    "e": 2.74
+   },
+   {
+    "s": 2.74,
+    "e": 2.86
+   },
+   {
+    "s": 2.86,
+    "e": 3.02
+   },
+   {
+    "s": 3.02,
+    "e": 3.18
+   },
+   {
+    "s": 3.18,
+    "e": 3.26
+   },
+   {
+    "s": 3.26,
+    "e": 3.46
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "s": 0.2,
+    "e": 0.28
+   },
+   {
+    "s": 0.28,
+    "e": 0.42
+   },
+   {
+    "s": 0.42,
+    "e": 0.7
+   },
+   {
+    "s": 0.94,
+    "e": 1.06
+   },
+   {
+    "s": 1.06,
+    "e": 1.36
+   },
+   {
+    "s": 1.36,
+    "e": 1.42
+   },
+   {
+    "s": 1.42,
+    "e": 1.46
+   },
+   {
+    "s": 1.46,
+    "e": 1.82
+   },
+   {
+    "s": 1.92,
+    "e": 2.02
+   },
+   {
+    "s": 2.02,
+    "e": 2.14
+   },
+   {
+    "s": 2.14,
+    "e": 2.36
+   },
+   {
+    "s": 2.36,
+    "e": 2.5
+   },
+   {
+    "s": 2.5,
+    "e": 2.82
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.24
+   },
+   {
+    "s": 0.24,
+    "e": 0.44
+   },
+   {
+    "s": 0.44,
+    "e": 0.64
+   },
+   {
+    "s": 0.64,
+    "e": 0.92
+   },
+   {
+    "s": 1.24,
+    "e": 1.4
+   },
+   {
+    "s": 1.4,
+    "e": 1.74
+   },
+   {
+    "s": 1.74,
+    "e": 1.96
+   },
+   {
+    "s": 1.96,
+    "e": 2.46
+   },
+   {
+    "s": 2.58,
+    "e": 2.68
+   },
+   {
+    "s": 2.68,
+    "e": 2.82
+   },
+   {
+    "s": 2.82,
+    "e": 2.92
+   },
+   {
+    "s": 2.92,
+    "e": 3.22
+   },
+   {
+    "s": 3.4,
+    "e": 3.56
+   },
+   {
+    "s": 3.56,
+    "e": 3.64
+   },
+   {
+    "s": 3.64,
+    "e": 3.8
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.18
+   },
+   {
+    "s": 0.18,
+    "e": 0.26
+   },
+   {
+    "s": 0.26,
+    "e": 0.44
+   },
+   {
+    "s": 0.44,
+    "e": 0.6
+   },
+   {
+    "s": 0.6,
+    "e": 0.68
+   },
+   {
+    "s": 0.68,
+    "e": 1.06
+   },
+   {
+    "s": 1.28,
+    "e": 1.52
+   },
+   {
+    "s": 1.52,
+    "e": 1.66
+   },
+   {
+    "s": 1.66,
+    "e": 1.74
+   },
+   {
+    "s": 1.74,
+    "e": 2.1
+   },
+   {
+    "s": 2.1,
+    "e": 2.52
+   },
+   {
+    "s": 2.52,
+    "e": 2.62
+   },
+   {
+    "s": 2.62,
+    "e": 2.84
+   },
+   {
+    "s": 2.84,
+    "e": 2.96
+   },
+   {
+    "s": 2.96,
+    "e": 3.08
+   },
+   {
+    "s": 3.08,
+    "e": 3.24
+   },
+   {
+    "s": 3.24,
+    "e": 3.38
+   },
+   {
+    "s": 3.38,
+    "e": 3.46
+   },
+   {
+    "s": 3.46,
+    "e": 3.6
+   }
+  ],
+  null
+ ]
+}

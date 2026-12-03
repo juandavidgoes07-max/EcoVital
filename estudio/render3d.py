@@ -137,6 +137,20 @@ def efectos(ev, dur, sr=44100):
             for j, kk in enumerate((0, .1, .2)):
                 m = (t >= st + kk) & (t < st + kk + .07); tt = t[m] - st - kk; f = 3200 + 1800 * np.sin(np.pi * tt / .07) - j * 250
                 sig[m] += .12 * np.sin(2 * np.pi * np.cumsum(f) / sr) * np.sin(np.pi * tt / .07)
+        elif e["tipo"] == "citofono":  # (2026-12-03) citófono de portería: ring-ring electrónico (dos ráfagas de tono trinado)
+            for kk in (0, .55):
+                L = .4; m = (t >= st + kk) & (t < st + kk + L); tt = t[m] - st - kk; f = np.where(np.sin(2 * np.pi * 22 * tt) > 0, 1100, 880)
+                sig[m] += .16 * np.sin(2 * np.pi * np.cumsum(f) / sr) * np.minimum(1, tt / .01) * np.minimum(1, (L - tt) / .03)
+        elif e["tipo"] == "cinta":  # (2026-12-03) cinta que se despega de la caja: rasgado de ruido agudo que sube
+            L = .38; m = (t >= st) & (t < st + L); tt = t[m] - st; n = rng.standard_normal(m.sum()); hp = n - np.concatenate([[0], n[:-1]])
+            sig[m] += .35 * hp * np.sin(np.pi * tt / L) * (1 + .6 * np.sin(2 * np.pi * 45 * tt))
+        elif e["tipo"] == "olas":  # (2026-12-03) mar: olas que suben y bajan (ruido grave filtrado con oleaje lento)
+            L = e.get("d", 3.0); m = (t >= st) & (t < st + L); tt = t[m] - st; n = rng.standard_normal(m.sum()); y = np.zeros_like(n); acc = 0
+            for j in range(len(n)): acc += .06 * (n[j] - acc); y[j] = acc
+            sig[m] += 1.6 * y * (.45 + .55 * np.sin(2 * np.pi * .32 * tt) ** 2) * np.minimum(1, tt / .4) * np.minimum(1, (L - tt) / .5)
+        elif e["tipo"] == "motor":  # (2026-12-03) motor fuera de borda: pulsos graves que se van frenando
+            L = e.get("d", 2.0); m = (t >= st) & (t < st + L); tt = t[m] - st; f = 34 - 14 * (tt / L); ph = 2 * np.pi * np.cumsum(f) / sr
+            sig[m] += .2 * (np.sin(ph) + .5 * np.sin(2 * ph) + .3 * np.sin(3 * ph)) * (.6 + .4 * np.sign(np.sin(ph * .5))) * np.minimum(1, tt / .2) * np.minimum(1, (L - tt) / .4)
         elif e["tipo"] == "teclas":
             for kk in np.arange(st, st + e.get("d", 1), .11):
                 m = (t >= kk) & (t < kk + .03); sig[m] += .35 * rng.standard_normal(m.sum()) * np.exp(-(t[m] - kk) * 200)
