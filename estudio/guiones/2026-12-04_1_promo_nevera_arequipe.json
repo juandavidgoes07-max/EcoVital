@@ -1,0 +1,529 @@
+{
+ "formato": "v2",
+ "tipo": "promo",
+ "paleta": "arena",
+ "marca": true,
+ "resaltar": [
+  "nevera",
+  "arequipe",
+  "aluminio",
+  "lavanda",
+  "citronela",
+  "recibir",
+  "Colombia"
+ ],
+ "scenes": [
+  {
+   "id": "n1",
+   "plantilla": "gancho",
+   "text": "Mi novio guardó mi desodorante en la nevera, porque creyó que era arequipe.",
+   "p": {
+    "heroe": "nevera",
+    "abre": 0.5,
+    "giroHeroe": 0.12,
+    "aroma": "lavanda",
+    "titulo": "¿<b>AREQUIPE</b>? 🍮",
+    "sub": "POV: lo encontré en la nevera",
+    "escalaHeroe": 1.45,
+    "alzar": 0.3
+   }
+  },
+  {
+   "id": "n2",
+   "plantilla": "celular",
+   "text": "Le escribí, y me respondió que ya tenía la cuchara lista.",
+   "p": {
+    "pantalla": "chat",
+    "contacto": "Mi novio 💙",
+    "mensajes": [
+     [
+      "c",
+      "¿En la nevera? 😳"
+     ],
+     [
+      "e",
+      "¿No era arequipe? 🍮"
+     ],
+     [
+      "c",
+      "¡Es desodorante! 😂"
+     ],
+     [
+      "e",
+      "Ya tenía la cuchara 🥄"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "n3",
+   "plantilla": "quiz",
+   "text": "¿Por qué lo confundió? Frasco de vidrio, de seis lados y con tapa dorada.",
+   "p": {
+    "pregunta": "¿Por qué lo <b>confundió</b>?",
+    "opciones": [
+     "Huele a dulce",
+     "Vidrio y tapa dorada",
+     "Estaba oscuro"
+    ],
+    "correcta": 1,
+    "heroe": "frasco",
+    "aroma": "lavanda"
+   }
+  },
+  {
+   "id": "n4",
+   "plantilla": "persona",
+   "text": "Pero no se come: es desodorante natural, y va en la axila, sobre piel limpia.",
+   "p": {
+    "escenario": "cocina",
+    "accion": "sorpresa",
+    "persona": {
+     "tono": 0,
+     "peinado": "rizos",
+     "barba": true,
+     "ropa": "#1d4e89",
+     "pelo": "#6b3e1f"
+    },
+    "frasco": true,
+    "aroma": "lavanda",
+    "sticker": "¿NO SE COME? 😳",
+    "stickerY": 1380
+   }
+  },
+  {
+   "id": "n5",
+   "plantilla": "versus",
+   "text": "El antitranspirante tapa el sudor con aluminio. Este no: deja sudar y cuida el olor.",
+   "p": {
+    "a": "frasco",
+    "b": "aerosol",
+    "aromaA": "lavanda",
+    "etA": "Cuida el olor",
+    "etB": "Tapa el sudor"
+   }
+  },
+  {
+   "id": "n6",
+   "plantilla": "ingredientes",
+   "text": "Dos aromas de plantas: lavanda con manzanilla, o citronela con árbol de té.",
+   "p": {
+    "aroma": "lavanda",
+    "chips": [
+     "💜 Lavanda",
+     "🌼 Manzanilla",
+     "💚 Citronela",
+     "🌿 Árbol de té"
+    ]
+   }
+  },
+  {
+   "id": "n7",
+   "plantilla": "nota",
+   "text": "Le puse una nota al frasco, para que no lo vuelva a confundir.",
+   "p": {
+    "notas": [
+     {
+      "texto": "NO ES|AREQUIPE",
+      "aroma": "lavanda"
+     }
+    ],
+    "sticker": "SOLO AXILAS ✅",
+    "stickerY": 1560,
+    "stickerT": 2.3
+   }
+  },
+  {
+   "id": "n8",
+   "plantilla": "chiva",
+   "text": "Y ahora él pidió el suyo de citronela. Envíos a toda Colombia, y pagas al recibir en la puerta.",
+   "p": {
+    "aroma": "citronela",
+    "lugar": "TU PUEBLO",
+    "sticker": "PAGAS AL RECIBIR 💵",
+    "stickerY": 1520
+   }
+  },
+  {
+   "id": "n9",
+   "plantilla": "comentario",
+   "text": "Comenta lavanda o citronela, y etiqueta a quien lo guardaría en la nevera.",
+   "p": {
+    "heroe": "frasco2",
+    "palabra": "LAVANDA"
+   }
+  }
+ ],
+ "durations": [
+  3.07,
+  2.876,
+  3.271,
+  3.694,
+  4.103,
+  3.554,
+  3.096,
+  4.342,
+  3.211
+ ],
+ "words": [
+  [
+   {
+    "s": 0.0,
+    "e": 0.22
+   },
+   {
+    "s": 0.22,
+    "e": 0.46
+   },
+   {
+    "s": 0.46,
+    "e": 0.72
+   },
+   {
+    "s": 0.72,
+    "e": 0.78
+   },
+   {
+    "s": 0.78,
+    "e": 1.26
+   },
+   {
+    "s": 1.26,
+    "e": 1.32
+   },
+   {
+    "s": 1.32,
+    "e": 1.42
+   },
+   {
+    "s": 1.42,
+    "e": 1.78
+   },
+   {
+    "s": 1.86,
+    "e": 2.02
+   },
+   {
+    "s": 2.02,
+    "e": 2.3
+   },
+   {
+    "s": 2.3,
+    "e": 2.4
+   },
+   {
+    "s": 2.4,
+    "e": 2.52
+   },
+   {
+    "s": 2.52,
+    "e": 2.9
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.22
+   },
+   {
+    "s": 0.22,
+    "e": 0.62
+   },
+   {
+    "s": 0.62,
+    "e": 1.0
+   },
+   {
+    "s": 1.0,
+    "e": 1.1
+   },
+   {
+    "s": 1.1,
+    "e": 1.54
+   },
+   {
+    "s": 1.54,
+    "e": 1.66
+   },
+   {
+    "s": 1.66,
+    "e": 1.78
+   },
+   {
+    "s": 1.78,
+    "e": 2.02
+   },
+   {
+    "s": 2.02,
+    "e": 2.16
+   },
+   {
+    "s": 2.16,
+    "e": 2.48
+   },
+   {
+    "s": 2.48,
+    "e": 2.62
+   }
+  ],
+  null,
+  [
+   {
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "s": 0.2,
+    "e": 0.32
+   },
+   {
+    "s": 0.32,
+    "e": 0.44
+   },
+   {
+    "s": 0.44,
+    "e": 0.68
+   },
+   {
+    "s": 0.98,
+    "e": 1.12
+   },
+   {
+    "s": 1.12,
+    "e": 1.58
+   },
+   {
+    "s": 1.58,
+    "e": 1.9
+   },
+   {
+    "s": 1.9,
+    "e": 2.22
+   },
+   {
+    "s": 2.22,
+    "e": 2.32
+   },
+   {
+    "s": 2.32,
+    "e": 2.36
+   },
+   {
+    "s": 2.36,
+    "e": 2.44
+   },
+   {
+    "s": 2.44,
+    "e": 2.72
+   },
+   {
+    "s": 2.72,
+    "e": 3.06
+   },
+   {
+    "s": 3.06,
+    "e": 3.24
+   },
+   {
+    "s": 3.24,
+    "e": 3.6
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "s": 0.2,
+    "e": 1.0
+   },
+   {
+    "s": 1.0,
+    "e": 1.28
+   },
+   {
+    "s": 1.28,
+    "e": 1.44
+   },
+   {
+    "s": 1.44,
+    "e": 1.7
+   },
+   {
+    "s": 1.7,
+    "e": 1.82
+   },
+   {
+    "s": 1.82,
+    "e": 2.26
+   },
+   {
+    "s": 2.4,
+    "e": 2.6
+   },
+   {
+    "s": 2.6,
+    "e": 2.8
+   },
+   {
+    "s": 2.96,
+    "e": 3.12
+   },
+   {
+    "s": 3.12,
+    "e": 3.46
+   },
+   {
+    "s": 3.46,
+    "e": 3.56
+   },
+   {
+    "s": 3.56,
+    "e": 3.78
+   },
+   {
+    "s": 3.78,
+    "e": 3.86
+   },
+   {
+    "s": 3.86,
+    "e": 4.02
+   }
+  ],
+  null,
+  [
+   {
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "s": 0.2,
+    "e": 0.48
+   },
+   {
+    "s": 0.48,
+    "e": 0.58
+   },
+   {
+    "s": 0.58,
+    "e": 0.82
+   },
+   {
+    "s": 0.82,
+    "e": 1.04
+   },
+   {
+    "s": 1.04,
+    "e": 1.44
+   },
+   {
+    "s": 1.7,
+    "e": 1.96
+   },
+   {
+    "s": 1.96,
+    "e": 2.08
+   },
+   {
+    "s": 2.08,
+    "e": 2.18
+   },
+   {
+    "s": 2.18,
+    "e": 2.28
+   },
+   {
+    "s": 2.28,
+    "e": 2.52
+   },
+   {
+    "s": 2.52,
+    "e": 2.54
+   },
+   {
+    "s": 2.54,
+    "e": 3.0
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "s": 0.2,
+    "e": 0.44
+   },
+   {
+    "s": 0.44,
+    "e": 0.64
+   },
+   {
+    "s": 0.64,
+    "e": 0.9
+   },
+   {
+    "s": 0.9,
+    "e": 0.94
+   },
+   {
+    "s": 0.94,
+    "e": 1.18
+   },
+   {
+    "s": 1.18,
+    "e": 1.26
+   },
+   {
+    "s": 1.26,
+    "e": 1.7
+   },
+   {
+    "s": 2.02,
+    "e": 2.34
+   },
+   {
+    "s": 2.34,
+    "e": 2.44
+   },
+   {
+    "s": 2.44,
+    "e": 2.54
+   },
+   {
+    "s": 2.54,
+    "e": 2.9
+   },
+   {
+    "s": 2.9,
+    "e": 3.16
+   },
+   {
+    "s": 3.16,
+    "e": 3.42
+   },
+   {
+    "s": 3.42,
+    "e": 3.5
+   },
+   {
+    "s": 3.5,
+    "e": 3.72
+   },
+   {
+    "s": 3.72,
+    "e": 3.86
+   },
+   {
+    "s": 3.86,
+    "e": 3.94
+   },
+   {
+    "s": 3.94,
+    "e": 4.06
+   }
+  ],
+  null
+ ]
+}

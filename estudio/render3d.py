@@ -151,6 +151,16 @@ def efectos(ev, dur, sr=44100):
         elif e["tipo"] == "motor":  # (2026-12-03) motor fuera de borda: pulsos graves que se van frenando
             L = e.get("d", 2.0); m = (t >= st) & (t < st + L); tt = t[m] - st; f = 34 - 14 * (tt / L); ph = 2 * np.pi * np.cumsum(f) / sr
             sig[m] += .2 * (np.sin(ph) + .5 * np.sin(2 * ph) + .3 * np.sin(3 * ph)) * (.6 + .4 * np.sign(np.sin(ph * .5))) * np.minimum(1, tt / .2) * np.minimum(1, (L - tt) / .4)
+        elif e["tipo"] == "aleteo":  # (2026-12-04) colibrí: zumbido suave de alas (~48 Hz con armónicos y vibrato) que entra y sale
+            L = e.get("d", 2.0); m = (t >= st) & (t < st + L); tt = t[m] - st; f = 48 + 3 * np.sin(2 * np.pi * 1.7 * tt); ph = 2 * np.pi * np.cumsum(f) / sr
+            env = np.minimum(1, tt / .3) * np.minimum(1, (L - tt) / .4); sig[m] += .09 * env * (np.sin(ph) + .7 * np.sin(2 * ph) + .5 * np.sin(3 * ph) + .35 * np.sin(4 * ph) + .2 * np.sin(6 * ph)) * (1 + .25 * np.sin(2 * np.pi * 7 * tt))
+        elif e["tipo"] == "corneta":  # (2026-12-04) pito de chiva: "pi-piii" de dos tonos con onda cuadrada suavizada
+            for kk, L in ((0, .16), (.24, .42)):
+                m = (t >= st + kk) & (t < st + kk + L); tt = t[m] - st - kk; env = np.minimum(1, tt / .015) * np.minimum(1, (L - tt) / .04)
+                sig[m] += .09 * env * (np.tanh(3 * np.sin(2 * np.pi * 415 * tt)) + .8 * np.tanh(3 * np.sin(2 * np.pi * 523 * tt)))
+        elif e["tipo"] == "tilin":  # (2026-12-04) campanita de servicio (de mesa): un golpe metálico agudo con cola larga
+            m = (t >= st) & (t < st + 1.4); tt = t[m] - st
+            sig[m] += .2 * np.exp(-tt * 3.2) * (np.sin(2 * np.pi * 2093 * tt) + .5 * np.sin(2 * np.pi * 2093 * 2.76 * tt) * np.exp(-tt * 6) + .25 * np.sin(2 * np.pi * 2093 * 5.4 * tt) * np.exp(-tt * 10))
         elif e["tipo"] == "teclas":
             for kk in np.arange(st, st + e.get("d", 1), .11):
                 m = (t >= kk) & (t < kk + .03); sig[m] += .35 * rng.standard_normal(m.sum()) * np.exp(-(t[m] - kk) * 200)
