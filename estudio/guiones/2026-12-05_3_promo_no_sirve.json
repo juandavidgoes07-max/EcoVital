@@ -1,0 +1,587 @@
+{
+ "formato": "v2",
+ "tipo": "promo",
+ "paleta": "menta",
+ "marca": true,
+ "pasos": 3,
+ "resaltar": [
+  "sirve",
+  "bacterias",
+  "aluminio",
+  "pruebas",
+  "lavanda",
+  "citronela",
+  "recibir",
+  "Colombia"
+ ],
+ "scenes": [
+  {
+   "id": "r1",
+   "plantilla": "respuesta",
+   "paso": 0,
+   "text": "Me comentaron que el desodorante natural no sirve. Tres pruebas, y la última es la mejor.",
+   "p": {
+    "pregunta": "Eso natural no sirve 🙄",
+    "de": "Comentario",
+    "escenario": "gimnasio",
+    "accion": "pensar",
+    "persona": {
+     "tono": 0,
+     "peinado": "calvo",
+     "barba": true,
+     "ropa": "#2a6f97",
+     "pelo": "#3a2a1a"
+    }
+   }
+  },
+  {
+   "id": "r2",
+   "plantilla": "quiz",
+   "paso": 1,
+   "text": "Prueba uno: ¿qué causa el mal olor? Las bacterias que viven en tu piel.",
+   "p": {
+    "pregunta": "¿Qué causa el <b>mal olor</b>?",
+    "opciones": [
+     "El sudor",
+     "Las bacterias",
+     "El calor"
+    ],
+    "correcta": 1,
+    "heroe": "bacteria"
+   }
+  },
+  {
+   "id": "r3",
+   "plantilla": "botones",
+   "paso": 1,
+   "text": "Por eso no hace falta taparte el sudor: el desodorante natural cuida el olor.",
+   "p": {
+    "frase": "Si no tapa el sudor, <b>no sirve</b>",
+    "a": "MITO",
+    "b": "REALIDAD",
+    "correcta": 0,
+    "resultado": "MITO"
+   }
+  },
+  {
+   "id": "r4",
+   "plantilla": "paso",
+   "paso": 2,
+   "text": "Prueba dos: el antitranspirante sí tapa el sudor, pero lo hace con sales de aluminio.",
+   "p": {
+    "n": 2,
+    "heroe": "aerosol",
+    "titulo": "Tapa el sudor con <b>aluminio</b>"
+   }
+  },
+  {
+   "id": "r5",
+   "plantilla": "sello",
+   "paso": 2,
+   "text": "El nuestro no lleva aluminio. Se aplica sobre la piel limpia y bien seca.",
+   "p": {
+    "heroe": "frasco",
+    "aroma": "lavanda",
+    "texto": "SIN ALUMINIO",
+    "tipo": "realidad"
+   }
+  },
+  {
+   "id": "r6",
+   "plantilla": "persona",
+   "paso": 3,
+   "text": "Prueba tres, la mejor: pruébalo tú. Los primeros días es normal sentir más humedad.",
+   "p": {
+    "escenario": "calle",
+    "accion": "celebrar",
+    "persona": {
+     "tono": 2,
+     "peinado": "rizos",
+     "ropa": "#264653",
+     "pelo": "#2b1d16"
+    },
+    "frasco": false,
+    "sticker": "PRUÉBALO TÚ 💪",
+    "stickerY": 1380
+   }
+  },
+  {
+   "id": "r7",
+   "plantilla": "ingredientes",
+   "paso": 3,
+   "text": "Elige tu aroma: lavanda con manzanilla, o citronela con árbol de té.",
+   "p": {
+    "aroma": "lavanda",
+    "chips": [
+     "💜 Lavanda",
+     "🌼 Manzanilla",
+     "💚 Citronela",
+     "🌿 Árbol de té"
+    ]
+   }
+  },
+  {
+   "id": "r8",
+   "plantilla": "globos",
+   "paso": 3,
+   "text": "Te llega volando. Bueno, casi: envíos a toda Colombia, y pagas al recibir en la puerta.",
+   "p": {
+    "aroma": "lavanda",
+    "lugar": "TU BALCÓN",
+    "sticker": "PAGAS AL RECIBIR 💵",
+    "stickerY": 1650
+   }
+  },
+  {
+   "id": "r9",
+   "plantilla": "comentario",
+   "paso": 3,
+   "text": "Comenta lavanda o citronela, y mándale este video a quien dice que eso no sirve.",
+   "p": {
+    "heroe": "frasco2",
+    "palabra": "LAVANDA"
+   }
+  }
+ ],
+ "durations": [
+  4.46,
+  2.927,
+  3.804,
+  3.612,
+  3.407,
+  4.378,
+  3.687,
+  4.047,
+  3.567
+ ],
+ "words": [
+  [
+   {
+    "s": 0.0,
+    "e": 0.18
+   },
+   {
+    "s": 0.18,
+    "e": 0.58
+   },
+   {
+    "s": 0.58,
+    "e": 0.7
+   },
+   {
+    "s": 0.7,
+    "e": 0.78
+   },
+   {
+    "s": 0.78,
+    "e": 1.24
+   },
+   {
+    "s": 1.24,
+    "e": 1.54
+   },
+   {
+    "s": 1.54,
+    "e": 1.84
+   },
+   {
+    "s": 1.84,
+    "e": 2.18
+   },
+   {
+    "s": 2.56,
+    "e": 2.74
+   },
+   {
+    "s": 2.74,
+    "e": 3.24
+   },
+   {
+    "s": 3.24,
+    "e": 3.38
+   },
+   {
+    "s": 3.38,
+    "e": 3.48
+   },
+   {
+    "s": 3.48,
+    "e": 3.74
+   },
+   {
+    "s": 3.74,
+    "e": 4.04
+   },
+   {
+    "s": 4.04,
+    "e": 4.1
+   },
+   {
+    "s": 4.1,
+    "e": 4.28
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.3
+   },
+   {
+    "s": 0.3,
+    "e": 0.48
+   },
+   {
+    "s": 0.72,
+    "e": 0.8
+   },
+   {
+    "s": 0.8,
+    "e": 1.0
+   },
+   {
+    "s": 1.0,
+    "e": 1.14
+   },
+   {
+    "s": 1.14,
+    "e": 1.22
+   },
+   {
+    "s": 1.22,
+    "e": 1.5
+   },
+   {
+    "s": 1.66,
+    "e": 1.74
+   },
+   {
+    "s": 1.74,
+    "e": 2.14
+   },
+   {
+    "s": 2.14,
+    "e": 2.24
+   },
+   {
+    "s": 2.24,
+    "e": 2.42
+   },
+   {
+    "s": 2.42,
+    "e": 2.5
+   },
+   {
+    "s": 2.5,
+    "e": 2.56
+   },
+   {
+    "s": 2.56,
+    "e": 2.74
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.22
+   },
+   {
+    "s": 0.22,
+    "e": 0.34
+   },
+   {
+    "s": 0.34,
+    "e": 0.48
+   },
+   {
+    "s": 0.48,
+    "e": 0.6
+   },
+   {
+    "s": 0.6,
+    "e": 0.82
+   },
+   {
+    "s": 0.82,
+    "e": 1.22
+   },
+   {
+    "s": 1.22,
+    "e": 1.3
+   },
+   {
+    "s": 1.3,
+    "e": 1.62
+   },
+   {
+    "s": 2.02,
+    "e": 2.12
+   },
+   {
+    "s": 2.12,
+    "e": 2.6
+   },
+   {
+    "s": 2.6,
+    "e": 2.96
+   },
+   {
+    "s": 2.96,
+    "e": 3.32
+   },
+   {
+    "s": 3.32,
+    "e": 3.4
+   },
+   {
+    "s": 3.4,
+    "e": 3.62
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.3
+   },
+   {
+    "s": 0.3,
+    "e": 0.44
+   },
+   {
+    "s": 0.68,
+    "e": 0.72
+   },
+   {
+    "s": 0.72,
+    "e": 1.34
+   },
+   {
+    "s": 1.34,
+    "e": 1.54
+   },
+   {
+    "s": 1.54,
+    "e": 1.68
+   },
+   {
+    "s": 1.68,
+    "e": 1.8
+   },
+   {
+    "s": 1.8,
+    "e": 2.1
+   },
+   {
+    "s": 2.22,
+    "e": 2.32
+   },
+   {
+    "s": 2.32,
+    "e": 2.44
+   },
+   {
+    "s": 2.44,
+    "e": 2.6
+   },
+   {
+    "s": 2.6,
+    "e": 2.8
+   },
+   {
+    "s": 2.8,
+    "e": 3.04
+   },
+   {
+    "s": 3.04,
+    "e": 3.2
+   },
+   {
+    "s": 3.2,
+    "e": 3.56
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.22
+   },
+   {
+    "s": 0.22,
+    "e": 0.42
+   },
+   {
+    "s": 0.42,
+    "e": 0.58
+   },
+   {
+    "s": 0.58,
+    "e": 0.74
+   },
+   {
+    "s": 0.74,
+    "e": 1.2
+   },
+   {
+    "s": 1.4,
+    "e": 1.52
+   },
+   {
+    "s": 1.52,
+    "e": 1.76
+   },
+   {
+    "s": 1.76,
+    "e": 1.9
+   },
+   {
+    "s": 1.9,
+    "e": 2.06
+   },
+   {
+    "s": 2.06,
+    "e": 2.2
+   },
+   {
+    "s": 2.2,
+    "e": 2.66
+   },
+   {
+    "s": 2.66,
+    "e": 2.82
+   },
+   {
+    "s": 2.82,
+    "e": 2.94
+   },
+   {
+    "s": 2.94,
+    "e": 3.28
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.28
+   },
+   {
+    "s": 0.28,
+    "e": 0.46
+   },
+   {
+    "s": 0.76,
+    "e": 0.9
+   },
+   {
+    "s": 0.9,
+    "e": 1.14
+   },
+   {
+    "s": 1.5,
+    "e": 1.84
+   },
+   {
+    "s": 1.84,
+    "e": 1.96
+   },
+   {
+    "s": 2.36,
+    "e": 2.5
+   },
+   {
+    "s": 2.5,
+    "e": 2.86
+   },
+   {
+    "s": 2.86,
+    "e": 3.02
+   },
+   {
+    "s": 3.02,
+    "e": 3.26
+   },
+   {
+    "s": 3.26,
+    "e": 3.44
+   },
+   {
+    "s": 3.44,
+    "e": 3.72
+   },
+   {
+    "s": 3.72,
+    "e": 3.96
+   },
+   {
+    "s": 3.96,
+    "e": 4.28
+   }
+  ],
+  null,
+  [
+   {
+    "s": 0.0,
+    "e": 0.18
+   },
+   {
+    "s": 0.18,
+    "e": 0.38
+   },
+   {
+    "s": 0.38,
+    "e": 0.8
+   },
+   {
+    "s": 1.02,
+    "e": 1.1
+   },
+   {
+    "s": 1.34,
+    "e": 1.46
+   },
+   {
+    "s": 1.82,
+    "e": 2.14
+   },
+   {
+    "s": 2.14,
+    "e": 2.24
+   },
+   {
+    "s": 2.24,
+    "e": 2.32
+   },
+   {
+    "s": 2.32,
+    "e": 2.66
+   },
+   {
+    "s": 2.66,
+    "e": 2.92
+   },
+   {
+    "s": 2.92,
+    "e": 3.18
+   },
+   {
+    "s": 3.18,
+    "e": 3.26
+   },
+   {
+    "s": 3.26,
+    "e": 3.44
+   },
+   {
+    "s": 3.44,
+    "e": 3.6
+   },
+   {
+    "s": 3.6,
+    "e": 3.66
+   },
+   {
+    "s": 3.66,
+    "e": 3.78
+   }
+  ],
+  null
+ ]
+}

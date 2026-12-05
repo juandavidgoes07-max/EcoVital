@@ -1,0 +1,641 @@
+{
+ "formato": "v2",
+ "tipo": "tip",
+ "paleta": "terracota",
+ "marca": false,
+ "resaltar": [
+  "hongo",
+  "hojas",
+  "huerta",
+  "cincuenta",
+  "moscas",
+  "culona",
+  "arrieras"
+ ],
+ "scenes": [
+  {
+   "id": "h1",
+   "plantilla": "gancho",
+   "text": "Las hormigas arrieras cargan hojas todo el día… y no se las comen.",
+   "p": {
+    "heroe": "hormigasHoja",
+    "giroHeroe": 0.06,
+    "escalaHeroe": 0.85,
+    "titulo": "Cargan hojas…<br><b>y no se las comen</b>"
+   }
+  },
+  {
+   "id": "h2",
+   "plantilla": "quiz",
+   "text": "Adivina para qué las quieren. Para cultivar un hongo, como si fuera una huerta.",
+   "p": {
+    "pregunta": "¿Para qué <b>las quieren</b>?",
+    "opciones": [
+     "Para comérselas",
+     "Para cultivar un hongo",
+     "Para hacer el nido"
+    ],
+    "correcta": 1,
+    "heroe": "hormigaHoja",
+    "alzar": 1.1,
+    "giroHeroe": 0.15
+   }
+  },
+  {
+   "id": "h3",
+   "plantilla": "dato",
+   "text": "Bajo tierra mastican las hojas, y con esa pasta alimentan su jardín de hongos.",
+   "p": {
+    "objeto": "hormigueroCorte",
+    "crece": 0.6,
+    "durCrece": 2.2,
+    "giro": 0.04,
+    "escala": 0.78,
+    "y": 1.0,
+    "etiqueta": "Jardín de hongo 🍄"
+   }
+  },
+  {
+   "id": "h4",
+   "plantilla": "sello",
+   "text": "Ese hongo es su comida. Ellas no pueden digerir las hojas; el hongo sí.",
+   "p": {
+    "heroe": "hongoJardin",
+    "texto": "COMEN HONGO",
+    "tipo": "realidad",
+    "giroHeroe": 0.2
+   }
+  },
+  {
+   "id": "h5",
+   "plantilla": "contador",
+   "text": "Y las hormigas que cultivan hongos lo hacen desde hace unos cincuenta millones de años.",
+   "p": {
+    "numero": "50",
+    "palabra": "MILLONES",
+    "size": 2.2
+   }
+  },
+  {
+   "id": "h6",
+   "plantilla": "dato",
+   "text": "Fíjate bien: algunas hormiguitas viajan encima de la hoja, para espantar moscas que las atacan.",
+   "p": {
+    "objeto": "hormigaJinete",
+    "llega": 0.9,
+    "giro": 0.05,
+    "escala": 1.35,
+    "y": 1.3,
+    "etiqueta": "Guardaespaldas 🐜"
+   }
+  },
+  {
+   "id": "h6b",
+   "plantilla": "versus",
+   "text": "En un solo hormiguero viven millones de obreras, y todas son hijas de una sola reina.",
+   "p": {
+    "a": "hormigaHoja",
+    "b": "hormigaCulona",
+    "yA": 1.25,
+    "yB": 1.1,
+    "etA": "Millones de obreras",
+    "etB": "Una sola reina",
+    "colorB": "#ffd23f",
+    "giroHeroe": 0
+   }
+  },
+  {
+   "id": "h7",
+   "plantilla": "persona",
+   "text": "Y en Santander, la reina de la arriera se come tostada: es la famosa hormiga culona.",
+   "p": {
+    "escenario": "calle",
+    "accion": "señalar",
+    "persona": {
+     "tono": 4,
+     "peinado": "largo",
+     "ropa": "#2a6f97",
+     "pelo": "#1a1210"
+    },
+    "objeto": "hormigaCulona",
+    "objetoPos": [
+     1.45,
+     2.0,
+     1.1
+    ],
+    "objetoEscala": 0.5,
+    "sticker": "¡HORMIGA CULONA! 🐜",
+    "stickerY": 1660
+   }
+  },
+  {
+   "id": "h8",
+   "plantilla": "comentario",
+   "text": "Así que esa fila de hojas va para una huerta. Déjame un no sabía aquí abajo.",
+   "p": {
+    "heroe": "hormigaHoja",
+    "palabra": "NO SABÍA",
+    "alzar": 0.3,
+    "giroHeroe": 0.3
+   }
+  }
+ ],
+ "durations": [
+  2.709,
+  3.598,
+  3.803,
+  3.09,
+  3.505,
+  3.756,
+  3.607,
+  3.834,
+  3.585
+ ],
+ "words": [
+  [
+   {
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "s": 0.2,
+    "e": 0.56
+   },
+   {
+    "s": 0.56,
+    "e": 0.86
+   },
+   {
+    "s": 0.86,
+    "e": 1.18
+   },
+   {
+    "s": 1.18,
+    "e": 1.4
+   },
+   {
+    "s": 1.4,
+    "e": 1.52
+   },
+   {
+    "s": 1.52,
+    "e": 1.66
+   },
+   {
+    "s": 1.66,
+    "e": 1.84
+   },
+   {
+    "s": 1.84,
+    "e": 2.06
+   },
+   {
+    "s": 2.06,
+    "e": 2.16
+   },
+   {
+    "s": 2.16,
+    "e": 2.26
+   },
+   {
+    "s": 2.26,
+    "e": 2.34
+   },
+   {
+    "s": 2.34,
+    "e": 2.52
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.48
+   },
+   {
+    "s": 0.48,
+    "e": 0.64
+   },
+   {
+    "s": 0.64,
+    "e": 0.78
+   },
+   {
+    "s": 0.78,
+    "e": 0.88
+   },
+   {
+    "s": 0.88,
+    "e": 1.18
+   },
+   {
+    "s": 1.4,
+    "e": 1.8
+   },
+   {
+    "s": 1.8,
+    "e": 2.18
+   },
+   {
+    "s": 2.18,
+    "e": 2.28
+   },
+   {
+    "s": 2.28,
+    "e": 2.56
+   },
+   {
+    "s": 2.68,
+    "e": 2.8
+   },
+   {
+    "s": 2.8,
+    "e": 2.9
+   },
+   {
+    "s": 2.9,
+    "e": 3.04
+   },
+   {
+    "s": 3.04,
+    "e": 3.16
+   },
+   {
+    "s": 3.16,
+    "e": 3.42
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.32
+   },
+   {
+    "s": 0.32,
+    "e": 0.5
+   },
+   {
+    "s": 0.5,
+    "e": 1.02
+   },
+   {
+    "s": 1.02,
+    "e": 1.14
+   },
+   {
+    "s": 1.14,
+    "e": 1.44
+   },
+   {
+    "s": 1.44,
+    "e": 1.78
+   },
+   {
+    "s": 1.78,
+    "e": 1.92
+   },
+   {
+    "s": 1.92,
+    "e": 2.04
+   },
+   {
+    "s": 2.04,
+    "e": 2.34
+   },
+   {
+    "s": 2.34,
+    "e": 2.94
+   },
+   {
+    "s": 2.94,
+    "e": 3.08
+   },
+   {
+    "s": 3.08,
+    "e": 3.34
+   },
+   {
+    "s": 3.34,
+    "e": 3.44
+   },
+   {
+    "s": 3.44,
+    "e": 3.72
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.28
+   },
+   {
+    "s": 0.28,
+    "e": 0.52
+   },
+   {
+    "s": 0.52,
+    "e": 0.6
+   },
+   {
+    "s": 0.6,
+    "e": 0.68
+   },
+   {
+    "s": 0.68,
+    "e": 0.92
+   },
+   {
+    "s": 1.18,
+    "e": 1.46
+   },
+   {
+    "s": 1.46,
+    "e": 1.54
+   },
+   {
+    "s": 1.54,
+    "e": 1.7
+   },
+   {
+    "s": 1.7,
+    "e": 1.98
+   },
+   {
+    "s": 1.98,
+    "e": 2.12
+   },
+   {
+    "s": 2.12,
+    "e": 2.4
+   },
+   {
+    "s": 2.54,
+    "e": 2.64
+   },
+   {
+    "s": 2.64,
+    "e": 2.8
+   },
+   {
+    "s": 2.8,
+    "e": 2.94
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.18
+   },
+   {
+    "s": 0.18,
+    "e": 0.28
+   },
+   {
+    "s": 0.28,
+    "e": 0.64
+   },
+   {
+    "s": 0.64,
+    "e": 0.72
+   },
+   {
+    "s": 0.72,
+    "e": 1.14
+   },
+   {
+    "s": 1.14,
+    "e": 1.46
+   },
+   {
+    "s": 1.46,
+    "e": 1.7
+   },
+   {
+    "s": 1.7,
+    "e": 1.88
+   },
+   {
+    "s": 1.88,
+    "e": 2.04
+   },
+   {
+    "s": 2.04,
+    "e": 2.2
+   },
+   {
+    "s": 2.2,
+    "e": 2.32
+   },
+   {
+    "s": 2.32,
+    "e": 2.58
+   },
+   {
+    "s": 2.58,
+    "e": 2.92
+   },
+   {
+    "s": 2.92,
+    "e": 3.16
+   },
+   {
+    "s": 3.16,
+    "e": 3.32
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.3
+   },
+   {
+    "s": 0.3,
+    "e": 0.48
+   },
+   {
+    "s": 0.66,
+    "e": 0.84
+   },
+   {
+    "s": 0.84,
+    "e": 1.32
+   },
+   {
+    "s": 1.32,
+    "e": 1.58
+   },
+   {
+    "s": 1.58,
+    "e": 1.82
+   },
+   {
+    "s": 1.82,
+    "e": 1.94
+   },
+   {
+    "s": 1.94,
+    "e": 2.0
+   },
+   {
+    "s": 2.0,
+    "e": 2.24
+   },
+   {
+    "s": 2.24,
+    "e": 2.42
+   },
+   {
+    "s": 2.42,
+    "e": 2.82
+   },
+   {
+    "s": 2.82,
+    "e": 3.14
+   },
+   {
+    "s": 3.14,
+    "e": 3.2
+   },
+   {
+    "s": 3.2,
+    "e": 3.3
+   },
+   {
+    "s": 3.3,
+    "e": 3.64
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.22
+   },
+   {
+    "s": 0.22,
+    "e": 0.32
+   },
+   {
+    "s": 0.32,
+    "e": 0.52
+   },
+   {
+    "s": 0.52,
+    "e": 0.9
+   },
+   {
+    "s": 0.9,
+    "e": 1.12
+   },
+   {
+    "s": 1.12,
+    "e": 1.36
+   },
+   {
+    "s": 1.36,
+    "e": 1.54
+   },
+   {
+    "s": 1.54,
+    "e": 1.9
+   },
+   {
+    "s": 1.9,
+    "e": 2.08
+   },
+   {
+    "s": 2.08,
+    "e": 2.26
+   },
+   {
+    "s": 2.26,
+    "e": 2.46
+   },
+   {
+    "s": 2.46,
+    "e": 2.7
+   },
+   {
+    "s": 2.7,
+    "e": 2.8
+   },
+   {
+    "s": 2.8,
+    "e": 2.94
+   },
+   {
+    "s": 2.94,
+    "e": 3.12
+   },
+   {
+    "s": 3.12,
+    "e": 3.46
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.18
+   },
+   {
+    "s": 0.18,
+    "e": 0.26
+   },
+   {
+    "s": 0.26,
+    "e": 0.72
+   },
+   {
+    "s": 0.96,
+    "e": 1.12
+   },
+   {
+    "s": 1.12,
+    "e": 1.34
+   },
+   {
+    "s": 1.34,
+    "e": 1.44
+   },
+   {
+    "s": 1.44,
+    "e": 1.52
+   },
+   {
+    "s": 1.52,
+    "e": 1.74
+   },
+   {
+    "s": 1.74,
+    "e": 1.88
+   },
+   {
+    "s": 1.88,
+    "e": 2.08
+   },
+   {
+    "s": 2.08,
+    "e": 2.54
+   },
+   {
+    "s": 2.64,
+    "e": 2.74
+   },
+   {
+    "s": 2.74,
+    "e": 2.84
+   },
+   {
+    "s": 2.84,
+    "e": 3.12
+   },
+   {
+    "s": 3.12,
+    "e": 3.36
+   },
+   {
+    "s": 3.36,
+    "e": 3.68
+   }
+  ],
+  null
+ ]
+}

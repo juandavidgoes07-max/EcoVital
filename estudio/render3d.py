@@ -161,6 +161,23 @@ def efectos(ev, dur, sr=44100):
         elif e["tipo"] == "tilin":  # (2026-12-04) campanita de servicio (de mesa): un golpe metálico agudo con cola larga
             m = (t >= st) & (t < st + 1.4); tt = t[m] - st
             sig[m] += .2 * np.exp(-tt * 3.2) * (np.sin(2 * np.pi * 2093 * tt) + .5 * np.sin(2 * np.pi * 2093 * 2.76 * tt) * np.exp(-tt * 6) + .25 * np.sin(2 * np.pi * 2093 * 5.4 * tt) * np.exp(-tt * 10))
+        elif e["tipo"] == "estadio":  # (2026-12-05) hinchada: rumor de estadio (ruido rosado con oleaje) que estalla en "¡GOL!" si trae 'fuerte' (segundo absoluto)
+            L = e.get("d", 3.0); m = (t >= st) & (t < st + L); tt = t[m] - st; n = rng.standard_normal(m.sum()); y = np.zeros_like(n); acc = 0
+            for j in range(len(n)): acc += .12 * (n[j] - acc); y[j] = acc
+            base = .35 + .15 * np.sin(2 * np.pi * .7 * tt) ** 2
+            if e.get("fuerte") is not None:
+                tf = e["fuerte"] - st; base = base + 1.3 * np.clip((tt - tf) / .25, 0, 1) * np.exp(-np.clip(tt - tf, 0, None) * .55)
+            sig[m] += .9 * y * base * np.minimum(1, tt / .3) * np.minimum(1, (L - tt) / .4)
+        elif e["tipo"] == "patada":  # (2026-12-05) patada al balón: golpe hueco de cuero (suave = dominadas)
+            m = (t >= st) & (t < st + .22); tt = t[m] - st; a = .35 if e.get("suave") else 1.0
+            sig[m] += a * (.9 * np.exp(-tt * 35) * np.sin(2 * np.pi * (160 + 260 * np.exp(-tt * 60)) * tt) + .35 * rng.standard_normal(m.sum()) * np.exp(-tt * 90))
+        elif e["tipo"] == "silbato":  # (2026-12-05) pito del árbitro: tono ~2,9 kHz con trino (bolita del pito); largo = pitazo final
+            L = .9 if e.get("largo") else .35; m = (t >= st) & (t < st + L); tt = t[m] - st; f = 2900 + 140 * np.sign(np.sin(2 * np.pi * 38 * tt))
+            sig[m] += .13 * np.sin(2 * np.pi * np.cumsum(f) / sr) * np.minimum(1, tt / .02) * np.minimum(1, (L - tt) / .05)
+        elif e["tipo"] == "globo":  # (2026-12-05) globos que se sueltan: chirrido de caucho que sube (3 glissandos cortos)
+            for kk in (0, .09, .2):
+                m = (t >= st + kk) & (t < st + kk + .16); tt = t[m] - st - kk; f = 600 + 2600 * (tt / .16) ** 1.5
+                sig[m] += .1 * np.sin(2 * np.pi * np.cumsum(f) / sr) * np.sin(np.pi * tt / .16)
         elif e["tipo"] == "teclas":
             for kk in np.arange(st, st + e.get("d", 1), .11):
                 m = (t >= kk) & (t < kk + .03); sig[m] += .35 * rng.standard_normal(m.sum()) * np.exp(-(t[m] - kk) * 200)
