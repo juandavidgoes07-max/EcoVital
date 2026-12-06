@@ -178,6 +178,17 @@ def efectos(ev, dur, sr=44100):
             for kk in (0, .09, .2):
                 m = (t >= st + kk) & (t < st + kk + .16); tt = t[m] - st - kk; f = 600 + 2600 * (tt / .16) ** 1.5
                 sig[m] += .1 * np.sin(2 * np.pi * np.cumsum(f) / sr) * np.sin(np.pi * tt / .16)
+        elif e["tipo"] == "tiza":  # (2026-12-06) tiza en la pizarra: raspones cortos de ruido agudo filtrado con ritmo de escritura
+            L = e.get("d", 1.0); kk = st
+            while kk < st + L:
+                ln = .06 + .05 * rng.random(); m = (t >= kk) & (t < kk + ln); tt = t[m] - kk; n = rng.standard_normal(m.sum()); y = np.zeros_like(n); acc = 0
+                for j in range(len(n)): acc += .55 * (n[j] - acc); y[j] = n[j] - acc
+                sig[m] += .22 * y * np.sin(np.pi * tt / ln) * (1 + .5 * np.sin(2 * np.pi * 70 * tt)); kk += ln + .03 + .05 * rng.random()
+        elif e["tipo"] == "fosforo":  # (2026-12-06) fósforo que se enciende: raspón + chispazo + soplo de la llama
+            m = (t >= st) & (t < st + .12); tt = t[m] - st; sig[m] += .5 * rng.standard_normal(m.sum()) * np.exp(-tt * 25)
+            m = (t >= st + .1) & (t < st + .9); tt = t[m] - st - .1; n = rng.standard_normal(m.sum()); y = np.zeros_like(n); acc = 0
+            for j in range(len(n)): acc += .08 * (n[j] - acc); y[j] = acc
+            sig[m] += 1.2 * y * np.exp(-tt * 3.5) * np.minimum(1, tt / .04)
         elif e["tipo"] == "teclas":
             for kk in np.arange(st, st + e.get("d", 1), .11):
                 m = (t >= kk) & (t < kk + .03); sig[m] += .35 * rng.standard_normal(m.sum()) * np.exp(-(t[m] - kk) * 200)

@@ -1,0 +1,586 @@
+{
+ "formato": "v2",
+ "tipo": "promo",
+ "paleta": "arena",
+ "pasos": 3,
+ "marca": true,
+ "resaltar": [
+  "puesto",
+  "olor",
+  "aluminio",
+  "sudor",
+  "lavanda",
+  "citronela",
+  "contratado",
+  "recibir",
+  "Colombia"
+ ],
+ "scenes": [
+  {
+   "id": "j1",
+   "plantilla": "entrevista",
+   "text": "Hoy entrevisté a dos desodorantes para el puesto de cuidar mi olor. Solo uno se queda.",
+   "p": {
+    "candidatos": [
+     "aerosol",
+     "frasco"
+    ],
+    "aroma": "citronela",
+    "persona": {
+     "tono": 1,
+     "peinado": "moño",
+     "ropa": "#1d4e89",
+     "pelo": "#2b1d16",
+     "gafas": true
+    },
+    "titulo": "SE BUSCA: <b>CUIDAR MI OLOR</b>"
+   }
+  },
+  {
+   "id": "j2",
+   "plantilla": "quiz",
+   "text": "Adivina a quién contraté. Te doy una pista: no fue el que tapa el sudor.",
+   "p": {
+    "pregunta": "¿A quién <b>contraté</b>?",
+    "opciones": [
+     "Al antitranspirante",
+     "Al frasco de vidrio"
+    ],
+    "correcta": 1,
+    "heroe": "frasco",
+    "aroma": "citronela"
+   }
+  },
+  {
+   "id": "j3",
+   "plantilla": "entrevista",
+   "paso": 1,
+   "text": "Pregunta uno: ¿qué haces con mi sudor? El primero dice: lo tapo con aluminio.",
+   "p": {
+    "candidatos": [
+     "aerosol",
+     "frasco"
+    ],
+    "activo": 0,
+    "aroma": "citronela",
+    "persona": {
+     "tono": 1,
+     "peinado": "moño",
+     "ropa": "#1d4e89",
+     "pelo": "#2b1d16",
+     "gafas": true
+    },
+    "hojaT": 0.22,
+    "hoja": {
+     "titulo": "CANDIDATO 1",
+     "lineas": [
+      "Experiencia: tapar el sudor",
+      "Herramienta: sales de aluminio"
+     ]
+    }
+   }
+  },
+  {
+   "id": "j4",
+   "plantilla": "entrevista",
+   "paso": 1,
+   "text": "El segundo responde: te dejo sudar tranquilo, y yo me encargo del olor.",
+   "p": {
+    "candidatos": [
+     "aerosol",
+     "frasco"
+    ],
+    "activo": 1,
+    "aroma": "citronela",
+    "persona": {
+     "tono": 1,
+     "peinado": "moño",
+     "ropa": "#1d4e89",
+     "pelo": "#2b1d16",
+     "gafas": true
+    },
+    "hojaT": 0.18,
+    "hoja": {
+     "titulo": "CANDIDATO 2 · ECOVITAL",
+     "lineas": [
+      "Experiencia: cuidar el olor",
+      "Sin aluminio ✓"
+     ]
+    }
+   }
+  },
+  {
+   "id": "j5",
+   "plantilla": "paso",
+   "paso": 2,
+   "text": "Pregunta dos: ¿a qué hueles? Lavanda con manzanilla, o citronela con árbol de té.",
+   "p": {
+    "n": 2,
+    "heroe": "frasco2",
+    "titulo": "¿A qué <b>hueles</b>?"
+   }
+  },
+  {
+   "id": "j6",
+   "plantilla": "persona",
+   "paso": 2,
+   "text": "Lo probé en plena entrevista, y la oficina quedó con olor a jardín.",
+   "p": {
+    "escenario": "oficina",
+    "accion": "oler",
+    "persona": {
+     "tono": 1,
+     "peinado": "moño",
+     "ropa": "#1d4e89",
+     "pelo": "#2b1d16",
+     "gafas": true
+    },
+    "frasco": true,
+    "aroma": "lavanda",
+    "sticker": "¡QUÉ RICO! 🌿",
+    "stickerY": 1400
+   }
+  },
+  {
+   "id": "j7",
+   "plantilla": "paso",
+   "paso": 3,
+   "text": "Pregunta tres: ¿cuándo trabajas? Después del baño, con la axila bien seca. Un poquito alcanza.",
+   "p": {
+    "n": 3,
+    "heroe": "toalla",
+    "titulo": "¿Cuándo <b>trabajas</b>?",
+    "giroHeroe": 0.3
+   }
+  },
+  {
+   "id": "j8",
+   "plantilla": "entrevista",
+   "text": "Contratado el número dos: empieza hoy en tu casa. Envíos a toda Colombia, y pagas al recibir en la puerta.",
+   "p": {
+    "candidatos": [
+     "aerosol",
+     "frasco"
+    ],
+    "aroma": "citronela",
+    "persona": {
+     "tono": 1,
+     "peinado": "moño",
+     "ropa": "#1d4e89",
+     "pelo": "#2b1d16",
+     "gafas": true
+    },
+    "resultado": "CONTRATADO",
+    "tipoRes": "si",
+    "revela": 1.3,
+    "caja": true,
+    "tCaja": 0.8,
+    "sticker": "¡EMPIEZA HOY! 💼",
+    "stickerY": 1660,
+    "stickerT": 3.0,
+    "selloY": 1360
+   }
+  },
+  {
+   "id": "j9",
+   "plantilla": "comentario",
+   "text": "¿Y tú a cuál contratas? Comenta lavanda o citronela, y mándale esto a tu jefe.",
+   "p": {
+    "heroe": "frasco2",
+    "palabra": "LAVANDA"
+   }
+  }
+ ],
+ "durations": [
+  3.739,
+  3.003,
+  3.42,
+  3.373,
+  3.655,
+  3.293,
+  5.242,
+  4.84,
+  4.1
+ ],
+ "words": [
+  [
+   {
+    "s": 0.0,
+    "e": 0.32
+   },
+   {
+    "s": 0.32,
+    "e": 0.96
+   },
+   {
+    "s": 0.96,
+    "e": 0.98
+   },
+   {
+    "s": 0.98,
+    "e": 1.06
+   },
+   {
+    "s": 1.06,
+    "e": 1.52
+   },
+   {
+    "s": 1.52,
+    "e": 1.7
+   },
+   {
+    "s": 1.7,
+    "e": 1.8
+   },
+   {
+    "s": 1.8,
+    "e": 1.94
+   },
+   {
+    "s": 1.94,
+    "e": 2.1
+   },
+   {
+    "s": 2.1,
+    "e": 2.32
+   },
+   {
+    "s": 2.32,
+    "e": 2.38
+   },
+   {
+    "s": 2.38,
+    "e": 2.64
+   },
+   {
+    "s": 2.96,
+    "e": 3.1
+   },
+   {
+    "s": 3.1,
+    "e": 3.28
+   },
+   {
+    "s": 3.28,
+    "e": 3.4
+   },
+   {
+    "s": 3.4,
+    "e": 3.56
+   }
+  ],
+  null,
+  [
+   {
+    "s": 0.0,
+    "e": 0.4
+   },
+   {
+    "s": 0.4,
+    "e": 0.62
+   },
+   {
+    "s": 0.82,
+    "e": 0.92
+   },
+   {
+    "s": 0.92,
+    "e": 1.1
+   },
+   {
+    "s": 1.1,
+    "e": 1.24
+   },
+   {
+    "s": 1.24,
+    "e": 1.32
+   },
+   {
+    "s": 1.32,
+    "e": 1.62
+   },
+   {
+    "s": 1.76,
+    "e": 1.84
+   },
+   {
+    "s": 1.84,
+    "e": 2.04
+   },
+   {
+    "s": 2.04,
+    "e": 2.3
+   },
+   {
+    "s": 2.5,
+    "e": 2.56
+   },
+   {
+    "s": 2.56,
+    "e": 2.8
+   },
+   {
+    "s": 2.8,
+    "e": 2.9
+   },
+   {
+    "s": 2.9,
+    "e": 3.32
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.22
+   },
+   {
+    "s": 0.22,
+    "e": 0.5
+   },
+   {
+    "s": 0.5,
+    "e": 1.08
+   },
+   {
+    "s": 1.2,
+    "e": 1.3
+   },
+   {
+    "s": 1.3,
+    "e": 1.5
+   },
+   {
+    "s": 1.5,
+    "e": 1.76
+   },
+   {
+    "s": 1.76,
+    "e": 2.22
+   },
+   {
+    "s": 2.22,
+    "e": 2.48
+   },
+   {
+    "s": 2.48,
+    "e": 2.58
+   },
+   {
+    "s": 2.58,
+    "e": 2.66
+   },
+   {
+    "s": 2.66,
+    "e": 2.96
+   },
+   {
+    "s": 2.96,
+    "e": 3.08
+   },
+   {
+    "s": 3.08,
+    "e": 3.28
+   }
+  ],
+  null,
+  [
+   {
+    "s": 0.0,
+    "e": 0.22
+   },
+   {
+    "s": 0.22,
+    "e": 0.58
+   },
+   {
+    "s": 0.58,
+    "e": 0.78
+   },
+   {
+    "s": 0.78,
+    "e": 1.0
+   },
+   {
+    "s": 1.0,
+    "e": 1.48
+   },
+   {
+    "s": 1.48,
+    "e": 1.82
+   },
+   {
+    "s": 1.82,
+    "e": 1.9
+   },
+   {
+    "s": 1.9,
+    "e": 2.28
+   },
+   {
+    "s": 2.28,
+    "e": 2.56
+   },
+   {
+    "s": 2.56,
+    "e": 2.68
+   },
+   {
+    "s": 2.68,
+    "e": 2.86
+   },
+   {
+    "s": 2.86,
+    "e": 2.86
+   },
+   {
+    "s": 2.86,
+    "e": 3.16
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.46
+   },
+   {
+    "s": 0.46,
+    "e": 0.72
+   },
+   {
+    "s": 1.0,
+    "e": 1.28
+   },
+   {
+    "s": 1.28,
+    "e": 1.98
+   },
+   {
+    "s": 2.04,
+    "e": 2.32
+   },
+   {
+    "s": 2.32,
+    "e": 2.54
+   },
+   {
+    "s": 2.54,
+    "e": 2.86
+   },
+   {
+    "s": 3.02,
+    "e": 3.06
+   },
+   {
+    "s": 3.06,
+    "e": 3.18
+   },
+   {
+    "s": 3.18,
+    "e": 3.46
+   },
+   {
+    "s": 3.46,
+    "e": 3.6
+   },
+   {
+    "s": 3.6,
+    "e": 3.96
+   },
+   {
+    "s": 4.26,
+    "e": 4.4
+   },
+   {
+    "s": 4.4,
+    "e": 4.6
+   },
+   {
+    "s": 4.6,
+    "e": 5.12
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.52
+   },
+   {
+    "s": 0.52,
+    "e": 0.6
+   },
+   {
+    "s": 0.6,
+    "e": 0.72
+   },
+   {
+    "s": 0.72,
+    "e": 1.04
+   },
+   {
+    "s": 1.04,
+    "e": 1.36
+   },
+   {
+    "s": 1.36,
+    "e": 1.62
+   },
+   {
+    "s": 1.62,
+    "e": 1.7
+   },
+   {
+    "s": 1.7,
+    "e": 1.78
+   },
+   {
+    "s": 1.78,
+    "e": 2.02
+   },
+   {
+    "s": 2.4,
+    "e": 2.74
+   },
+   {
+    "s": 2.74,
+    "e": 2.82
+   },
+   {
+    "s": 2.82,
+    "e": 2.92
+   },
+   {
+    "s": 2.92,
+    "e": 3.32
+   },
+   {
+    "s": 3.32,
+    "e": 3.62
+   },
+   {
+    "s": 3.62,
+    "e": 3.9
+   },
+   {
+    "s": 3.9,
+    "e": 3.98
+   },
+   {
+    "s": 3.98,
+    "e": 4.22
+   },
+   {
+    "s": 4.22,
+    "e": 4.38
+   },
+   {
+    "s": 4.38,
+    "e": 4.44
+   },
+   {
+    "s": 4.44,
+    "e": 4.56
+   }
+  ],
+  null
+ ]
+}
