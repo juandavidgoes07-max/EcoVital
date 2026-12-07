@@ -1,0 +1,501 @@
+{
+ "formato": "v2",
+ "tipo": "tip",
+ "paleta": "menta",
+ "marca": false,
+ "resaltar": [
+  "transparente",
+  "sangre",
+  "hígado",
+  "noventa",
+  "huesos",
+  "abajo",
+  "noche",
+  "no sabía"
+ ],
+ "scenes": [
+  {
+   "id": "r1",
+   "plantilla": "gancho",
+   "text": "Esta rana se vuelve casi transparente para dormir, y lo logra escondiendo su propia sangre.",
+   "p": {
+    "heroe": "ranaCristal",
+    "duerme": 1.3,
+    "durDuerme": 1.8,
+    "giroHeroe": 0.12,
+    "escalaHeroe": 1.7,
+    "titulo": "Se vuelve<br><b>transparente</b>"
+   }
+  },
+  {
+   "id": "r2",
+   "plantilla": "quiz",
+   "text": "Adivina dónde guarda la sangre mientras duerme. En el hígado, casi toda junta.",
+   "p": {
+    "pregunta": "¿Dónde guarda <b>la sangre</b>?",
+    "opciones": [
+     "En el corazón",
+     "En el hígado",
+     "En las patas"
+    ],
+    "correcta": 1,
+    "heroe": "ranaSola",
+    "alzar": 0.9,
+    "giroHeroe": 0.2,
+    "escalaHeroe": 1.6
+   }
+  },
+  {
+   "id": "r3",
+   "plantilla": "dato",
+   "text": "Mira: la sangre deja de circular, y se va apretando dentro del hígado.",
+   "p": {
+    "objeto": "ranaSangre",
+    "guarda": 0.9,
+    "durGuarda": 2.4,
+    "giro": 0.12,
+    "escala": 2.0,
+    "y": 1.2,
+    "etiqueta": "Hígado ✨"
+   }
+  },
+  {
+   "id": "r4",
+   "plantilla": "contador",
+   "text": "Casi el noventa por ciento de sus glóbulos rojos se queda guardado ahí.",
+   "p": {
+    "numero": "90%",
+    "palabra": "GUARDADA",
+    "size": 1.6
+   }
+  },
+  {
+   "id": "r5",
+   "plantilla": "dato",
+   "text": "Sin la sangre circulando, se le ven los huesos, los ojos y los órganos.",
+   "p": {
+    "objeto": "ranaVientre",
+    "giro": 0,
+    "escala": 1.5,
+    "y": 1.7,
+    "etiqueta": "Huesos y órganos"
+   }
+  },
+  {
+   "id": "r6",
+   "plantilla": "persona",
+   "text": "Duerme durante el día, boca abajo, pegada debajo de una hoja grande.",
+   "p": {
+    "escenario": "oficina",
+    "accion": "sorpresa",
+    "persona": {
+     "tono": 0,
+     "peinado": "calvo",
+     "barba": true,
+     "gafas": true,
+     "ropa": "#1d4e89",
+     "pelo": "#3a2a1e"
+    },
+    "objeto": "ranaDormida",
+    "objetoPos": [
+     0.0,
+     1.05,
+     2.3
+    ],
+    "objetoEscala": 0.45,
+    "sticker": "¡DUERME BOCA ABAJO!",
+    "stickerY": 1680
+   }
+  },
+  {
+   "id": "r7",
+   "plantilla": "versus",
+   "text": "¿Y para qué? La sangre roja resalta sobre el verde de las hojas, y la delata.",
+   "p": {
+    "a": "ranaDespierta",
+    "b": "ranaDormida",
+    "etA": "Despierta",
+    "etB": "Dormida",
+    "colorA": "#ff5a5a",
+    "colorB": "#3ee6b3",
+    "giroHeroe": 0.15,
+    "etY": 1.3,
+    "escalaRana": 0.95
+   }
+  },
+  {
+   "id": "r8",
+   "plantilla": "dato",
+   "text": "De noche despierta, la sangre vuelve a circular, y sale a buscar comida.",
+   "p": {
+    "objeto": "ranaHoja",
+    "despierta": 1.0,
+    "luna": true,
+    "giro": 0.1,
+    "escala": 1.35,
+    "y": 1.1,
+    "etiqueta": "De noche 🌙"
+   }
+  },
+  {
+   "id": "r9",
+   "plantilla": "comentario",
+   "text": "Por eso, para dormir tranquila, se vuelve casi transparente. Déjame un no sabía aquí abajo.",
+   "p": {
+    "heroe": "ranaCristal",
+    "dormida": true,
+    "giroHeroe": 0.1,
+    "escalaHeroe": 1.5,
+    "palabra": "NO SABÍA"
+   }
+  }
+ ],
+ "durations": [
+  4.243,
+  3.684,
+  3.534,
+  3.014,
+  3.421,
+  3.039,
+  3.681,
+  3.648,
+  4.083
+ ],
+ "words": [
+  [
+   {
+    "s": 0.0,
+    "e": 0.3
+   },
+   {
+    "s": 0.3,
+    "e": 0.54
+   },
+   {
+    "s": 0.54,
+    "e": 0.66
+   },
+   {
+    "s": 0.66,
+    "e": 0.88
+   },
+   {
+    "s": 0.88,
+    "e": 1.06
+   },
+   {
+    "s": 1.06,
+    "e": 1.7
+   },
+   {
+    "s": 1.7,
+    "e": 1.84
+   },
+   {
+    "s": 1.84,
+    "e": 2.1
+   },
+   {
+    "s": 2.1,
+    "e": 2.66
+   },
+   {
+    "s": 2.66,
+    "e": 2.76
+   },
+   {
+    "s": 2.76,
+    "e": 3.02
+   },
+   {
+    "s": 3.02,
+    "e": 3.4
+   },
+   {
+    "s": 3.4,
+    "e": 3.54
+   },
+   {
+    "s": 3.54,
+    "e": 3.74
+   },
+   {
+    "s": 3.74,
+    "e": 4.02
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.46
+   },
+   {
+    "s": 0.46,
+    "e": 0.6
+   },
+   {
+    "s": 0.6,
+    "e": 1.0
+   },
+   {
+    "s": 1.0,
+    "e": 1.04
+   },
+   {
+    "s": 1.04,
+    "e": 1.3
+   },
+   {
+    "s": 1.3,
+    "e": 1.52
+   },
+   {
+    "s": 1.52,
+    "e": 1.94
+   },
+   {
+    "s": 2.16,
+    "e": 2.36
+   },
+   {
+    "s": 2.36,
+    "e": 2.48
+   },
+   {
+    "s": 2.48,
+    "e": 2.72
+   },
+   {
+    "s": 2.72,
+    "e": 3.0
+   },
+   {
+    "s": 3.0,
+    "e": 3.2
+   },
+   {
+    "s": 3.2,
+    "e": 3.56
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "s": 0.5,
+    "e": 0.64
+   },
+   {
+    "s": 0.64,
+    "e": 0.9
+   },
+   {
+    "s": 0.9,
+    "e": 1.26
+   },
+   {
+    "s": 1.26,
+    "e": 1.36
+   },
+   {
+    "s": 1.36,
+    "e": 1.68
+   },
+   {
+    "s": 1.68,
+    "e": 2.2
+   },
+   {
+    "s": 2.2,
+    "e": 2.28
+   },
+   {
+    "s": 2.28,
+    "e": 2.36
+   },
+   {
+    "s": 2.36,
+    "e": 2.72
+   },
+   {
+    "s": 2.72,
+    "e": 2.9
+   },
+   {
+    "s": 2.9,
+    "e": 3.16
+   },
+   {
+    "s": 3.16,
+    "e": 3.36
+   }
+  ],
+  null,
+  [
+   {
+    "s": 0.0,
+    "e": 0.24
+   },
+   {
+    "s": 0.24,
+    "e": 0.36
+   },
+   {
+    "s": 0.36,
+    "e": 0.56
+   },
+   {
+    "s": 0.56,
+    "e": 1.1
+   },
+   {
+    "s": 1.28,
+    "e": 1.48
+   },
+   {
+    "s": 1.48,
+    "e": 1.56
+   },
+   {
+    "s": 1.56,
+    "e": 1.68
+   },
+   {
+    "s": 1.68,
+    "e": 1.78
+   },
+   {
+    "s": 1.78,
+    "e": 2.14
+   },
+   {
+    "s": 2.32,
+    "e": 2.34
+   },
+   {
+    "s": 2.34,
+    "e": 2.6
+   },
+   {
+    "s": 2.6,
+    "e": 2.84
+   },
+   {
+    "s": 2.84,
+    "e": 2.94
+   },
+   {
+    "s": 2.94,
+    "e": 3.32
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.34
+   },
+   {
+    "s": 0.34,
+    "e": 0.52
+   },
+   {
+    "s": 0.52,
+    "e": 0.72
+   },
+   {
+    "s": 0.72,
+    "e": 0.88
+   },
+   {
+    "s": 1.14,
+    "e": 1.28
+   },
+   {
+    "s": 1.28,
+    "e": 1.56
+   },
+   {
+    "s": 1.74,
+    "e": 2.02
+   },
+   {
+    "s": 2.02,
+    "e": 2.26
+   },
+   {
+    "s": 2.26,
+    "e": 2.34
+   },
+   {
+    "s": 2.34,
+    "e": 2.44
+   },
+   {
+    "s": 2.44,
+    "e": 2.6
+   },
+   {
+    "s": 2.6,
+    "e": 2.88
+   }
+  ],
+  null,
+  [
+   {
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "s": 0.2,
+    "e": 0.38
+   },
+   {
+    "s": 0.38,
+    "e": 0.92
+   },
+   {
+    "s": 1.24,
+    "e": 1.34
+   },
+   {
+    "s": 1.34,
+    "e": 1.6
+   },
+   {
+    "s": 1.6,
+    "e": 1.88
+   },
+   {
+    "s": 1.88,
+    "e": 1.9
+   },
+   {
+    "s": 1.9,
+    "e": 2.24
+   },
+   {
+    "s": 2.24,
+    "e": 2.7
+   },
+   {
+    "s": 2.7,
+    "e": 2.84
+   },
+   {
+    "s": 2.84,
+    "e": 2.96
+   },
+   {
+    "s": 2.96,
+    "e": 3.1
+   },
+   {
+    "s": 3.1,
+    "e": 3.38
+   }
+  ],
+  null
+ ]
+}
