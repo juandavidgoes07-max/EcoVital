@@ -19,7 +19,7 @@
  "scenes": [
   {
    "plantilla": "revista",
-   "text": "Voltea tu desodorante y busca una palabra: aluminio. Casi nadie la lee.",
+   "text": "Voltea tu desodorante y busca una palabra: aluminio. Casi nadie la mira.",
    "p": {
     "arriba": "voltea tu desodorante y busca",
     "palabra": "Aluminio",
@@ -35,7 +35,7 @@
   },
   {
    "plantilla": "revista",
-   "text": "En la etiqueta suele salir en inglés: aluminum chlorohydrate, o algo parecido.",
+   "text": "En la etiqueta, casi siempre aparece en inglés y en letra pequeña.",
    "p": {
     "palabra": "Etiqueta",
     "tam": 190,
@@ -183,22 +183,25 @@
   },
   {
    "plantilla": "revista",
-   "text": "Oferta de diciembre: desde treinta y nueve mil novecientos, con envío gratis a toda Colombia.",
+   "text": "Voltéalo y lo confirmas: cero aluminio. Y en diciembre, desde treinta y nueve mil novecientos, con envío gratis.",
    "p": {
-    "fondo": "cielo",
-    "foto": "ambos",
-    "fotoY": 860,
-    "fotoW": 420,
-    "cita": "Oferta de diciembre<br><i>desde $39.900</i>",
-    "citaY": 1160,
-    "citaT": 0.3,
+    "arriba": "voltéalo:",
+    "palabra": "Cero aluminio",
+    "tam": 140,
+    "fondo": "menta",
+    "foto": "citronela",
+    "fotoY": 1000,
+    "fotoW": 560,
+    "sello": "DESDE $39.900",
+    "selloY": 1430,
+    "selloT": 2.2,
     "pills": [
      {
-      "t": "ENVÍO GRATIS A TODA COLOMBIA",
+      "t": "ENVÍO GRATIS",
       "x": 540,
-      "y": 1500,
-      "cls": "acento",
-      "at": 1.0
+      "y": 1600,
+      "at": 3.0,
+      "cls": "acento"
      }
     ]
    },
@@ -206,24 +209,301 @@
   },
   {
    "plantilla": "revista",
-   "text": "Dale clic abajo y pide el tuyo. Y hoy, voltea tu desodorante.",
+   "text": "Dale clic abajo, y cuando te llegue, voltéalo tú también.",
    "p": {
-    "arriba": "elige el tuyo",
-    "palabra": "Pídelo",
+    "arriba": "cuando te llegue,",
+    "palabra": "Voltéalo",
+    "tam": 190,
     "fondo": "lila",
-    "foto": "ambos",
-    "fotoY": 1040,
+    "foto": "lavanda",
+    "fotoY": 1030,
+    "fotoW": 600,
     "pills": [
      {
       "t": "👇 DALE CLIC ABAJO",
       "x": 540,
       "y": 1460,
-      "cls": "acento",
-      "at": 0.6
+      "at": 0.6,
+      "cls": "acento"
      }
     ]
    },
    "id": "ad02_9"
   }
+ ],
+ "durations": [
+  4.131,
+  3.03,
+  3.478,
+  3.315,
+  2.717,
+  3.065,
+  3.005,
+  5.438,
+  2.636
+ ],
+ "words": [
+  [
+   {
+    "s": 0.0,
+    "e": 0.52
+   },
+   {
+    "s": 0.52,
+    "e": 0.62
+   },
+   {
+    "s": 0.62,
+    "e": 1.18
+   },
+   {
+    "s": 1.18,
+    "e": 1.4
+   },
+   {
+    "s": 1.4,
+    "e": 1.62
+   },
+   {
+    "s": 1.62,
+    "e": 1.8
+   },
+   {
+    "s": 1.8,
+    "e": 2.14
+   },
+   {
+    "s": 2.4,
+    "e": 2.94
+   },
+   {
+    "s": 3.18,
+    "e": 3.36
+   },
+   {
+    "s": 3.36,
+    "e": 3.64
+   },
+   {
+    "s": 3.64,
+    "e": 3.8
+   },
+   {
+    "s": 3.8,
+    "e": 3.96
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "s": 0.2,
+    "e": 0.28
+   },
+   {
+    "s": 0.28,
+    "e": 0.72
+   },
+   {
+    "s": 0.84,
+    "e": 0.96
+   },
+   {
+    "s": 0.96,
+    "e": 1.28
+   },
+   {
+    "s": 1.28,
+    "e": 1.66
+   },
+   {
+    "s": 1.66,
+    "e": 1.78
+   },
+   {
+    "s": 1.78,
+    "e": 2.0
+   },
+   {
+    "s": 2.0,
+    "e": 2.3
+   },
+   {
+    "s": 2.3,
+    "e": 2.36
+   },
+   {
+    "s": 2.36,
+    "e": 2.56
+   },
+   {
+    "s": 2.56,
+    "e": 2.76
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.36
+   },
+   {
+    "s": 0.36,
+    "e": 0.5
+   },
+   {
+    "s": 0.5,
+    "e": 0.62
+   },
+   {
+    "s": 0.62,
+    "e": 0.94
+   },
+   {
+    "s": 0.94,
+    "e": 1.22
+   },
+   {
+    "s": 1.22,
+    "e": 1.36
+   },
+   {
+    "s": 1.36,
+    "e": 1.62
+   },
+   {
+    "s": 1.62,
+    "e": 1.7
+   },
+   {
+    "s": 1.7,
+    "e": 1.94
+   },
+   {
+    "s": 2.12,
+    "e": 2.18
+   },
+   {
+    "s": 2.18,
+    "e": 2.3
+   },
+   {
+    "s": 2.3,
+    "e": 2.4
+   },
+   {
+    "s": 2.4,
+    "e": 2.6
+   },
+   {
+    "s": 2.6,
+    "e": 3.34
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.24
+   },
+   {
+    "s": 0.24,
+    "e": 0.84
+   },
+   {
+    "s": 1.14,
+    "e": 1.2
+   },
+   {
+    "s": 1.2,
+    "e": 1.5
+   },
+   {
+    "s": 1.66,
+    "e": 1.8
+   },
+   {
+    "s": 1.8,
+    "e": 2.0
+   },
+   {
+    "s": 2.0,
+    "e": 2.12
+   },
+   {
+    "s": 2.12,
+    "e": 2.42
+   },
+   {
+    "s": 2.68,
+    "e": 2.9
+   },
+   {
+    "s": 2.9,
+    "e": 3.0
+   },
+   {
+    "s": 3.0,
+    "e": 3.18
+   }
+  ],
+  null,
+  null,
+  [
+   {
+    "s": 0.0,
+    "e": 0.18
+   },
+   {
+    "s": 0.18,
+    "e": 0.26
+   },
+   {
+    "s": 0.26,
+    "e": 0.38
+   },
+   {
+    "s": 0.38,
+    "e": 0.64
+   },
+   {
+    "s": 0.64,
+    "e": 0.86
+   },
+   {
+    "s": 0.86,
+    "e": 1.08
+   },
+   {
+    "s": 1.08,
+    "e": 1.5
+   },
+   {
+    "s": 1.76,
+    "e": 2.02
+   },
+   {
+    "s": 2.02,
+    "e": 2.14
+   },
+   {
+    "s": 2.14,
+    "e": 2.26
+   },
+   {
+    "s": 2.26,
+    "e": 2.44
+   },
+   {
+    "s": 2.44,
+    "e": 2.62
+   },
+   {
+    "s": 2.62,
+    "e": 2.76
+   }
+  ],
+  null,
+  null
  ]
 }

@@ -1,0 +1,189 @@
+{
+ "formato": "v2",
+ "tipo": "promo",
+ "estilo": "editorial",
+ "paleta": "terracota",
+ "marca": true,
+ "resaltar": [
+  "receta",
+  "novena",
+  "sécate",
+  "poquito",
+  "minuto",
+  "aluminio",
+  "sirve",
+  "diciembre",
+  "gratis",
+  "clic",
+  "lavanda",
+  "citronela",
+  "aluminio"
+ ],
+ "scenes": [
+  {
+   "plantilla": "revista",
+   "text": "Hoy en la cocina: la receta para una novena sin mal olor. Anota los ingredientes.",
+   "p": {
+    "arriba": "programa de cocina:",
+    "palabra": "Receta",
+    "fondo": "crema",
+    "receta": {
+     "titulo": "RECETA DE DICIEMBRE",
+     "nombre": "Novena sin mal olor",
+     "items": [
+      "1 ducha",
+      "1 toalla para secar bien",
+      "Un poquito de EcoVital",
+      "1 minuto de espera",
+      "9 noches de baile"
+     ],
+     "y": 640
+    }
+   },
+   "id": "ad05_1"
+  },
+  {
+   "plantilla": "revista",
+   "text": "Primero, después de la ducha, sécate muy bien las axilas.",
+   "p": {
+    "arriba": "paso uno,",
+    "palabra": "Sécate",
+    "abajo": "muy bien",
+    "fondo": "cielo",
+    "heroe": "toalla",
+    "escala": 1.0,
+    "heroeY": 1.0,
+    "giro": 0.3,
+    "colorMedallon": "#d6eaf5"
+   },
+   "id": "ad05_2"
+  },
+  {
+   "plantilla": "revista",
+   "text": "Luego, un poquito de desodorante natural en cada axila.",
+   "p": {
+    "arriba": "paso dos,",
+    "palabra": "Un poquito",
+    "tam": 170,
+    "fondo": "rosa",
+    "foto": "lavanda",
+    "fotoY": 1030,
+    "fotoW": 620,
+    "pills": [
+     {
+      "t": "EN CADA AXILA",
+      "x": 820,
+      "y": 1420,
+      "at": 1.2,
+      "cls": "acento"
+     }
+    ]
+   },
+   "id": "ad05_3"
+  },
+  {
+   "plantilla": "revista",
+   "text": "Deja reposar un minuto antes de la camisa, como en toda buena receta.",
+   "p": {
+    "arriba": "paso tres, reposar",
+    "palabra": "1 minuto",
+    "tam": 190,
+    "fondo": "papel",
+    "heroe": "reloj",
+    "escala": 0.8,
+    "heroeY": 0.6,
+    "giro": 0.3
+   },
+   "id": "ad05_4"
+  },
+  {
+   "plantilla": "revista",
+   "text": "Ojo con el ingrediente que no lleva: aluminio. No tapa el sudor, cuida el olor.",
+   "p": {
+    "arriba": "el ingrediente que no lleva:",
+    "palabra": "Aluminio",
+    "tam": 200,
+    "fondo": "menta",
+    "heroe": "aerosol",
+    "escala": 1.0,
+    "heroeY": 0.4,
+    "giro": 0.3,
+    "colorMedallon": "#f3dcd6",
+    "pills": [
+     {
+      "t": "CERO",
+      "x": 540,
+      "y": 1420,
+      "cls": "acento"
+     }
+    ]
+   },
+   "id": "ad05_5"
+  },
+  {
+   "plantilla": "revista",
+   "text": "Y listo: sirve para nueve noches de novena y baile.",
+   "p": {
+    "arriba": "y listo, rinde",
+    "palabra": "9 noches",
+    "tam": 190,
+    "fondo": "crema",
+    "heroe": "arbolNavidad",
+    "escala": 1.0,
+    "heroeY": 0.9,
+    "giro": 0.3,
+    "colorMedallon": "#f4e7c6"
+   },
+   "id": "ad05_6"
+  },
+  {
+   "plantilla": "revista",
+   "text": "Y el ingrediente principal está en oferta: desde treinta y nueve mil novecientos, con envío gratis.",
+   "p": {
+    "arriba": "el ingrediente",
+    "palabra": "Principal",
+    "tam": 180,
+    "fondo": "crema",
+    "receta": {
+     "titulo": "INGREDIENTE PRINCIPAL",
+     "nombre": "EcoVital en oferta",
+     "items": [
+      "Desde $39.900",
+      "Envío gratis a toda Colombia",
+      "Un clic abajo"
+     ],
+     "y": 640
+    },
+    "foto": "citronela",
+    "fotoY": 1330,
+    "fotoW": 330,
+    "fotoT": 0.6,
+    "fotoX": 820
+   },
+   "id": "ad05_7"
+  },
+  {
+   "plantilla": "revista",
+   "text": "Dale clic abajo, consigue el ingrediente principal, y buen provecho.",
+   "p": {
+    "arriba": "y buen",
+    "palabra": "Provecho",
+    "tam": 190,
+    "fondo": "rosa",
+    "foto": "citronela",
+    "fotoY": 1030,
+    "pills": [
+     {
+      "t": "👇 PÍDELO AQUÍ ABAJO",
+      "x": 540,
+      "y": 1460,
+      "at": 0.6,
+      "cls": "acento"
+     }
+    ],
+    "fotoW": 600
+   },
+   "id": "ad05_8"
+  }
+ ]
+}

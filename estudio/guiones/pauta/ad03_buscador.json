@@ -1,0 +1,608 @@
+{
+ "formato": "v2",
+ "tipo": "promo",
+ "estilo": "editorial",
+ "paleta": "noche",
+ "marca": true,
+ "resaltar": [
+  "busqué",
+  "axila",
+  "bacterias",
+  "tapar",
+  "cuida",
+  "dos",
+  "diciembre",
+  "gratis",
+  "clic",
+  "lavanda",
+  "citronela",
+  "aluminio"
+ ],
+ "scenes": [
+  {
+   "plantilla": "revista",
+   "text": "Busqué por qué me huele la axila, y la respuesta no era el sudor.",
+   "p": {
+    "arriba": "lo que todos",
+    "palabra": "Busqué",
+    "fondo": "cielo",
+    "buscador": {
+     "texto": "por qué huele mi axila",
+     "sugerencias": [
+      "por qué huele mi axila si me bañé",
+      "por qué huele mi axila con nervios",
+      "por qué huele mi axila en diciembre"
+     ],
+     "elige": 0,
+     "y": 720
+    }
+   },
+   "id": "ad03_1"
+  },
+  {
+   "plantilla": "revista",
+   "text": "Aunque te bañes, el sudor sale casi sin olor. Lo que huele aparece después.",
+   "p": {
+    "arriba": "recién bañado, el",
+    "palabra": "Sudor",
+    "abajo": "casi no huele",
+    "fondo": "papel",
+    "heroe": "gota",
+    "escala": 1.1,
+    "giro": 0.4,
+    "pills": [
+     {
+      "t": "AGUA Y SAL",
+      "x": 540,
+      "y": 1420
+     }
+    ]
+   },
+   "id": "ad03_2"
+  },
+  {
+   "plantilla": "revista",
+   "text": "Las bacterias de tu piel descomponen el sudor, y ahí nace el olor.",
+   "p": {
+    "arriba": "el olor lo hacen las",
+    "palabra": "Bacterias",
+    "tam": 200,
+    "fondo": "crema",
+    "heroe": "pielBacterias",
+    "escala": 1.05,
+    "heroeY": 1.0,
+    "giro": 0.15,
+    "pills": [
+     {
+      "t": "BACTERIAS",
+      "x": 250,
+      "y": 760,
+      "at": 1.0,
+      "a": [
+       420,
+       880
+      ]
+     }
+    ]
+   },
+   "id": "ad03_3"
+  },
+  {
+   "plantilla": "revista",
+   "text": "Segunda búsqueda: ¿y si lo tapo? Eso hace el antitranspirante, con sales de aluminio.",
+   "p": {
+    "arriba": "segunda búsqueda",
+    "palabra": "¿Tapar?",
+    "fondo": "lila",
+    "buscador": {
+     "texto": "cómo tapar el sudor",
+     "sugerencias": [
+      "antitranspirante con aluminio",
+      "desodorante natural sin aluminio"
+     ],
+     "elige": 0,
+     "y": 720
+    }
+   },
+   "id": "ad03_4"
+  },
+  {
+   "plantilla": "revista",
+   "text": "Un desodorante natural no tapa el sudor: cuida el olor, con aroma de plantas.",
+   "p": {
+    "arriba": "un desodorante natural",
+    "palabra": "Cuida",
+    "abajo": "el olor",
+    "fondo": "rosa",
+    "foto": "lavanda",
+    "fotoY": 1030,
+    "fotoW": 620,
+    "pills": [
+     {
+      "t": "SIN ALUMINIO",
+      "x": 820,
+      "y": 1420,
+      "at": 1.2,
+      "cls": "acento"
+     }
+    ]
+   },
+   "id": "ad03_5"
+  },
+  {
+   "plantilla": "revista",
+   "text": "Y viene en dos aromas: lavanda con manzanilla, o citronela con árbol de té.",
+   "p": {
+    "arriba": "y viene en",
+    "palabra": "Dos aromas",
+    "tam": 170,
+    "fondo": "menta",
+    "foto": "ambos",
+    "fotoY": 1040,
+    "pills": [
+     {
+      "t": "LAVANDA Y MANZANILLA",
+      "x": 320,
+      "y": 1420,
+      "at": 1.0
+     },
+     {
+      "t": "CITRONELA Y ÁRBOL DE TÉ",
+      "x": 760,
+      "y": 1500,
+      "at": 1.5,
+      "cls": "clara"
+     }
+    ]
+   },
+   "id": "ad03_6"
+  },
+  {
+   "plantilla": "revista",
+   "text": "Última búsqueda: desodorante natural con envío gratis. Y aparece: desde treinta y nueve mil novecientos.",
+   "p": {
+    "arriba": "última búsqueda",
+    "palabra": "Encontrado",
+    "tam": 170,
+    "fondo": "cielo",
+    "buscador": {
+     "texto": "desodorante natural envío gratis",
+     "sugerencias": [
+      "EcoVital · desde $39.900 · envío gratis",
+      "desodorante natural sin aluminio",
+      "regalo útil para diciembre"
+     ],
+     "elige": 0,
+     "y": 700,
+     "eligeT": 0.55
+    }
+   },
+   "id": "ad03_7"
+  },
+  {
+   "plantilla": "revista",
+   "text": "Solo te falta un clic: dale abajo y pide el tuyo.",
+   "p": {
+    "arriba": "solo te falta un",
+    "palabra": "Clic",
+    "tam": 230,
+    "fondo": "papel",
+    "foto": "ambos",
+    "fotoY": 1040,
+    "pills": [
+     {
+      "t": "👇 AQUÍ ABAJO",
+      "x": 540,
+      "y": 1460,
+      "at": 0.6,
+      "cls": "acento"
+     }
+    ]
+   },
+   "id": "ad03_8"
+  }
+ ],
+ "durations": [
+  2.825,
+  3.526,
+  3.121,
+  4.054,
+  3.614,
+  3.404,
+  4.637,
+  2.843
+ ],
+ "words": [
+  [
+   {
+    "s": 0.0,
+    "e": 0.34
+   },
+   {
+    "s": 0.34,
+    "e": 0.5
+   },
+   {
+    "s": 0.5,
+    "e": 0.6
+   },
+   {
+    "s": 0.6,
+    "e": 0.7
+   },
+   {
+    "s": 0.7,
+    "e": 0.94
+   },
+   {
+    "s": 0.94,
+    "e": 1.04
+   },
+   {
+    "s": 1.04,
+    "e": 1.34
+   },
+   {
+    "s": 1.34,
+    "e": 1.6
+   },
+   {
+    "s": 1.6,
+    "e": 1.7
+   },
+   {
+    "s": 1.7,
+    "e": 1.92
+   },
+   {
+    "s": 1.92,
+    "e": 2.22
+   },
+   {
+    "s": 2.22,
+    "e": 2.34
+   },
+   {
+    "s": 2.34,
+    "e": 2.44
+   },
+   {
+    "s": 2.44,
+    "e": 2.7
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.26
+   },
+   {
+    "s": 0.26,
+    "e": 0.42
+   },
+   {
+    "s": 0.42,
+    "e": 0.74
+   },
+   {
+    "s": 0.84,
+    "e": 0.9
+   },
+   {
+    "s": 0.9,
+    "e": 1.16
+   },
+   {
+    "s": 1.16,
+    "e": 1.32
+   },
+   {
+    "s": 1.32,
+    "e": 1.54
+   },
+   {
+    "s": 1.54,
+    "e": 1.76
+   },
+   {
+    "s": 1.76,
+    "e": 2.1
+   },
+   {
+    "s": 2.28,
+    "e": 2.44
+   },
+   {
+    "s": 2.44,
+    "e": 2.54
+   },
+   {
+    "s": 2.54,
+    "e": 2.76
+   },
+   {
+    "s": 2.76,
+    "e": 3.0
+   },
+   {
+    "s": 3.0,
+    "e": 3.3
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.18
+   },
+   {
+    "s": 0.18,
+    "e": 0.56
+   },
+   {
+    "s": 0.56,
+    "e": 0.66
+   },
+   {
+    "s": 0.66,
+    "e": 0.74
+   },
+   {
+    "s": 0.74,
+    "e": 0.96
+   },
+   {
+    "s": 0.96,
+    "e": 1.48
+   },
+   {
+    "s": 1.48,
+    "e": 1.6
+   },
+   {
+    "s": 1.6,
+    "e": 1.94
+   },
+   {
+    "s": 1.94,
+    "e": 2.32
+   },
+   {
+    "s": 2.32,
+    "e": 2.42
+   },
+   {
+    "s": 2.42,
+    "e": 2.7
+   },
+   {
+    "s": 2.7,
+    "e": 2.78
+   },
+   {
+    "s": 2.78,
+    "e": 3.0
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.5
+   },
+   {
+    "s": 0.5,
+    "e": 0.92
+   },
+   {
+    "s": 0.92,
+    "e": 1.14
+   },
+   {
+    "s": 1.14,
+    "e": 1.24
+   },
+   {
+    "s": 1.24,
+    "e": 1.34
+   },
+   {
+    "s": 1.34,
+    "e": 1.7
+   },
+   {
+    "s": 1.7,
+    "e": 2.14
+   },
+   {
+    "s": 2.14,
+    "e": 2.32
+   },
+   {
+    "s": 2.32,
+    "e": 2.42
+   },
+   {
+    "s": 2.42,
+    "e": 3.02
+   },
+   {
+    "s": 3.02,
+    "e": 3.22
+   },
+   {
+    "s": 3.22,
+    "e": 3.42
+   },
+   {
+    "s": 3.42,
+    "e": 3.54
+   },
+   {
+    "s": 3.54,
+    "e": 3.9
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.24
+   },
+   {
+    "s": 0.24,
+    "e": 0.76
+   },
+   {
+    "s": 0.76,
+    "e": 1.1
+   },
+   {
+    "s": 1.1,
+    "e": 1.4
+   },
+   {
+    "s": 1.4,
+    "e": 1.6
+   },
+   {
+    "s": 1.6,
+    "e": 1.74
+   },
+   {
+    "s": 1.74,
+    "e": 2.04
+   },
+   {
+    "s": 2.14,
+    "e": 2.32
+   },
+   {
+    "s": 2.32,
+    "e": 2.4
+   },
+   {
+    "s": 2.4,
+    "e": 2.62
+   },
+   {
+    "s": 2.62,
+    "e": 2.82
+   },
+   {
+    "s": 2.82,
+    "e": 3.0
+   },
+   {
+    "s": 3.0,
+    "e": 3.14
+   },
+   {
+    "s": 3.14,
+    "e": 3.48
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.18
+   },
+   {
+    "s": 0.18,
+    "e": 0.36
+   },
+   {
+    "s": 0.36,
+    "e": 0.54
+   },
+   {
+    "s": 0.54,
+    "e": 0.88
+   },
+   {
+    "s": 1.18,
+    "e": 1.28
+   },
+   {
+    "s": 1.28,
+    "e": 1.42
+   },
+   {
+    "s": 1.42,
+    "e": 1.56
+   },
+   {
+    "s": 1.56,
+    "e": 2.02
+   },
+   {
+    "s": 2.02,
+    "e": 2.32
+   },
+   {
+    "s": 2.32,
+    "e": 2.72
+   },
+   {
+    "s": 2.72,
+    "e": 2.88
+   },
+   {
+    "s": 2.88,
+    "e": 3.08
+   },
+   {
+    "s": 3.08,
+    "e": 3.18
+   },
+   {
+    "s": 3.18,
+    "e": 3.28
+   }
+  ],
+  null,
+  [
+   {
+    "s": 0.0,
+    "e": 0.36
+   },
+   {
+    "s": 0.36,
+    "e": 0.54
+   },
+   {
+    "s": 0.54,
+    "e": 0.7
+   },
+   {
+    "s": 0.7,
+    "e": 0.86
+   },
+   {
+    "s": 0.86,
+    "e": 1.08
+   },
+   {
+    "s": 1.34,
+    "e": 1.5
+   },
+   {
+    "s": 1.5,
+    "e": 1.8
+   },
+   {
+    "s": 1.8,
+    "e": 2.1
+   },
+   {
+    "s": 2.1,
+    "e": 2.38
+   },
+   {
+    "s": 2.38,
+    "e": 2.44
+   },
+   {
+    "s": 2.44,
+    "e": 2.72
+   }
+  ]
+ ]
+}

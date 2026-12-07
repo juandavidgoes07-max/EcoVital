@@ -1,0 +1,447 @@
+{
+ "formato": "v2",
+ "tipo": "promo",
+ "estilo": "editorial",
+ "paleta": "lila",
+ "marca": true,
+ "resaltar": [
+  "dónde",
+  "nivel",
+  "encontrado",
+  "aluminio",
+  "aromas",
+  "diciembre",
+  "gratis",
+  "clic",
+  "lavanda",
+  "citronela",
+  "aluminio"
+ ],
+ "scenes": [
+  {
+   "plantilla": "revista",
+   "text": "¿Encuentras el desodorante en esta sala de Navidad? Tienes tres segundos.",
+   "p": {
+    "palabra": "¿Dónde está?",
+    "tam": 160,
+    "fondo": "lila",
+    "nubes": false,
+    "escena": [
+     {
+      "o": "regalo",
+      "x": -1.8,
+      "y": 2.9,
+      "z": 0,
+      "s": 0.5,
+      "ry": 0.0
+     },
+     {
+      "o": "arbolNavidad",
+      "x": 0.2,
+      "y": 3.0,
+      "z": 0,
+      "s": 0.45,
+      "ry": 0.7
+     },
+     {
+      "o": "bunuelos",
+      "x": 1.8,
+      "y": 2.8,
+      "z": 0,
+      "s": 0.45,
+      "ry": 1.4
+     },
+     {
+      "o": "taza",
+      "x": -1.0,
+      "y": 1.6,
+      "z": 0,
+      "s": 0.5,
+      "ry": 2.0999999999999996
+     },
+     {
+      "o": "toalla",
+      "x": 1.3,
+      "y": 1.7,
+      "z": 0,
+      "s": 0.5,
+      "ry": 2.8
+     },
+     {
+      "o": "botella",
+      "x": -1.9,
+      "y": 0.6,
+      "z": 0,
+      "s": 0.42,
+      "ry": 0.5
+     },
+     {
+      "o": "cajaEnvio",
+      "x": 0.0,
+      "y": 0.4,
+      "z": 0,
+      "s": 0.45,
+      "ry": 1.1999999999999993
+     },
+     {
+      "o": "manzana2",
+      "x": 1.9,
+      "y": 0.5,
+      "z": 0,
+      "s": 0.42,
+      "ry": 1.8999999999999995
+     },
+     {
+      "o": "naranja",
+      "x": -0.9,
+      "y": -0.4,
+      "z": 0,
+      "s": 0.45,
+      "ry": 2.5999999999999996
+     },
+     {
+      "o": "regalo",
+      "x": 1.2,
+      "y": -0.3,
+      "z": 0,
+      "s": 0.45,
+      "ry": 0.2999999999999998
+     },
+     {
+      "o": "frasco",
+      "aroma": "lavanda",
+      "x": 1.45,
+      "y": 0.0,
+      "z": 0.3,
+      "s": 0.22
+     }
+    ],
+    "revela": 2.9,
+    "num": {
+     "pre": "⏱️ ",
+     "desde": 3,
+     "hasta": 1,
+     "y": 1470
+    }
+   },
+   "id": "ad06_1"
+  },
+  {
+   "plantilla": "revista",
+   "text": "Nivel dos: este es más difícil. Mira bien entre los regalos.",
+   "p": {
+    "palabra": "Nivel 2",
+    "tam": 190,
+    "fondo": "rosa",
+    "nubes": false,
+    "escena": [
+     {
+      "o": "toalla",
+      "x": 1.3,
+      "y": 1.7,
+      "z": 0,
+      "s": 0.5,
+      "ry": 0.0
+     },
+     {
+      "o": "botella",
+      "x": -1.9,
+      "y": 0.6,
+      "z": 0,
+      "s": 0.42,
+      "ry": 0.7
+     },
+     {
+      "o": "cajaEnvio",
+      "x": 0.0,
+      "y": 0.4,
+      "z": 0,
+      "s": 0.45,
+      "ry": 1.4
+     },
+     {
+      "o": "manzana2",
+      "x": 1.9,
+      "y": 0.5,
+      "z": 0,
+      "s": 0.42,
+      "ry": 2.0999999999999996
+     },
+     {
+      "o": "naranja",
+      "x": -0.9,
+      "y": -0.4,
+      "z": 0,
+      "s": 0.45,
+      "ry": 2.8
+     },
+     {
+      "o": "regalo",
+      "x": 1.2,
+      "y": -0.3,
+      "z": 0,
+      "s": 0.45,
+      "ry": 0.5
+     },
+     {
+      "o": "regalo",
+      "x": -1.8,
+      "y": 2.9,
+      "z": 0,
+      "s": 0.5,
+      "ry": 1.1999999999999993
+     },
+     {
+      "o": "arbolNavidad",
+      "x": 0.2,
+      "y": 3.0,
+      "z": 0,
+      "s": 0.45,
+      "ry": 1.8999999999999995
+     },
+     {
+      "o": "bunuelos",
+      "x": 1.8,
+      "y": 2.8,
+      "z": 0,
+      "s": 0.45,
+      "ry": 2.5999999999999996
+     },
+     {
+      "o": "taza",
+      "x": -1.0,
+      "y": 1.6,
+      "z": 0,
+      "s": 0.5,
+      "ry": 0.2999999999999998
+     },
+     {
+      "o": "frasco",
+      "aroma": "lavanda",
+      "x": -1.5,
+      "y": 2.3,
+      "z": 0.3,
+      "s": 0.22
+     }
+    ],
+    "revela": 2.6
+   },
+   "id": "ad06_2"
+  },
+  {
+   "plantilla": "revista",
+   "text": "Ahí estaba: frasco de vidrio con tapa dorada, de sesenta gramos.",
+   "p": {
+    "arriba": "ahí estaba,",
+    "palabra": "Encontrado",
+    "tam": 170,
+    "fondo": "papel",
+    "foto": "lavanda",
+    "fotoY": 1030,
+    "fotoW": 620,
+    "pills": [
+     {
+      "t": "FRASCO DE VIDRIO",
+      "x": 260,
+      "y": 720,
+      "at": 0.8
+     },
+     {
+      "t": "60 G",
+      "x": 860,
+      "y": 1380,
+      "at": 1.3,
+      "cls": "acento"
+     }
+    ]
+   },
+   "id": "ad06_3"
+  },
+  {
+   "plantilla": "revista",
+   "text": "Y lo que no vas a encontrar adentro: aluminio. No tapa el sudor, cuida el olor.",
+   "p": {
+    "arriba": "lo que no vas a encontrar:",
+    "palabra": "Aluminio",
+    "tam": 200,
+    "fondo": "cielo",
+    "heroe": "aerosol",
+    "escala": 1.0,
+    "heroeY": 0.4,
+    "giro": 0.3,
+    "colorMedallon": "#f3dcd6",
+    "pills": [
+     {
+      "t": "CUIDA EL OLOR",
+      "x": 540,
+      "y": 1420,
+      "cls": "clara"
+     }
+    ]
+   },
+   "id": "ad06_4"
+  },
+  {
+   "plantilla": "revista",
+   "text": "Viene en lavanda con manzanilla, o citronela con árbol de té.",
+   "p": {
+    "arriba": "y viene en",
+    "palabra": "Dos aromas",
+    "tam": 170,
+    "fondo": "menta",
+    "foto": "ambos",
+    "fotoY": 1040,
+    "pills": [
+     {
+      "t": "LAVANDA",
+      "x": 320,
+      "y": 1420,
+      "at": 1.0
+     },
+     {
+      "t": "CITRONELA",
+      "x": 760,
+      "y": 1420,
+      "at": 1.4,
+      "cls": "clara"
+     }
+    ]
+   },
+   "id": "ad06_5"
+  },
+  {
+   "plantilla": "revista",
+   "text": "Último nivel: encuéntralo en oferta, desde treinta y nueve mil novecientos, con envío gratis.",
+   "p": {
+    "palabra": "Nivel 3",
+    "tam": 190,
+    "fondo": "cielo",
+    "nubes": false,
+    "escena": [
+     {
+      "o": "regalo",
+      "x": 1.8,
+      "y": 2.9,
+      "z": 0,
+      "s": 0.5,
+      "ry": 0.0
+     },
+     {
+      "o": "arbolNavidad",
+      "x": -0.2,
+      "y": 3.0,
+      "z": 0,
+      "s": 0.45,
+      "ry": 0.7
+     },
+     {
+      "o": "bunuelos",
+      "x": -1.8,
+      "y": 2.8,
+      "z": 0,
+      "s": 0.45,
+      "ry": 1.4
+     },
+     {
+      "o": "taza",
+      "x": 1.0,
+      "y": 1.6,
+      "z": 0,
+      "s": 0.5,
+      "ry": 2.0999999999999996
+     },
+     {
+      "o": "toalla",
+      "x": -1.3,
+      "y": 1.7,
+      "z": 0,
+      "s": 0.5,
+      "ry": 2.8
+     },
+     {
+      "o": "botella",
+      "x": 1.9,
+      "y": 0.6,
+      "z": 0,
+      "s": 0.42,
+      "ry": 0.5
+     },
+     {
+      "o": "cajaEnvio",
+      "x": -0.0,
+      "y": 0.4,
+      "z": 0,
+      "s": 0.45,
+      "ry": 1.1999999999999993
+     },
+     {
+      "o": "manzana2",
+      "x": -1.9,
+      "y": 0.5,
+      "z": 0,
+      "s": 0.42,
+      "ry": 1.8999999999999995
+     },
+     {
+      "o": "naranja",
+      "x": 0.9,
+      "y": -0.4,
+      "z": 0,
+      "s": 0.45,
+      "ry": 2.5999999999999996
+     },
+     {
+      "o": "regalo",
+      "x": -1.2,
+      "y": -0.3,
+      "z": 0,
+      "s": 0.45,
+      "ry": 0.2999999999999998
+     },
+     {
+      "o": "frasco",
+      "aroma": "lavanda",
+      "x": -0.2,
+      "y": 1.55,
+      "z": 0.3,
+      "s": 0.24
+     }
+    ],
+    "revela": 2.4,
+    "aroLabel": "¡DESDE $39.900!",
+    "pills": [
+     {
+      "t": "ENVÍO GRATIS",
+      "x": 540,
+      "y": 1560,
+      "at": 3.0,
+      "cls": "acento"
+     }
+    ]
+   },
+   "id": "ad06_6"
+  },
+  {
+   "plantilla": "revista",
+   "text": "Dale clic abajo, y este sí lo encuentras en tu casa.",
+   "p": {
+    "arriba": "y este sí lo",
+    "palabra": "Encuentras",
+    "tam": 170,
+    "fondo": "lila",
+    "foto": "ambos",
+    "fotoY": 1040,
+    "pills": [
+     {
+      "t": "👇 DALE CLIC ABAJO",
+      "x": 540,
+      "y": 1460,
+      "at": 0.6,
+      "cls": "acento"
+     }
+    ]
+   },
+   "id": "ad06_7"
+  }
+ ]
+}

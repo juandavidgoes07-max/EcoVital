@@ -19,7 +19,7 @@
  ],
  "scenes": [
   {
-   "id": "a1",
+   "id": "ad01_1",
    "plantilla": "revista",
    "text": "Tu sudor casi no huele. Lo que huele es otra cosa, y casi nadie lo sabe.",
    "p": {
@@ -44,7 +44,7 @@
    }
   },
   {
-   "id": "a2",
+   "id": "ad01_2",
    "plantilla": "revista",
    "text": "El sudor sale casi sin olor. Las bacterias de tu piel lo descomponen, y ahí aparece el olor.",
    "p": {
@@ -81,7 +81,7 @@
    }
   },
   {
-   "id": "a3",
+   "id": "ad01_3",
    "plantilla": "revista",
    "text": "El antitranspirante lo resuelve tapando el sudor, con sales de aluminio.",
    "p": {
@@ -110,7 +110,7 @@
    }
   },
   {
-   "id": "a4",
+   "id": "ad01_4",
    "plantilla": "revista",
    "text": "Pero sudar no es malo: es la forma en que tu cuerpo se refresca.",
    "p": {
@@ -132,7 +132,7 @@
    }
   },
   {
-   "id": "a5",
+   "id": "ad01_5",
    "plantilla": "revista",
    "text": "Un desodorante natural no tapa el sudor: cuida el olor con aroma de plantas.",
    "p": {
@@ -155,7 +155,7 @@
    }
   },
   {
-   "id": "a6",
+   "id": "ad01_6",
    "plantilla": "revista",
    "text": "EcoVital no lleva aluminio, y viene en frasco de vidrio de sesenta gramos.",
    "p": {
@@ -190,7 +190,7 @@
    }
   },
   {
-   "id": "a7",
+   "id": "ad01_7",
    "plantilla": "revista",
    "text": "Para las novenas y el baile de diciembre: lavanda con manzanilla, o citronela con árbol de té.",
    "p": {
@@ -218,48 +218,50 @@
    }
   },
   {
-   "id": "a8",
    "plantilla": "revista",
-   "text": "Oferta de diciembre: desde treinta y nueve mil novecientos, con envío gratis a toda Colombia.",
+   "text": "Y en diciembre lo cuidas por menos: desde treinta y nueve mil novecientos, y el envío es gratis.",
    "p": {
-    "fondo": "cielo",
-    "foto": "ambos",
-    "fotoY": 860,
-    "fotoW": 420,
-    "cita": "Oferta de diciembre<br><i>desde $39.900</i>",
-    "citaY": 1160,
-    "citaT": 0.3,
-    "pills": [
-     {
-      "t": "ENVÍO GRATIS A TODA COLOMBIA",
-      "x": 540,
-      "y": 1500,
-      "cls": "acento",
-      "at": 1.0
-     }
-    ]
-   }
+    "palabra": "Oferta",
+    "fondo": "crema",
+    "etiqueta": {
+     "titulo": "OFERTA DE DICIEMBRE",
+     "lineas": [
+      "Desodorante natural EcoVital",
+      "Sin aluminio · 60 g",
+      "Desde $39.900",
+      "Envío gratis a toda Colombia"
+     ],
+     "clave": 2,
+     "y": 640
+    },
+    "foto": "lavanda",
+    "fotoY": 1290,
+    "fotoW": 380,
+    "fotoT": 0.6
+   },
+   "id": "ad01_8"
   },
   {
-   "id": "a9",
    "plantilla": "revista",
-   "text": "Dale clic abajo y pide el tuyo. Y recuerda: tu sudor casi no huele.",
+   "text": "Dale clic abajo, y que en las novenas solo huela a buñuelos.",
    "p": {
-    "arriba": "elige el tuyo",
-    "palabra": "Pídelo",
+    "arriba": "que solo huela a",
+    "palabra": "Buñuelos",
+    "tam": 190,
     "fondo": "rosa",
     "foto": "ambos",
     "fotoY": 1040,
     "pills": [
      {
-      "t": "👇 DALE CLIC ABAJO",
+      "t": "👇 PÍDELO AQUÍ ABAJO",
       "x": 540,
       "y": 1460,
-      "cls": "acento",
-      "at": 0.6
+      "at": 0.6,
+      "cls": "acento"
      }
     ]
-   }
+   },
+   "id": "ad01_9"
   }
  ],
  "durations": [
@@ -270,8 +272,8 @@
   3.752,
   3.531,
   4.688,
-  4.205,
-  3.985
+  4.448,
+  2.755
  ],
  "words": [
   [
@@ -635,59 +637,51 @@
   [
    {
     "s": 0.0,
-    "e": 0.32
+    "e": 0.26
    },
    {
-    "s": 0.32,
-    "e": 0.52
+    "s": 0.26,
+    "e": 0.42
    },
    {
-    "s": 0.52,
-    "e": 0.86
+    "s": 0.42,
+    "e": 0.7
    },
    {
-    "s": 0.86,
-    "e": 1.18
+    "s": 0.7,
+    "e": 1.12
    },
    {
-    "s": 1.18,
-    "e": 1.4
+    "s": 1.12,
+    "e": 1.22
    },
    {
-    "s": 1.4,
-    "e": 1.5
+    "s": 1.22,
+    "e": 1.28
    },
    {
-    "s": 1.5,
-    "e": 1.8
+    "s": 1.28,
+    "e": 1.34
    },
    {
-    "s": 1.8,
-    "e": 2.18
+    "s": 1.34,
+    "e": 1.74
    },
    {
-    "s": 2.18,
+    "s": 1.74,
+    "e": 1.98
+   },
+   {
+    "s": 1.98,
+    "e": 2.28
+   },
+   {
+    "s": 2.28,
+    "e": 2.3
+   },
+   {
+    "s": 2.3,
     "e": 2.64
-   },
-   {
-    "s": 2.64,
-    "e": 3.0
-   },
-   {
-    "s": 3.0,
-    "e": 3.3
-   },
-   {
-    "s": 3.3,
-    "e": 3.44
-   },
-   {
-    "s": 3.44,
-    "e": 3.62
-   },
-   {
-    "s": 3.62,
-    "e": 3.88
    }
   ]
  ]

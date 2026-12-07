@@ -1,0 +1,177 @@
+{
+ "formato": "v2",
+ "tipo": "promo",
+ "estilo": "editorial",
+ "paleta": "bosque",
+ "marca": true,
+ "resaltar": [
+  "pasto",
+  "maíz",
+  "limón",
+  "té",
+  "australia",
+  "fresco",
+  "diciembre",
+  "gratis",
+  "clic",
+  "lavanda",
+  "citronela",
+  "aluminio"
+ ],
+ "scenes": [
+  {
+   "plantilla": "revista",
+   "text": "La citronela no es una flor ni un árbol: es un pasto.",
+   "p": {
+    "arriba": "la citronela es un",
+    "palabra": "Pasto",
+    "fondo": "menta",
+    "heroe": "hoja",
+    "escala": 1.0,
+    "heroeY": 1.2,
+    "giro": 0.4,
+    "colorMedallon": "#d6eedd"
+   },
+   "id": "ad08_1"
+  },
+  {
+   "plantilla": "revista",
+   "text": "Es de la misma familia del maíz, del arroz y de la caña.",
+   "p": {
+    "arriba": "es de la familia del",
+    "palabra": "Maíz",
+    "abajo": "del arroz y la caña",
+    "fondo": "crema",
+    "heroe": "mazorcaMaiz",
+    "escala": 0.9,
+    "heroeY": 1.2,
+    "giro": 0.4,
+    "colorMedallon": "#f4e7c6"
+   },
+   "id": "ad08_2"
+  },
+  {
+   "plantilla": "revista",
+   "text": "Y su nombre viene de citron, que en francés es limón, por su olor.",
+   "p": {
+    "arriba": "en francés",
+    "palabra": "Citron",
+    "abajo": "es limón",
+    "fondo": "papel",
+    "heroe": "limon",
+    "escala": 1.0,
+    "heroeY": 1.2,
+    "giro": 0.4,
+    "colorMedallon": "#f6efc4",
+    "pills": [
+     {
+      "t": "POR SU OLOR",
+      "x": 540,
+      "y": 1430,
+      "cls": "clara"
+     }
+    ]
+   },
+   "id": "ad08_3"
+  },
+  {
+   "plantilla": "revista",
+   "text": "Y el árbol de té no tiene nada que ver con el té que tomas.",
+   "p": {
+    "arriba": "y el",
+    "palabra": "Árbol de té",
+    "tam": 150,
+    "abajo": "no da té",
+    "fondo": "cielo",
+    "heroe": "taza",
+    "escala": 1.0,
+    "heroeY": 1.0,
+    "giro": 0.2,
+    "giroHeroe": 0
+   },
+   "id": "ad08_4"
+  },
+  {
+   "plantilla": "revista",
+   "text": "Es otro árbol, de Australia, con hojas de aroma fresco.",
+   "p": {
+    "arriba": "es un árbol de",
+    "palabra": "Australia",
+    "tam": 170,
+    "fondo": "menta",
+    "heroe": "arbol",
+    "escala": 0.9,
+    "heroeY": 0.5,
+    "giro": 0.3,
+    "colorMedallon": "#d6eedd"
+   },
+   "id": "ad08_5"
+  },
+  {
+   "plantilla": "revista",
+   "text": "Juntos forman nuestro desodorante de citronela con árbol de té: fresco, y sin aluminio.",
+   "p": {
+    "arriba": "juntos son",
+    "palabra": "Fresco",
+    "abajo": "y sin aluminio",
+    "fondo": "crema",
+    "foto": "citronela",
+    "fotoY": 1050,
+    "fotoW": 620,
+    "pills": [
+     {
+      "t": "CITRONELA Y ÁRBOL DE TÉ",
+      "x": 540,
+      "y": 1450,
+      "at": 1.2,
+      "cls": "acento"
+     }
+    ]
+   },
+   "id": "ad08_6"
+  },
+  {
+   "plantilla": "revista",
+   "text": "Del pasto a tu casa: desde treinta y nueve mil novecientos, con envío gratis a toda Colombia.",
+   "p": {
+    "arriba": "del pasto",
+    "palabra": "A tu casa",
+    "tam": 180,
+    "fondo": "crema",
+    "heroe": "cajaEnvio",
+    "escala": 0.7,
+    "heroeY": 1.4,
+    "giro": 0.3,
+    "colorMedallon": "#f4e7c6",
+    "cita": "Desde $39.900<br><i>con envío gratis</i>",
+    "citaY": 1450,
+    "citaT": 0.8,
+    "tamMedallon": 4.4,
+    "medY": 0.2
+   },
+   "id": "ad08_7"
+  },
+  {
+   "plantilla": "revista",
+   "text": "Dale clic abajo, y pide el de citronela, o el de lavanda.",
+   "p": {
+    "arriba": "pide el",
+    "palabra": "Tuyo",
+    "tam": 220,
+    "fondo": "menta",
+    "foto": "ambos",
+    "fotoY": 1040,
+    "pills": [
+     {
+      "t": "👇 DALE CLIC ABAJO",
+      "x": 540,
+      "y": 1460,
+      "at": 0.6,
+      "cls": "acento"
+     }
+    ]
+   },
+   "id": "ad08_8"
+  }
+ ]
+}

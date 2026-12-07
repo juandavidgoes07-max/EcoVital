@@ -1,0 +1,180 @@
+{
+ "formato": "v2",
+ "tipo": "promo",
+ "estilo": "editorial",
+ "paleta": "arena",
+ "marca": true,
+ "resaltar": [
+  "botes",
+  "aretes",
+  "florero",
+  "raíces",
+  "vidrio",
+  "dorada",
+  "diciembre",
+  "gratis",
+  "clic",
+  "lavanda",
+  "citronela",
+  "aluminio"
+ ],
+ "scenes": [
+  {
+   "plantilla": "revista",
+   "text": "Cuando se acabe tu desodorante, no botes el frasco.",
+   "p": {
+    "arriba": "cuando se acabe,",
+    "palabra": "No lo botes",
+    "tam": 150,
+    "fondo": "crema",
+    "foto": "lavanda",
+    "fotoY": 1030,
+    "fotoW": 620
+   },
+   "id": "ad09_1"
+  },
+  {
+   "plantilla": "revista",
+   "text": "Úsalo para guardar aretes, anillos o ganchos.",
+   "p": {
+    "arriba": "úsalo como",
+    "palabra": "Joyero",
+    "fondo": "rosa",
+    "heroe": "frascoAretes",
+    "escala": 1.0,
+    "heroeY": 1.0,
+    "giro": 0.3,
+    "colorMedallon": "#f6dede",
+    "pills": [
+     {
+      "t": "ARETES Y ANILLOS",
+      "x": 540,
+      "y": 1430
+     }
+    ]
+   },
+   "id": "ad09_2"
+  },
+  {
+   "plantilla": "revista",
+   "text": "O como mini florero para el baño o el escritorio.",
+   "p": {
+    "arriba": "o como mini",
+    "palabra": "Florero",
+    "fondo": "lila",
+    "heroe": "frascoFlores",
+    "escala": 1.0,
+    "heroeY": 1.0,
+    "giro": 0.3,
+    "colorMedallon": "#e3daf5"
+   },
+   "id": "ad09_3"
+  },
+  {
+   "plantilla": "revista",
+   "text": "O pon un gajo de una planta en agua, y mira cómo le salen raíces.",
+   "p": {
+    "arriba": "pon un gajo y mira las",
+    "palabra": "Raíces",
+    "fondo": "menta",
+    "heroe": "frascoEsqueje",
+    "crece": 0.6,
+    "durCrece": 2.4,
+    "escala": 1.0,
+    "heroeY": 1.0,
+    "giro": 0.3,
+    "colorMedallon": "#d6eedd"
+   },
+   "id": "ad09_4"
+  },
+  {
+   "plantilla": "revista",
+   "text": "Y si lo reciclas, el vidrio se puede fundir una y otra vez.",
+   "p": {
+    "arriba": "y si lo reciclas, el",
+    "palabra": "Vidrio",
+    "abajo": "vuelve a ser vidrio",
+    "fondo": "cielo",
+    "heroe": "botella",
+    "escala": 1.0,
+    "heroeY": 0.6,
+    "giro": 0.4,
+    "pills": [
+     {
+      "t": "RECICLABLE",
+      "x": 540,
+      "y": 1430,
+      "cls": "clara"
+     }
+    ]
+   },
+   "id": "ad09_5"
+  },
+  {
+   "plantilla": "revista",
+   "text": "Y por dentro: desodorante natural sin aluminio, con tapa dorada.",
+   "p": {
+    "arriba": "por dentro,",
+    "palabra": "Natural",
+    "abajo": "y sin aluminio",
+    "fondo": "arena",
+    "foto": "ambos",
+    "fotoY": 1050,
+    "pills": [
+     {
+      "t": "TAPA DORADA",
+      "x": 540,
+      "y": 1460,
+      "at": 1.2,
+      "cls": "acento"
+     }
+    ]
+   },
+   "id": "ad09_6"
+  },
+  {
+   "plantilla": "revista",
+   "text": "Y el frasco que no se bota está en oferta: desde treinta y nueve mil novecientos, con envío gratis.",
+   "p": {
+    "arriba": "el frasco que no se bota",
+    "palabra": "En oferta",
+    "tam": 170,
+    "fondo": "arena",
+    "heroe": "frascoFlores",
+    "escala": 0.7,
+    "heroeY": 1.4,
+    "giro": 0.3,
+    "colorMedallon": "#e3daf5",
+    "cita": "Desde $39.900<br><i>con envío gratis</i>",
+    "citaY": 1450,
+    "citaT": 0.8,
+    "tamMedallon": 4.4,
+    "medY": 0.2
+   },
+   "id": "ad09_7"
+  },
+  {
+   "plantilla": "revista",
+   "text": "Dale clic abajo, y cuando se acabe, ya sabes: no lo botes.",
+   "p": {
+    "arriba": "ya sabes,",
+    "palabra": "No lo botes",
+    "tam": 150,
+    "fondo": "cielo",
+    "foto": "citronela",
+    "fotoY": 1030,
+    "pills": [
+     {
+      "t": "👇 PÍDELO AQUÍ ABAJO",
+      "x": 540,
+      "y": 1460,
+      "at": 0.6,
+      "cls": "acento"
+     }
+    ],
+    "fotoW": 600
+   },
+   "id": "ad09_8"
+  }
+ ]
+}
