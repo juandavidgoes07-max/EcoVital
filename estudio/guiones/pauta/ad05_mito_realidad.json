@@ -1,0 +1,127 @@
+{
+ "formato": "v2",
+ "tipo": "promo",
+ "paleta": "bosque",
+ "marca": true,
+ "resaltar": [
+  "mito",
+  "realidad",
+  "huele",
+  "bacterias",
+  "refresca",
+  "diciembre",
+  "gratis",
+  "clic",
+  "lavanda",
+  "citronela"
+ ],
+ "scenes": [
+  {
+   "plantilla": "gancho",
+   "text": "¿Mito o realidad? Tres frases sobre tu desodorante, y la tercera casi todos la fallan.",
+   "p": {
+    "heroe": "aerosol",
+    "titulo": "¿<b>MITO</b> o REALIDAD?",
+    "sub": "3 frases · la 3ª casi todos la fallan"
+   },
+   "paso": 0,
+   "id": "ad05_1"
+  },
+  {
+   "plantilla": "botones",
+   "text": "Uno: el desodorante y el antitranspirante son lo mismo. ¡Mito!",
+   "p": {
+    "frase": "Desodorante y antitranspirante son <b>lo mismo</b>",
+    "correcta": 0,
+    "resultado": "MITO",
+    "revela": 2.4
+   },
+   "paso": 1,
+   "id": "ad05_2"
+  },
+  {
+   "plantilla": "versus",
+   "text": "El antitranspirante tapa el sudor con aluminio. El desodorante cuida el olor.",
+   "p": {
+    "a": "frasco",
+    "b": "aerosol",
+    "etA": "Cuida el olor 🌿",
+    "etB": "Tapa el sudor 🚫",
+    "aromaA": "citronela"
+   },
+   "paso": 1,
+   "id": "ad05_3"
+  },
+  {
+   "plantilla": "botones",
+   "text": "Dos: el sudor, por sí solo, casi no huele. ¡Realidad!",
+   "p": {
+    "frase": "El sudor, por sí solo, <b>casi no huele</b>",
+    "correcta": 1,
+    "resultado": "REALIDAD",
+    "revela": 2.2
+   },
+   "paso": 2,
+   "id": "ad05_4"
+  },
+  {
+   "plantilla": "dato",
+   "text": "El olor aparece cuando las bacterias de la piel descomponen el sudor.",
+   "p": {
+    "objeto": "bacteria",
+    "y": 1.9,
+    "escala": 1.1,
+    "giro": 0.15,
+    "etiqueta": "Bacterias + sudor 🦠"
+   },
+   "paso": 2,
+   "id": "ad05_5"
+  },
+  {
+   "plantilla": "botones",
+   "text": "Tres: sudar es malo y hay que evitarlo. ¡Mito! Así se refresca tu cuerpo.",
+   "p": {
+    "frase": "Sudar es malo y hay que <b>evitarlo</b>",
+    "correcta": 0,
+    "resultado": "MITO",
+    "revela": 2.2
+   },
+   "paso": 3,
+   "id": "ad05_6"
+  },
+  {
+   "plantilla": "globos",
+   "text": "Oferta de diciembre: desde treinta y nueve mil novecientos, con envío gratis a toda Colombia.",
+   "p": {
+    "aroma": "citronela",
+    "lugar": "TU BALCÓN",
+    "sticker": "DESDE $39.900 🎈",
+    "stickerY": 1650
+   },
+   "paso": 3,
+   "id": "ad05_7"
+  },
+  {
+   "plantilla": "revista",
+   "text": "Dale clic abajo y pide el tuyo. ¿Cuántas acertaste?",
+   "p": {
+    "arriba": "elige el tuyo",
+    "palabra": "Pídelo",
+    "fondo": "menta",
+    "foto": "ambos",
+    "fotoY": 1040,
+    "pills": [
+     {
+      "t": "👇 DALE CLIC ABAJO",
+      "x": 540,
+      "y": 1460,
+      "cls": "acento",
+      "at": 0.6
+     }
+    ]
+   },
+   "id": "ad05_8"
+  }
+ ],
+ "pasos": 3
+}

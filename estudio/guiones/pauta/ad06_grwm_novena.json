@@ -1,0 +1,204 @@
+{
+ "formato": "v2",
+ "tipo": "promo",
+ "paleta": "terracota",
+ "marca": true,
+ "resaltar": [
+  "novena",
+  "seca",
+  "poquito",
+  "aluminio",
+  "minuto",
+  "gratis",
+  "clic",
+  "lavanda",
+  "citronela"
+ ],
+ "scenes": [
+  {
+   "plantilla": "espejo",
+   "text": "Arréglate con mi novio para la primera novena: tres pasos, y el tercero casi nadie lo hace.",
+   "p": {
+    "persona": {
+     "tono": 3,
+     "peinado": "rizos",
+     "barba": true,
+     "ropa": "#f4f1ea",
+     "pelo": "#1a120c"
+    },
+    "accion": "hablar",
+    "pasos": [
+     "Secarse bien",
+     "Un poquito",
+     "Esperar 1 min"
+    ],
+    "tituloLista": "PRIMERA NOVENA 🎄",
+    "activo": -1,
+    "titulo": "GRWM: <b>primera novena</b>",
+    "tituloY": 1650,
+    "vapor": true
+   },
+   "paso": 0,
+   "id": "ad06_1"
+  },
+  {
+   "plantilla": "espejo",
+   "text": "Paso uno: sale de la ducha y se seca muy bien las axilas.",
+   "p": {
+    "persona": {
+     "tono": 3,
+     "peinado": "rizos",
+     "barba": true,
+     "ropa": "#f4f1ea",
+     "pelo": "#1a120c"
+    },
+    "accion": "mostrar",
+    "item": "toalla",
+    "escalaItem": 0.42,
+    "pasos": [
+     "Secarse bien",
+     "Un poquito",
+     "Esperar 1 min"
+    ],
+    "tituloLista": "PRIMERA NOVENA 🎄",
+    "activo": 0,
+    "hecho": true,
+    "vapor": true
+   },
+   "paso": 1,
+   "id": "ad06_2"
+  },
+  {
+   "plantilla": "espejo",
+   "text": "Paso dos: un poquito de desodorante en cada axila, sin aluminio.",
+   "p": {
+    "persona": {
+     "tono": 3,
+     "peinado": "rizos",
+     "barba": true,
+     "ropa": "#f4f1ea",
+     "pelo": "#1a120c"
+    },
+    "accion": "aplicar",
+    "item": "frasco",
+    "aroma": "citronela",
+    "pasos": [
+     "Secarse bien",
+     "Un poquito",
+     "Esperar 1 min"
+    ],
+    "tituloLista": "PRIMERA NOVENA 🎄",
+    "activo": 1,
+    "hecho": true,
+    "sticker": "¡UN POQUITO!",
+    "stickerY": 1700
+   },
+   "paso": 2,
+   "id": "ad06_3"
+  },
+  {
+   "plantilla": "versus",
+   "text": "El antitranspirante tapa el sudor con aluminio. Este no lo tapa: cuida el olor.",
+   "p": {
+    "a": "frasco",
+    "b": "aerosol",
+    "aromaA": "citronela",
+    "etA": "Cuida el olor",
+    "etB": "Tapa el sudor"
+   },
+   "paso": 2,
+   "id": "ad06_4"
+  },
+  {
+   "plantilla": "espejo",
+   "text": "Paso tres: esperar un minuto antes de ponerse la camisa.",
+   "p": {
+    "persona": {
+     "tono": 3,
+     "peinado": "rizos",
+     "barba": true,
+     "ropa": "#f4f1ea",
+     "pelo": "#1a120c"
+    },
+    "accion": "mostrar",
+    "item": "camiseta",
+    "escalaItem": 0.3,
+    "mancha": false,
+    "color": "#1d4e89",
+    "pasos": [
+     "Secarse bien",
+     "Un poquito",
+     "Esperar 1 min"
+    ],
+    "tituloLista": "PRIMERA NOVENA 🎄",
+    "activo": 2,
+    "hecho": true,
+    "sticker": "⏱️ 1 MINUTO",
+    "stickerY": 1700,
+    "aroma": "citronela"
+   },
+   "paso": 3,
+   "id": "ad06_5"
+  },
+  {
+   "plantilla": "ingredientes",
+   "text": "Él usa citronela con árbol de té, y yo, lavanda con manzanilla.",
+   "p": {
+    "aroma": "lavanda",
+    "chips": [
+     "💚 Citronela",
+     "💜 Lavanda"
+    ]
+   },
+   "paso": 3,
+   "id": "ad06_6"
+  },
+  {
+   "plantilla": "espejo",
+   "text": "Oferta de diciembre: desde treinta y nueve mil novecientos, con envío gratis a toda Colombia.",
+   "p": {
+    "modo": "empañado",
+    "persona": {
+     "tono": 3,
+     "peinado": "rizos",
+     "barba": true,
+     "ropa": "#1d4e89",
+     "pelo": "#1a120c"
+    },
+    "accion": "celebrar",
+    "aroma": "lavanda",
+    "texto": "ENVÍO|GRATIS",
+    "escribe": 0.06,
+    "finEscribe": 0.5,
+    "abre": 0.55,
+    "titulo": "Desde <b>$39.900</b> 🎄",
+    "tituloY": 1640,
+    "tituloT": 1.4
+   },
+   "paso": 3,
+   "id": "ad06_7"
+  },
+  {
+   "plantilla": "revista",
+   "text": "Dale clic abajo, y arréglate tú también para las novenas.",
+   "p": {
+    "arriba": "elige el tuyo",
+    "palabra": "Pídelo",
+    "fondo": "crema",
+    "foto": "ambos",
+    "fotoY": 1040,
+    "pills": [
+     {
+      "t": "👇 DALE CLIC ABAJO",
+      "x": 540,
+      "y": 1460,
+      "cls": "acento",
+      "at": 0.6
+     }
+    ]
+   },
+   "id": "ad06_8"
+  }
+ ],
+ "pasos": 3
+}

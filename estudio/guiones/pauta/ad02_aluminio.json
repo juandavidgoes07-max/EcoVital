@@ -1,0 +1,229 @@
+{
+ "formato": "v2",
+ "tipo": "promo",
+ "estilo": "editorial",
+ "paleta": "lila",
+ "marca": true,
+ "resaltar": [
+  "etiqueta",
+  "tapar",
+  "olor",
+  "vidrio",
+  "diciembre",
+  "gratis",
+  "clic",
+  "lavanda",
+  "citronela",
+  "aluminio"
+ ],
+ "scenes": [
+  {
+   "plantilla": "revista",
+   "text": "Voltea tu desodorante y busca una palabra: aluminio. Casi nadie la lee.",
+   "p": {
+    "arriba": "voltea tu desodorante y busca",
+    "palabra": "Aluminio",
+    "tam": 200,
+    "fondo": "lila",
+    "heroe": "aerosol",
+    "escala": 1.0,
+    "heroeY": 0.4,
+    "giro": 0.3,
+    "colorMedallon": "#e3daf5"
+   },
+   "id": "ad02_1"
+  },
+  {
+   "plantilla": "revista",
+   "text": "En la etiqueta suele salir en inglés: aluminum chlorohydrate, o algo parecido.",
+   "p": {
+    "palabra": "Etiqueta",
+    "tam": 190,
+    "fondo": "crema",
+    "etiqueta": {
+     "titulo": "INGREDIENTES",
+     "lineas": [
+      "Aqua",
+      "Aluminum Chlorohydrate",
+      "Parfum",
+      "Glycerin"
+     ],
+     "clave": 1,
+     "y": 700
+    },
+    "pills": [
+     {
+      "t": "SALES DE ALUMINIO",
+      "x": 700,
+      "y": 1250,
+      "at": 1.6,
+      "cls": "clara"
+     }
+    ]
+   },
+   "id": "ad02_2"
+  },
+  {
+   "plantilla": "revista",
+   "text": "Esas sales de aluminio sirven para tapar el sudor. Por eso se llama antitranspirante.",
+   "p": {
+    "arriba": "esas sales sirven para",
+    "palabra": "Tapar",
+    "abajo": "el sudor",
+    "fondo": "papel",
+    "heroe": "pielCorte",
+    "escala": 1.05,
+    "heroeY": 1.0,
+    "giro": 0.15,
+    "pills": [
+     {
+      "t": "ANTITRANSPIRANTE",
+      "x": 540,
+      "y": 1420
+     }
+    ]
+   },
+   "id": "ad02_3"
+  },
+  {
+   "plantilla": "revista",
+   "text": "Un desodorante, en cambio, no tapa el sudor: cuida el olor.",
+   "p": {
+    "arriba": "un desodorante, en cambio,",
+    "palabra": "Cuida",
+    "abajo": "el olor",
+    "fondo": "cielo",
+    "heroe": "nube",
+    "escala": 1.1,
+    "heroeY": 0.0,
+    "giro": 0.3,
+    "pills": [
+     {
+      "t": "NO TAPA EL SUDOR",
+      "x": 540,
+      "y": 1420,
+      "cls": "clara"
+     }
+    ]
+   },
+   "id": "ad02_4"
+  },
+  {
+   "plantilla": "revista",
+   "text": "EcoVital no lleva aluminio, y huele a lavanda con manzanilla.",
+   "p": {
+    "arriba": "EcoVital trae",
+    "palabra": "Cero",
+    "abajo": "aluminio",
+    "fondo": "rosa",
+    "foto": "lavanda",
+    "fotoY": 1030,
+    "fotoW": 620,
+    "pills": [
+     {
+      "t": "SIN ALUMINIO",
+      "x": 820,
+      "y": 1420,
+      "at": 1.2,
+      "cls": "acento"
+     }
+    ]
+   },
+   "id": "ad02_5"
+  },
+  {
+   "plantilla": "revista",
+   "text": "O a citronela con árbol de té, fresco y herbal, en frasco de vidrio.",
+   "p": {
+    "arriba": "o con aroma",
+    "palabra": "Herbal",
+    "fondo": "menta",
+    "foto": "citronela",
+    "fotoY": 1030,
+    "fotoW": 600,
+    "pills": [
+     {
+      "t": "FRASCO DE VIDRIO",
+      "x": 260,
+      "y": 720,
+      "at": 0.8
+     },
+     {
+      "t": "60 G",
+      "x": 860,
+      "y": 1380,
+      "at": 1.3
+     }
+    ]
+   },
+   "id": "ad02_6"
+  },
+  {
+   "plantilla": "revista",
+   "text": "Y es un regalo útil para diciembre, porque se usa todos los días.",
+   "p": {
+    "arriba": "el regalo útil de",
+    "palabra": "Diciembre",
+    "tam": 190,
+    "fondo": "papel",
+    "heroe": "regalo",
+    "escala": 1.0,
+    "heroeY": 0.9,
+    "giro": 0.3,
+    "colorMedallon": "#f3dcd6",
+    "pills": [
+     {
+      "t": "SE USA A DIARIO",
+      "x": 540,
+      "y": 1420
+     }
+    ]
+   },
+   "id": "ad02_7"
+  },
+  {
+   "plantilla": "revista",
+   "text": "Oferta de diciembre: desde treinta y nueve mil novecientos, con envío gratis a toda Colombia.",
+   "p": {
+    "fondo": "cielo",
+    "foto": "ambos",
+    "fotoY": 860,
+    "fotoW": 420,
+    "cita": "Oferta de diciembre<br><i>desde $39.900</i>",
+    "citaY": 1160,
+    "citaT": 0.3,
+    "pills": [
+     {
+      "t": "ENVÍO GRATIS A TODA COLOMBIA",
+      "x": 540,
+      "y": 1500,
+      "cls": "acento",
+      "at": 1.0
+     }
+    ]
+   },
+   "id": "ad02_8"
+  },
+  {
+   "plantilla": "revista",
+   "text": "Dale clic abajo y pide el tuyo. Y hoy, voltea tu desodorante.",
+   "p": {
+    "arriba": "elige el tuyo",
+    "palabra": "Pídelo",
+    "fondo": "lila",
+    "foto": "ambos",
+    "fotoY": 1040,
+    "pills": [
+     {
+      "t": "👇 DALE CLIC ABAJO",
+      "x": 540,
+      "y": 1460,
+      "cls": "acento",
+      "at": 0.6
+     }
+    ]
+   },
+   "id": "ad02_9"
+  }
+ ]
+}

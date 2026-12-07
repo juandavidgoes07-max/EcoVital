@@ -1,0 +1,694 @@
+{
+ "formato": "v2",
+ "tipo": "promo",
+ "estilo": "editorial",
+ "paleta": "arena",
+ "marca": true,
+ "resaltar": [
+  "sudor",
+  "bacterias",
+  "aluminio",
+  "refresca",
+  "olor",
+  "vidrio",
+  "diciembre",
+  "gratis",
+  "clic",
+  "lavanda",
+  "citronela"
+ ],
+ "scenes": [
+  {
+   "id": "a1",
+   "plantilla": "revista",
+   "text": "Tu sudor casi no huele. Lo que huele es otra cosa, y casi nadie lo sabe.",
+   "p": {
+    "arriba": "tu",
+    "palabra": "Sudor",
+    "abajo": "casi no huele",
+    "fondo": "cielo",
+    "heroe": "gota",
+    "escala": 1.1,
+    "giro": 0.4,
+    "pills": [
+     {
+      "t": "AGUA Y SAL",
+      "x": 300,
+      "y": 1350,
+      "a": [
+       470,
+       1150
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "a2",
+   "plantilla": "revista",
+   "text": "El sudor sale casi sin olor. Las bacterias de tu piel lo descomponen, y ahí aparece el olor.",
+   "p": {
+    "arriba": "lo que huele son las",
+    "palabra": "Bacterias",
+    "tam": 200,
+    "fondo": "papel",
+    "heroe": "pielBacterias",
+    "escala": 1.05,
+    "heroeY": 1.0,
+    "giro": 0.15,
+    "pills": [
+     {
+      "t": "BACTERIAS",
+      "x": 250,
+      "y": 760,
+      "a": [
+       420,
+       880
+      ],
+      "at": 1.2
+     },
+     {
+      "t": "GLÁNDULA DEL SUDOR",
+      "x": 760,
+      "y": 1400,
+      "a": [
+       640,
+       1180
+      ],
+      "at": 0.5
+     }
+    ]
+   }
+  },
+  {
+   "id": "a3",
+   "plantilla": "revista",
+   "text": "El antitranspirante lo resuelve tapando el sudor, con sales de aluminio.",
+   "p": {
+    "arriba": "el antitranspirante usa",
+    "palabra": "Aluminio",
+    "abajo": "para tapar el sudor",
+    "tam": 200,
+    "fondo": "crema",
+    "heroe": "aerosol",
+    "escala": 1.0,
+    "heroeY": 0.4,
+    "giro": 0.3,
+    "colorMedallon": "#f3dcd6",
+    "pills": [
+     {
+      "t": "TAPA EL SUDOR",
+      "x": 780,
+      "y": 1250,
+      "a": [
+       600,
+       1080
+      ],
+      "cls": "clara"
+     }
+    ]
+   }
+  },
+  {
+   "id": "a4",
+   "plantilla": "revista",
+   "text": "Pero sudar no es malo: es la forma en que tu cuerpo se refresca.",
+   "p": {
+    "arriba": "pero sudar sirve para",
+    "palabra": "Refrescarte",
+    "tam": 150,
+    "fondo": "cielo",
+    "heroe": "pielCorte",
+    "escala": 1.05,
+    "heroeY": 1.0,
+    "giro": 0.15,
+    "pills": [
+     {
+      "t": "EL CUERPO SE ENFRÍA",
+      "x": 540,
+      "y": 1420
+     }
+    ]
+   }
+  },
+  {
+   "id": "a5",
+   "plantilla": "revista",
+   "text": "Un desodorante natural no tapa el sudor: cuida el olor con aroma de plantas.",
+   "p": {
+    "arriba": "un desodorante natural",
+    "palabra": "Cuida",
+    "abajo": "el olor, sin tapar el sudor",
+    "fondo": "rosa",
+    "foto": "lavanda",
+    "fotoY": 1020,
+    "fotoW": 620,
+    "pills": [
+     {
+      "t": "AROMA DE PLANTAS",
+      "x": 800,
+      "y": 1420,
+      "cls": "acento",
+      "at": 1.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "a6",
+   "plantilla": "revista",
+   "text": "EcoVital no lleva aluminio, y viene en frasco de vidrio de sesenta gramos.",
+   "p": {
+    "arriba": "EcoVital va",
+    "palabra": "Sin aluminio",
+    "tam": 150,
+    "fondo": "menta",
+    "foto": "citronela",
+    "fotoY": 1030,
+    "fotoW": 600,
+    "pills": [
+     {
+      "t": "FRASCO DE VIDRIO",
+      "x": 250,
+      "y": 720,
+      "at": 0.8
+     },
+     {
+      "t": "60 G",
+      "x": 860,
+      "y": 1380,
+      "at": 1.3
+     },
+     {
+      "t": "TAPA DORADA",
+      "x": 830,
+      "y": 700,
+      "at": 1.8,
+      "cls": "clara"
+     }
+    ]
+   }
+  },
+  {
+   "id": "a7",
+   "plantilla": "revista",
+   "text": "Para las novenas y el baile de diciembre: lavanda con manzanilla, o citronela con árbol de té.",
+   "p": {
+    "arriba": "elige tu aroma para",
+    "palabra": "Diciembre",
+    "tam": 190,
+    "fondo": "papel",
+    "foto": "ambos",
+    "fotoY": 1040,
+    "pills": [
+     {
+      "t": "LAVANDA Y MANZANILLA",
+      "x": 320,
+      "y": 1400,
+      "at": 1.0
+     },
+     {
+      "t": "CITRONELA Y ÁRBOL DE TÉ",
+      "x": 760,
+      "y": 1480,
+      "at": 1.6,
+      "cls": "clara"
+     }
+    ]
+   }
+  },
+  {
+   "id": "a8",
+   "plantilla": "revista",
+   "text": "Oferta de diciembre: desde treinta y nueve mil novecientos, con envío gratis a toda Colombia.",
+   "p": {
+    "fondo": "cielo",
+    "foto": "ambos",
+    "fotoY": 860,
+    "fotoW": 420,
+    "cita": "Oferta de diciembre<br><i>desde $39.900</i>",
+    "citaY": 1160,
+    "citaT": 0.3,
+    "pills": [
+     {
+      "t": "ENVÍO GRATIS A TODA COLOMBIA",
+      "x": 540,
+      "y": 1500,
+      "cls": "acento",
+      "at": 1.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "a9",
+   "plantilla": "revista",
+   "text": "Dale clic abajo y pide el tuyo. Y recuerda: tu sudor casi no huele.",
+   "p": {
+    "arriba": "elige el tuyo",
+    "palabra": "Pídelo",
+    "fondo": "rosa",
+    "foto": "ambos",
+    "fotoY": 1040,
+    "pills": [
+     {
+      "t": "👇 DALE CLIC ABAJO",
+      "x": 540,
+      "y": 1460,
+      "cls": "acento",
+      "at": 0.6
+     }
+    ]
+   }
+  }
+ ],
+ "durations": [
+  3.191,
+  4.492,
+  3.872,
+  2.717,
+  3.752,
+  3.531,
+  4.688,
+  4.205,
+  3.985
+ ],
+ "words": [
+  [
+   {
+    "s": 0.0,
+    "e": 0.18
+   },
+   {
+    "s": 0.18,
+    "e": 0.42
+   },
+   {
+    "s": 0.42,
+    "e": 0.56
+   },
+   {
+    "s": 0.56,
+    "e": 0.76
+   },
+   {
+    "s": 0.76,
+    "e": 1.1
+   },
+   {
+    "s": 1.28,
+    "e": 1.42
+   },
+   {
+    "s": 1.42,
+    "e": 1.5
+   },
+   {
+    "s": 1.5,
+    "e": 1.72
+   },
+   {
+    "s": 1.72,
+    "e": 1.78
+   },
+   {
+    "s": 1.78,
+    "e": 1.86
+   },
+   {
+    "s": 1.86,
+    "e": 2.14
+   },
+   {
+    "s": 2.14,
+    "e": 2.36
+   },
+   {
+    "s": 2.36,
+    "e": 2.54
+   },
+   {
+    "s": 2.54,
+    "e": 2.72
+   },
+   {
+    "s": 2.72,
+    "e": 2.84
+   },
+   {
+    "s": 2.84,
+    "e": 3.02
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "s": 0.2,
+    "e": 0.46
+   },
+   {
+    "s": 0.46,
+    "e": 0.64
+   },
+   {
+    "s": 0.64,
+    "e": 0.84
+   },
+   {
+    "s": 0.84,
+    "e": 1.04
+   },
+   {
+    "s": 1.04,
+    "e": 1.38
+   },
+   {
+    "s": 1.72,
+    "e": 1.8
+   },
+   {
+    "s": 1.8,
+    "e": 2.18
+   },
+   {
+    "s": 2.18,
+    "e": 2.26
+   },
+   {
+    "s": 2.26,
+    "e": 2.36
+   },
+   {
+    "s": 2.36,
+    "e": 2.58
+   },
+   {
+    "s": 2.58,
+    "e": 2.76
+   },
+   {
+    "s": 2.76,
+    "e": 3.28
+   },
+   {
+    "s": 3.28,
+    "e": 3.64
+   },
+   {
+    "s": 3.64,
+    "e": 3.76
+   },
+   {
+    "s": 3.76,
+    "e": 4.08
+   },
+   {
+    "s": 4.08,
+    "e": 4.24
+   },
+   {
+    "s": 4.24,
+    "e": 4.42
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "s": 0.2,
+    "e": 0.96
+   },
+   {
+    "s": 0.96,
+    "e": 1.1
+   },
+   {
+    "s": 1.1,
+    "e": 1.46
+   },
+   {
+    "s": 1.46,
+    "e": 1.76
+   },
+   {
+    "s": 1.76,
+    "e": 1.86
+   },
+   {
+    "s": 1.86,
+    "e": 2.2
+   },
+   {
+    "s": 2.5,
+    "e": 2.64
+   },
+   {
+    "s": 2.64,
+    "e": 2.86
+   },
+   {
+    "s": 2.86,
+    "e": 3.0
+   },
+   {
+    "s": 3.0,
+    "e": 3.4
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "s": 0.2,
+    "e": 0.5
+   },
+   {
+    "s": 0.5,
+    "e": 0.6
+   },
+   {
+    "s": 0.6,
+    "e": 0.72
+   },
+   {
+    "s": 0.72,
+    "e": 1.02
+   },
+   {
+    "s": 1.12,
+    "e": 1.22
+   },
+   {
+    "s": 1.22,
+    "e": 1.32
+   },
+   {
+    "s": 1.32,
+    "e": 1.54
+   },
+   {
+    "s": 1.54,
+    "e": 1.66
+   },
+   {
+    "s": 1.66,
+    "e": 1.7
+   },
+   {
+    "s": 1.7,
+    "e": 1.82
+   },
+   {
+    "s": 1.82,
+    "e": 2.06
+   },
+   {
+    "s": 2.06,
+    "e": 2.2
+   },
+   {
+    "s": 2.2,
+    "e": 2.64
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.22
+   },
+   {
+    "s": 0.22,
+    "e": 0.72
+   },
+   {
+    "s": 0.72,
+    "e": 1.04
+   },
+   {
+    "s": 1.04,
+    "e": 1.24
+   },
+   {
+    "s": 1.24,
+    "e": 1.44
+   },
+   {
+    "s": 1.44,
+    "e": 1.58
+   },
+   {
+    "s": 1.58,
+    "e": 1.9
+   },
+   {
+    "s": 2.18,
+    "e": 2.44
+   },
+   {
+    "s": 2.44,
+    "e": 2.5
+   },
+   {
+    "s": 2.5,
+    "e": 2.7
+   },
+   {
+    "s": 2.7,
+    "e": 2.84
+   },
+   {
+    "s": 2.84,
+    "e": 3.0
+   },
+   {
+    "s": 3.0,
+    "e": 3.18
+   },
+   {
+    "s": 3.18,
+    "e": 3.58
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.6
+   },
+   {
+    "s": 0.6,
+    "e": 0.9
+   },
+   {
+    "s": 0.9,
+    "e": 1.04
+   },
+   {
+    "s": 1.04,
+    "e": 1.58
+   },
+   {
+    "s": 1.58,
+    "e": 1.76
+   },
+   {
+    "s": 1.76,
+    "e": 1.88
+   },
+   {
+    "s": 1.88,
+    "e": 2.02
+   },
+   {
+    "s": 2.02,
+    "e": 2.28
+   },
+   {
+    "s": 2.28,
+    "e": 2.34
+   },
+   {
+    "s": 2.34,
+    "e": 2.62
+   },
+   {
+    "s": 2.62,
+    "e": 2.8
+   },
+   {
+    "s": 2.8,
+    "e": 3.06
+   },
+   {
+    "s": 3.06,
+    "e": 3.44
+   }
+  ],
+  null,
+  null,
+  [
+   {
+    "s": 0.0,
+    "e": 0.32
+   },
+   {
+    "s": 0.32,
+    "e": 0.52
+   },
+   {
+    "s": 0.52,
+    "e": 0.86
+   },
+   {
+    "s": 0.86,
+    "e": 1.18
+   },
+   {
+    "s": 1.18,
+    "e": 1.4
+   },
+   {
+    "s": 1.4,
+    "e": 1.5
+   },
+   {
+    "s": 1.5,
+    "e": 1.8
+   },
+   {
+    "s": 1.8,
+    "e": 2.18
+   },
+   {
+    "s": 2.18,
+    "e": 2.64
+   },
+   {
+    "s": 2.64,
+    "e": 3.0
+   },
+   {
+    "s": 3.0,
+    "e": 3.3
+   },
+   {
+    "s": 3.3,
+    "e": 3.44
+   },
+   {
+    "s": 3.44,
+    "e": 3.62
+   },
+   {
+    "s": 3.62,
+    "e": 3.88
+   }
+  ]
+ ]
+}

@@ -1252,12 +1252,13 @@ const API_EXTRA = {}; Object.assign(API_EXTRA, { sabila, cactus, sabilaCorte, ho
 
 let SPEC = null; const ESC = []; let CAP = null, PASOS = null, MARCA = null;
 export async function init(spec) {
-  SPEC = spec; setPaleta(spec.paleta || 'bosque'); await Promise.all(['900 60px P','800 60px P','700 60px P','600 60px P','500 60px P','400 60px P'].map(f => document.fonts.load(f))); await document.fonts.ready;
+  SPEC = spec; setPaleta(spec.paleta || 'bosque'); document.body.classList.toggle('editorial', spec.estilo === 'editorial'); await Promise.all(['900 60px P','800 60px P','700 60px P','600 60px P','500 60px P','400 60px P','900 60px PF','800 60px PF','italic 700 60px PF','italic 700 60px CG','italic 600 60px CG','700 60px CG'].map(f => document.fonts.load(f).catch(() => null))); await document.fonts.ready;
   FONT3D = await new FontLoader().loadAsync('fuentes/helvetiker_bold.typeface.json');
   if (spec.custom) { try { (new Function('API', spec.custom))(API); } catch (e) { console.error('custom', e); } }
   for (const s of spec.scenes) { if (s.paleta) setPaleta(s.paleta); const f = PLANTILLAS[s.plantilla || 'gancho'] || PLANTILLAS.gancho; const o = f(s.p || {}, spec); o.cp.style.display = 'none'; ESC.push({ ...s, ...o }); setPaleta(spec.paleta || 'bosque'); }
   CAP = el('div', 'caps'); if (spec.pasos) { PASOS = el('div', 'pasos'); for (let i = 1; i <= spec.pasos; i++) el('div', 'pd', PASOS, String(i)); }
   if (spec.marca) MARCA = el('div', 'marca', OV, '@ecovital_7');
+  await Promise.all([...document.querySelectorAll('img')].map(i => i.decode().catch(() => null))); // (2026-12-07) fotos del estilo editorial
   window.SFX = sfxEventos(spec); return true;
 }
 export const API = { THREE, PLANTILLAS, OBJETOS, PANTALLAS, SFX, def, cajaEnvio, estudio, camara, capa, el, etiqueta, sticker, chip, proyectar, frasco, animFrasco, persona, animPersona, aerosol, nubeOlor, gota, lavanda, manzanilla, hoja, caja, celular, pedestal, relojArena, animReloj, moto, casa, texto3D, cartel, escenario, crearHeroe, glow, mesh, rbox, M, canvasTex, redraw, rr, clamp, lerp, ease, eout, back, elastic, win, get PAL() { return PAL; } };
@@ -1282,6 +1283,7 @@ export function renderAt(t) {
   const tl = SPEC.timeline; let i = 0; for (let j = 0; j < tl.scenes.length; j++) if (t >= tl.scenes[j].start) i = j;
   const s = ESC[i], lt = t - tl.scenes[i].start, d = tl.scenes[i].d;
   ESC.forEach((e, j) => e.cp.style.display = j === i ? 'block' : 'none');
+  document.body.classList.toggle('editorial', SPEC.estilo === 'editorial' || s.plantilla === 'revista'); // (2026-12-07) escenas 'revista' dentro de videos 3D
   if (s.paleta) setPaleta(s.paleta); else setPaleta(SPEC.paleta || 'bosque');
   s.upd(lt, d);
   // transición tipo "whip": desenfoque + destello al entrar/salir
@@ -3687,3 +3689,84 @@ Object.assign(OBJETOS, { luciernagas: p => luciernagas(p), luciernagaSola: p => 
 const _sfxLuci = (st, d, p) => { const o = p.objeto || p.heroe || p.a || p.b; return ['luciernagas', 'luciernagaCodigo', 'luciernagaTrampa'].includes(o) ? [{ t: st + .05, tipo: 'grillos', d: d - .1 }] : []; };
 ['dato', 'gancho', 'comentario', 'sello', 'quiz', 'persona', 'pedestal'].forEach(n => { const prev = SFX[n]; SFX[n] = (st, d, p) => [...(prev ? prev(st, d, p) : []), ..._sfxLuci(st, d, p)]; });
 Object.assign(API, { aplicarPersona, banoGRWM, marcoEspejo, vahoCanvas, dibujaVaho, texAzulejo, luciernaga, luciernagas, luciernagaSola, luciernagaLuz, luciernagaCodigo, luciernagaTrampa, bombillo, destello, pastoNoche }); // (2026-12-07)
+
+// ======================= 2026-12-07: ESTILO EDITORIAL "REVISTA CIENTÍFICA" (anuncios para pauta) =======================
+// Basado en la referencia que mandó Juan David (anuncios hechos con código, estilo revista): fondo de papel claro con nubes,
+// UNA palabra gigante en serif azul por escena con frases cortas en cursiva arriba/abajo, ilustraciones recortadas con borde
+// blanco (aquí: objetos 3D con contorno blanco "inverted hull" + medallón con anillo punteado), etiquetas tipo píldora con línea,
+// contadores, medidor circular, etiqueta de ingredientes con resaltador y FOTOS REALES del frasco (estudio/fotos/*.png) como recorte.
+// Se activa con "estilo":"editorial" en el guion (subtítulos serif en cursiva abajo, sin viñeta oscura).
+export const FONDOS_ED = { papel: ['#f5f8fc', '#e3ecf7'], crema: ['#fcf7ee', '#efe3cf'], rosa: ['#fcf3f5', '#f0dde5'], menta: ['#f2f9f5', '#d9eee3'], lila: ['#f6f3fc', '#e5ddf4'], cielo: ['#eef5fd', '#cbe0f4'], arena: ['#fbf8f1', '#ece3d0'] };
+function texPapel(f = 'papel') { const [c1, c2] = FONDOS_ED[f] || FONDOS_ED.papel; return canvasTex(540, 960, (c, w, h) => { const gr = c.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, c1); gr.addColorStop(.55, c1); gr.addColorStop(1, c2); c.fillStyle = gr; c.fillRect(0, 0, w, h);
+  let s = 21; const r = () => (s = (s * 9301 + 49297) % 233280) / 233280; for (let i = 0; i < 1400; i++) { c.fillStyle = `rgba(${r() < .5 ? '255,255,255' : '90,110,150'},${.04 + r() * .06})`; c.fillRect(r() * w, r() * h, 1 + r() * 2, 1); } c.strokeStyle = 'rgba(120,140,180,.05)'; for (let i = 0; i < 70; i++) { c.beginPath(); const x = r() * w, y = r() * h; c.moveTo(x, y); c.lineTo(x + 20 + r() * 40, y + (r() - .5) * 6); c.stroke(); } }); }
+function texNube(seed = 1) { return canvasTex(512, 256, (c, w, h) => { let s = seed * 97 + 3; const r = () => (s = (s * 9301 + 49297) % 233280) / 233280; const bolas = []; for (let i = 0; i < 9; i++) bolas.push([90 + i * 40 + r() * 20, 150 - Math.sin(i / 8 * Math.PI) * 60 - r() * 20, 50 + Math.sin(i / 8 * Math.PI) * 40 + r() * 20]);
+  bolas.forEach(([x, y, rr_]) => { const g = c.createRadialGradient(x, y + rr_ * .35, rr_ * .2, x, y, rr_); g.addColorStop(0, 'rgba(214,228,248,1)'); g.addColorStop(.6, 'rgba(246,249,255,1)'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.beginPath(); c.arc(x, y, rr_, 0, 7); c.fill(); });
+  bolas.forEach(([x, y, rr_]) => { const g = c.createRadialGradient(x - rr_ * .3, y - rr_ * .35, 0, x, y, rr_ * .9); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.7, 'rgba(255,255,255,.55)'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.beginPath(); c.arc(x, y, rr_ * .9, 0, 7); c.fill(); }); }); }
+// contorno blanco de "recorte" (inverted hull): cada malla recibe una copia empujada por la normal, del lado de atrás
+export function contorno(obj, grosor = .035, color = '#ffffff') { const mat = new THREE.MeshBasicMaterial({ color: col(color), side: THREE.BackSide }); mat.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', `vec3 transformed = position + normal * ${grosor.toFixed(4)};`); };
+  const lista = []; obj.traverse(m => { if (!m.isMesh || m.isInstancedMesh || m.userData.sinContorno) return; const mm = Array.isArray(m.material) ? m.material[0] : m.material; if (!mm || (mm.transparent && mm.opacity < .5) || mm.blending === THREE.AdditiveBlending || !m.geometry.attributes.normal) return; lista.push(m); });
+  lista.forEach(m => { const h = new THREE.Mesh(m.geometry, mat); h.userData.sinContorno = true; h.castShadow = false; h.receiveShadow = false; h.raycast = () => {}; m.add(h); }); return obj; }
+function medallon(color = '#cfe0f5', anillo = '#7f9bd0') { const tx = canvasTex(512, 512, (c, w, h) => { c.fillStyle = color; c.beginPath(); c.arc(256, 256, 200, 0, 7); c.fill(); const g = c.createRadialGradient(220, 200, 20, 256, 256, 200); g.addColorStop(0, 'rgba(255,255,255,.55)'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.beginPath(); c.arc(256, 256, 200, 0, 7); c.fill();
+  c.setLineDash([10, 12]); c.strokeStyle = anillo; c.lineWidth = 4; c.beginPath(); c.arc(256, 256, 238, 0, 7); c.stroke(); }); const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: tx, transparent: true, depthWrite: false, toneMapped: false, fog: false })); m.renderOrder = -1; return m; }
+// piel en corte (como el "folículo" de la referencia): epidermis, dermis, grasa; glándula sudorípara enrollada con su conducto al poro,
+// pelo con folículo, gotitas de sudor que salen y (opcional) bacterias en la superficie y vapor de olor
+export function pielCorte(p = {}) { const g = new THREE.Group(); const W_ = 3.2, D = 2.2;
+  const capa_ = (h, y, c, rough = .6) => { const m = mesh(new THREE.BoxGeometry(W_, h, D), M.std(c, rough)); m.position.y = y; g.add(m); return m; };
+  capa_(.9, -.75, '#f2d27c', .7); capa_(1.1, .25, '#f4bfae', .65); const epi = capa_(.22, .91, '#e9a08c', .5); const sup = mesh(new THREE.BoxGeometry(W_ + .02, .04, D + .02), M.std('#f1b19b', .45), 0, 1.03, 0); g.add(sup);
+  const grasa = new THREE.InstancedMesh(new THREE.SphereGeometry(.17, 12, 10), M.std('#f7dc8a', .5), 60); const d = new THREE.Object3D(); for (let i = 0; i < 60; i++) { d.position.set(-1.5 + (i % 12) * .27, -.45 - Math.floor(i / 12) * .15 - (i % 2) * .05, D / 2 + .02 - (Math.floor(i / 12) % 2) * .06); d.scale.set(1, .8, .35); d.updateMatrix(); grasa.setMatrixAt(i, d.matrix); } g.add(grasa);
+  for (let i = 0; i < 14; i++) { const pts = []; for (let j = 0; j <= 10; j++) pts.push(new THREE.Vector3(-1.55 + j * .31, .1 + Math.sin(j * 1.3 + i) * .08 + (i % 5) * .14 - .2, D / 2 + .012)); g.add(mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 30, .01, 4), M.std('#e8a596', .6))); }
+  // glándula sudorípara: ovillo + conducto que sube en espiral hasta el poro
+  const gl = []; for (let i = 0; i <= 90; i++) { const a = i / 90 * Math.PI * 8; gl.push(new THREE.Vector3(.55 + Math.cos(a) * .2, -.1 + Math.sin(a * .5) * .1, D / 2 + .03 + Math.sin(a) * .04)); } for (let i = 1; i <= 20; i++) gl.push(new THREE.Vector3(.55 + Math.sin(i * .9) * .05, -.1 + i / 20 * 1.12, D / 2 + .03));
+  const glM = mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(gl), 260, .045, 8), M.std('#d9708a', .4)); g.add(glM);
+  // pelo y folículo
+  const fol = mesh(new THREE.CylinderGeometry(.09, .13, 1.2, 14), M.std('#e7a18e', .5), -.7, .35, D / 2 + .02); g.add(fol); const bulbo = mesh(new THREE.SphereGeometry(.16, 16, 12), M.std('#c9695a', .5), -.7, -.25, D / 2 + .02); g.add(bulbo);
+  const pelo = mesh(new THREE.CylinderGeometry(.035, .045, 2.0, 8), M.std('#3a2a22', .45), -.7, 1.0, D / 2 + .02); pelo.rotation.z = -.25; g.add(pelo);
+  // gotas de sudor que salen del poro
+  const gotas = []; for (let i = 0; i < 4; i++) { const go = gota('#7fc8ff', .09); go.position.set(.55, 1.05, D / 2 + .03); g.add(go); gotas.push(go); }
+  let bact = null; if (p.bacterias) { bact = []; for (let i = 0; i < 6; i++) { const b = mesh(new THREE.CapsuleGeometry(.07, .18, 6, 10), M.std(i % 2 ? '#7bc96f' : '#a88be0', .45), -1.2 + i * .45, 1.12, D / 2 - .3 - (i % 3) * .35); b.rotation.z = Math.PI / 2; g.add(b); bact.push(b); } }
+  let olor = null; if (p.olor) { olor = nubeOlor({ color: '#9fbf6a' }); olor.scale.setScalar(.45); olor.position.set(.3, 2.1, 0); g.add(olor); }
+  g.rotation.x = .28; g.rotation.y = -.45;
+  g.userData.tick = t => { gotas.forEach((go, i) => { const ph = (t * .5 + i / 4) % 1; go.position.y = 1.08 + ph * .9; go.position.x = .55 + Math.sin(i * 2) * ph * .25; go.scale.setScalar(Math.sin(ph * Math.PI) * 1.2); });
+    if (bact) bact.forEach((b, i) => { b.position.x = -1.2 + i * .45 + Math.sin(t * 2 + i) * .06; b.rotation.y = t * 1.5 + i; }); if (olor) { olor.position.y = 2.0 + Math.sin(t * 1.5) * .12; olor.rotation.z = Math.sin(t) * .1; } };
+  return g; }
+Object.assign(OBJETOS, { pielCorte: p => pielCorte(p), pielBacterias: p => pielCorte({ ...p, bacterias: true }), pielOlor: p => pielCorte({ ...p, bacterias: true, olor: true }) });
+
+// REVISTA — p = {palabra, arriba, abajo, palabraY (px, 250), tam (px, 220), fondo (papel|crema|rosa|menta|lila|cielo|arena), nubes (true),
+//   heroe (OBJETOS / frasco / aerosol / nube / gota…), heroeY, escala, giro, medallon (true), colorMedallon, contornoGrosor,
+//   foto ('lavanda'|'citronela'|'ambos'), fotoY (px centro), fotoW (px), fotoT (s), fotoX,
+//   pills:[{t, x, y, a:[x,y] (punta de la línea), at (s), cls:'clara'|'acento'}], num:{pre, desde, hasta, suf, x, y},
+//   medidor:{valor, x, y, r, txt}, etiqueta:{titulo, lineas:[…], clave, x, y}, cita (html grande), citaY, sello (texto sticker), selloY}
+const FOTO_SRC = { lavanda: 'fotos/lavanda.png', citronela: 'fotos/citronela.png' };
+def('revista', (p) => {
+  const E = estudio({ bg: (FONDOS_ED[p.fondo || 'papel'] || FONDOS_ED.papel)[0], fogNear: 30, fogFar: 60 }); const sc = E.sc, cam = E.cam; const cp = capa(); E.piso.visible = false; E.motas.visible = false; E.halo.visible = false; cam.userData.off = 0;
+  sc.background = texPapel(p.fondo || 'papel'); sc.children.filter(c => c.isHemisphereLight).forEach(h => { h.intensity = 1.1; h.groundColor = col('#c9d6ea'); }); E.key.intensity = 2.0; E.rim.color = col('#ffffff'); E.rim.intensity = 12;
+  const nubes = []; if (p.nubes !== false) for (let i = 0; i < (p.nNubes ?? 4); i++) { const n = new THREE.Sprite(new THREE.SpriteMaterial({ map: texNube(i + 1), transparent: true, depthWrite: false, fog: false, toneMapped: false })); const s_ = 3.4 + (i % 2) * 1.6; n.scale.set(s_, s_ / 2, 1); n.position.set([-3.2, 3.4, -2.6, 3.0][i % 4], [4.6, 3.6, -.6, -1.4][i % 4], -5 - i * .3); sc.add(n); nubes.push(n); }
+  let H = null, med = null; if (p.heroe) { H = crearHeroe(p.heroe, p); sc.add(H.obj); H.obj.position.set(p.heroeX || 0, p.heroeY ?? 1.2, 0); const es = p.escala || 1; H.obj.scale.setScalar(es); contorno(H.obj, p.contornoGrosor ?? .04); H.es = es;
+    if (p.medallon !== false) { med = medallon(p.colorMedallon || '#d3e2f6'); med.scale.setScalar(p.tamMedallon || 5.4); med.position.set(p.heroeX || 0, (p.heroeY ?? 1.2) + (p.medY ?? .3), -2.4); sc.add(med); } }
+  const pal = p.palabra ? el('div', 'edPal', cp, p.palabra) : null; const Y = p.palabraY ?? 250, T = p.tam || 220; if (pal) { pal.style.top = Y + 'px'; pal.style.fontSize = T + 'px'; }
+  const arr = p.arriba ? el('div', 'edArr', cp, p.arriba) : null; if (arr) { arr.style.right = (p.arrX ?? 90) + 'px'; arr.style.top = (Y - 52) + 'px'; }
+  const aba = p.abajo ? el('div', 'edArr', cp, p.abajo) : null; if (aba) { aba.style.right = (p.abaX ?? 110) + 'px'; aba.style.top = (Y + T * .9 + 2) + 'px'; }
+  const fotos = []; const fl = p.foto === 'ambos' ? ['lavanda', 'citronela'] : p.foto ? [p.foto] : []; fl.forEach((f, i) => { const im = el('img', 'edFoto', cp); im.src = FOTO_SRC[f]; const w = p.fotoW || (fl.length > 1 ? 470 : 640); im.style.width = w + 'px'; const cx = (p.fotoX ?? 540) + (fl.length > 1 ? (i ? 225 : -225) : 0); im.style.left = (cx - w / 2) + 'px'; im.style.top = ((p.fotoY ?? 1050) - w * .55) + 'px'; fotos.push({ im, i }); });
+  const pills = (p.pills || []).map((q, i) => { const e = el('div', 'edPill ' + (q.cls || ''), cp, q.t); e.style.left = q.x + 'px'; e.style.top = q.y + 'px'; const ln = q.a ? el('div', 'edLn', cp) : null; return { e, ln, q, i }; });
+  const num = p.num ? el('div', 'edNum', cp, '') : null; if (num) { num.style.left = (p.num.x ?? 540) + 'px'; num.style.top = (p.num.y ?? 1480) + 'px'; num.style.transform = 'translate(-50%,0)'; }
+  let medi = null; if (p.medidor) { const m = p.medidor, r = m.r || 110; medi = el('div', '', cp, `<svg width="${r * 2 + 30}" height="${r * 2 + 30}" viewBox="0 0 ${r * 2 + 30} ${r * 2 + 30}"><circle cx="${r + 15}" cy="${r + 15}" r="${r}" fill="rgba(255,255,255,.85)" stroke="rgba(22,52,142,.15)" stroke-width="18"/><circle class="arc" cx="${r + 15}" cy="${r + 15}" r="${r}" fill="none" stroke="var(--tinta,#16348e)" stroke-width="18" stroke-linecap="round" transform="rotate(-90 ${r + 15} ${r + 15})" stroke-dasharray="${2 * Math.PI * r}" stroke-dashoffset="${2 * Math.PI * r}"/><text x="50%" y="52%" text-anchor="middle" dominant-baseline="middle" font-family="PF,serif" font-weight="900" font-size="${r * .62}" fill="var(--tinta,#16348e)">0%</text></svg>${m.txt ? `<div style="text-align:center;font-family:CG,serif;font-style:italic;font-weight:700;font-size:42px;color:#2b3f6e;margin-top:6px">${m.txt}</div>` : ''}`); medi.style.cssText = `position:absolute;left:${(m.x ?? 540) - r - 15}px;top:${m.y ?? 1200}px`; medi.C = 2 * Math.PI * r; }
+  let eti = null; if (p.etiqueta) { const q = p.etiqueta; eti = el('div', '', cp, `<div style="font-family:P,sans-serif;font-weight:800;font-size:30px;letter-spacing:3px;color:#c0392b;margin-bottom:12px">${q.titulo || 'INGREDIENTES'}</div>` + q.lineas.map((l, i) => `<div class="li" style="position:relative;font-family:P,sans-serif;font-weight:500;font-size:34px;color:#333;margin:6px 0;padding:2px 8px;white-space:nowrap">${i === q.clave ? '<span class="mk" style="position:absolute;left:0;top:4px;height:42px;width:0;background:rgba(255,214,64,.75);border-radius:6px;z-index:-1"></span>' : ''}${l}</div>`).join(''));
+    eti.style.cssText = `position:absolute;left:${q.x ?? 150}px;top:${q.y ?? 760}px;width:${q.w ?? 780}px;padding:28px 34px;background:#fffdf7;border-radius:10px;box-shadow:0 18px 40px rgba(22,52,142,.18);transform:rotate(-2deg);isolation:isolate;border:6px solid #fff`; }
+  const cita = p.cita ? el('div', 'edCita', cp, p.cita) : null; if (cita) cita.style.top = (p.citaY ?? 1330) + 'px';
+  const st = p.sello ? sticker(cp, p.sello, { y: p.selloY || 1480, cls: 'grande', rot: -5 }) : null; if (st) { st.e.style.background = 'var(--tinta,#16348e)'; st.e.style.color = '#fff'; }
+  return { sc, cam, cp, upd(t, d) { E.tick(t); const kc = ease(win(t, 0, d)); cam.position.set(Math.sin(t * .4) * .15, 1.9, lerp(10.8, 9.7, kc)); cam.lookAt(0, 1.75, 0);
+    nubes.forEach((n, i) => { n.position.x += 0; n.material.opacity = win(t, 0, .4); n.position.x = [-3.2, 3.4, -2.6, 3.0][i % 4] + Math.sin(t * .25 + i) * .35 + t * .05 * (i % 2 ? -1 : 1); });
+    if (H) { const k = back(win(t, .05, .5)); H.anim(t, d); H.obj.scale.setScalar(Math.max(.001, H.es * k)); H.obj.position.y = (p.heroeY ?? 1.2) + Math.sin(t * 1.6) * .06; if (p.giro != null) H.obj.rotation.y = (p.giroBase || 0) + Math.sin(t * .7) * p.giro; }
+    if (med) { med.material.opacity = eout(win(t, 0, .4)); med.material.rotation = t * .1; med.scale.setScalar((p.tamMedallon || 5.4) * (.85 + .15 * eout(win(t, 0, .5)))); }
+    if (pal) { const k = eout(win(t, 0, .35)); pal.style.opacity = k; pal.style.transform = `translate(-50%,${(1 - k) * 60}px) scale(${1.06 - .06 * k})`; pal.style.clipPath = `inset(0 0 ${(1 - k) * 100}% 0)`; }
+    [arr, aba].forEach((e, i) => { if (!e) return; const k = back(win(t, .15 + i * .2, .45 + i * .2)); e.style.opacity = clamp(k * 2); e.style.transform = `rotate(${i ? 1.5 : -2}deg) translateX(${(1 - clamp(k)) * 40}px) scale(${.8 + .2 * k})`; });
+    fotos.forEach(f => { const t0 = (p.fotoT ?? .2) + f.i * .25; const k = back(win(t, t0, t0 + .55)); f.im.style.opacity = clamp(win(t, t0, t0 + .2)); f.im.style.transform = `translateY(${(1 - clamp(k)) * 220 + Math.sin(t * 1.5 + f.i) * 8}px) rotate(${(f.i ? 4 : -4) * (1 - clamp(k)) + Math.sin(t * 1.1 + f.i) * 1.5}deg) scale(${.7 + .3 * k})`; });
+    pills.forEach(o => { const t0 = o.q.at ?? (.45 + o.i * .45); const k = back(win(t, t0, t0 + .35)); o.e.style.opacity = clamp(k * 2); o.e.style.transform = `translate(-50%,-50%) scale(${Math.max(0, k)})`; if (o.ln) { const [ax, ay] = o.q.a; const dx = ax - o.q.x, dy = ay - o.q.y, L = Math.hypot(dx, dy); o.ln.style.left = o.q.x + 'px'; o.ln.style.top = o.q.y + 'px'; o.ln.style.width = L * eout(win(t, t0 + .15, t0 + .5)) + 'px'; o.ln.style.transform = `rotate(${Math.atan2(dy, dx)}rad)`; o.ln.style.opacity = win(t, t0 + .1, t0 + .2) * .85; } });
+    if (num) { const q = p.num; const k = eout(win(t, .3, d * .7)); const v = Math.round(lerp(q.desde ?? 0, q.hasta ?? 0, k)); num.innerHTML = (q.pre || '') + v.toLocaleString('es-CO') + (q.suf || ''); const kk = back(win(t, .2, .5)); num.style.opacity = clamp(kk * 2); num.style.transform = `translate(-50%,0) scale(${Math.max(0, kk)})`; }
+    if (medi) { const m = p.medidor; const k = eout(win(t, .3, d * .75)); medi.querySelector('.arc').setAttribute('stroke-dashoffset', medi.C * (1 - k * (m.valor / 100))); medi.querySelector('text').textContent = Math.round(k * m.valor) + '%'; medi.style.opacity = win(t, .1, .35); }
+    if (eti) { const k = eout(win(t, .1, .5)); eti.style.opacity = k; eti.style.transform = `rotate(-2deg) translateY(${(1 - k) * 80}px)`; const mk = eti.querySelector('.mk'); if (mk) mk.style.width = (eout(win(t, d * .4, d * .4 + .5)) * 100) + '%'; }
+    if (cita) { const k = eout(win(t, p.citaT ?? .3, (p.citaT ?? .3) + .4)); cita.style.opacity = k; cita.style.transform = `translate(-50%,${(1 - k) * 40}px)`; }
+    if (st) st.set(win(t, p.selloT ?? d * .55, (p.selloT ?? d * .55) + .3)); } };
+});
+SFX.revista = (st, d, p) => { const e = [{ t: st + .02, tipo: 'papel' }]; (p.pills || []).forEach((q, i) => e.push({ t: st + (q.at ?? (.45 + i * .45)), tipo: 'pop' })); if (p.foto) e.push({ t: st + (p.fotoT ?? .2) + .1, tipo: 'whoosh' }); if (p.sello) e.push({ t: st + (p.selloT ?? d * .55), tipo: 'golpe' }); if (p.etiqueta) e.push({ t: st + d * .4, tipo: 'rechinido', d: .45 }); if (p.num || p.medidor) e.push({ t: st + .3, tipo: 'teclas', d: Math.max(.4, d * .4) }); return e; };
+Object.assign(API, { contorno, medallon, texPapel, texNube, pielCorte, FONDOS_ED }); // (2026-12-07)

@@ -1,0 +1,145 @@
+{
+ "formato": "v2",
+ "tipo": "promo",
+ "paleta": "lila",
+ "marca": true,
+ "resaltar": [
+  "sudo",
+  "aluminio",
+  "aroma",
+  "diciembre",
+  "match",
+  "gratis",
+  "clic",
+  "lavanda",
+  "citronela"
+ ],
+ "scenes": [
+  {
+   "plantilla": "cita",
+   "text": "Cita a ciegas: participante uno o participante dos. Tres preguntas, y tú eliges.",
+   "p": {
+    "a": "aerosol",
+    "b": "frasco",
+    "aromaB": "lavanda",
+    "etA": "PARTICIPANTE 1",
+    "etB": "PARTICIPANTE 2",
+    "persona": {
+     "tono": 2,
+     "peinado": "largo",
+     "ropa": "#ff4f8b",
+     "pelo": "#2b1d16"
+    },
+    "letrero": false,
+    "titulo": "¿CON QUIÉN <b>SALES</b>?"
+   },
+   "paso": 0,
+   "id": "ad04_1"
+  },
+  {
+   "plantilla": "paso",
+   "text": "Pregunta uno: ¿qué haces cuando sudo? El uno dice: lo tapo con aluminio.",
+   "p": {
+    "n": 1,
+    "heroe": "aerosol",
+    "titulo": "¿Qué haces cuando sudo?"
+   },
+   "paso": 1,
+   "id": "ad04_2"
+  },
+  {
+   "plantilla": "pedestal",
+   "text": "El dos responde: te dejo sudar, y yo cuido tu olor.",
+   "p": {
+    "heroe": "frasco",
+    "aroma": "lavanda",
+    "chips": [
+     "💧 Te dejo sudar",
+     "🌿 Cuido tu olor"
+    ]
+   },
+   "paso": 1,
+   "id": "ad04_3"
+  },
+  {
+   "plantilla": "paso",
+   "text": "Pregunta dos: ¿cuál es tu aroma? Lavanda con manzanilla, o citronela con árbol de té.",
+   "p": {
+    "n": 2,
+    "heroe": "frasco2",
+    "titulo": "¿Cuál es tu aroma?"
+   },
+   "paso": 2,
+   "id": "ad04_4"
+  },
+  {
+   "plantilla": "paso",
+   "text": "Pregunta tres: ¿qué me ofreces en diciembre? Envío gratis a toda Colombia.",
+   "p": {
+    "n": 3,
+    "heroe": "cajaEnvio",
+    "titulo": "¿Y en <b>diciembre</b>? 🎄"
+   },
+   "paso": 3,
+   "id": "ad04_5"
+  },
+  {
+   "plantilla": "cita",
+   "text": "¿Y a quién elegí? Al dos, obvio. Fue un match.",
+   "p": {
+    "a": "aerosol",
+    "b": "frasco",
+    "aromaB": "lavanda",
+    "etA": "PARTICIPANTE 1",
+    "etB": "PARTICIPANTE 2",
+    "elige": 1,
+    "revela": 1.1,
+    "persona": {
+     "tono": 2,
+     "peinado": "largo",
+     "ropa": "#ff4f8b",
+     "pelo": "#2b1d16"
+    },
+    "sticker": "¡ES UN MATCH! 💘",
+    "stickerY": 1500,
+    "letrero": false
+   },
+   "paso": 3,
+   "id": "ad04_6"
+  },
+  {
+   "plantilla": "bandeja",
+   "text": "Y llega servido: oferta de diciembre, desde treinta y nueve mil novecientos, con envío gratis.",
+   "p": {
+    "aroma": "lavanda",
+    "tarjeta": "DESDE $39.900|ENVÍO GRATIS",
+    "sticker": "DESDE $39.900 💘",
+    "stickerY": 1560
+   },
+   "paso": 3,
+   "id": "ad04_7"
+  },
+  {
+   "plantilla": "revista",
+   "text": "Dale clic abajo y pide el tuyo. ¿Tú con cuál sales?",
+   "p": {
+    "arriba": "elige el tuyo",
+    "palabra": "Pídelo",
+    "fondo": "lila",
+    "foto": "ambos",
+    "fotoY": 1040,
+    "pills": [
+     {
+      "t": "👇 DALE CLIC ABAJO",
+      "x": 540,
+      "y": 1460,
+      "cls": "acento",
+      "at": 0.6
+     }
+    ]
+   },
+   "id": "ad04_8"
+  }
+ ],
+ "pasos": 3
+}

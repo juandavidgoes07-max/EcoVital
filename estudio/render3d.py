@@ -203,6 +203,10 @@ def efectos(ev, dur, sr=44100):
         elif e["tipo"] == "rechinido":  # (2026-12-07) dedo sobre el vidrio empañado: chirrido agudo que sube y baja mientras escribe
             L = e.get("d", 1.2); m = (t >= st) & (t < st + L); tt = t[m] - st; f = 1500 + 500 * np.sin(2 * np.pi * 1.6 * tt) + 250 * np.sin(2 * np.pi * 5.3 * tt)
             sig[m] += .035 * np.sin(2 * np.pi * np.cumsum(f) / sr) * (.5 + .5 * np.abs(np.sin(2 * np.pi * 2.2 * tt))) * np.minimum(1, tt / .05) * np.minimum(1, (L - tt) / .1)
+        elif e["tipo"] == "papel":  # (2026-12-07) estilo revista: hoja de papel que pasa (ruido filtrado corto que sube y baja)
+            L = .32; m = (t >= st) & (t < st + L); tt = t[m] - st; n = rng.standard_normal(m.sum()); y = np.zeros_like(n); acc = 0
+            for j in range(len(n)): acc += .3 * (n[j] - acc); y[j] = n[j] - acc
+            sig[m] += .3 * y * np.sin(np.pi * tt / L) ** 2
         elif e["tipo"] == "teclas":
             for kk in np.arange(st, st + e.get("d", 1), .11):
                 m = (t >= kk) & (t < kk + .03); sig[m] += .35 * rng.standard_normal(m.sum()) * np.exp(-(t[m] - kk) * 200)

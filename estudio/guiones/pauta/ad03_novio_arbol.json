@@ -1,0 +1,162 @@
+{
+ "formato": "v2",
+ "tipo": "promo",
+ "paleta": "noche",
+ "marca": true,
+ "resaltar": [
+  "árbol",
+  "adorno",
+  "seca",
+  "poquito",
+  "aluminio",
+  "diciembre",
+  "gratis",
+  "clic",
+  "lavanda",
+  "citronela"
+ ],
+ "scenes": [
+  {
+   "plantilla": "persona",
+   "text": "Mi novio colgó mi desodorante en el árbol de Navidad, creyendo que era un adorno.",
+   "p": {
+    "escenario": "habitacion",
+    "accion": "sorpresa",
+    "frasco": true,
+    "aroma": "lavanda",
+    "persona": {
+     "tono": 1,
+     "peinado": "corto",
+     "barba": true,
+     "ropa": "#2a9d8f",
+     "pelo": "#3a2414"
+    },
+    "sticker": "¿ADORNO DE NAVIDAD? 🎄",
+    "stickerY": 1380
+   },
+   "paso": 0,
+   "id": "ad03_1"
+  },
+  {
+   "plantilla": "celular",
+   "text": "Y todavía me pregunta: ¿y eso cómo se usa? Pues así, en tres pasos.",
+   "p": {
+    "pantalla": "chat",
+    "contacto": "Mi novio 💙",
+    "mensajes": [
+     [
+      "e",
+      "Quedó lindo el árbol 🎄"
+     ],
+     [
+      "e",
+      "Con el frasco dorado ✨"
+     ],
+     [
+      "c",
+      "¡Es mi desodorante! 😂"
+     ],
+     [
+      "e",
+      "¿Y cómo se usa? 🤔"
+     ]
+    ]
+   },
+   "paso": 0,
+   "id": "ad03_2"
+  },
+  {
+   "plantilla": "paso",
+   "text": "Paso uno: después del baño, sécate muy bien la axila.",
+   "p": {
+    "n": 1,
+    "heroe": "toalla",
+    "titulo": "Sécate <b>bien</b> 🚿"
+   },
+   "paso": 1,
+   "id": "ad03_3"
+  },
+  {
+   "plantilla": "persona",
+   "text": "Paso dos: un poquito del frasco, extendido en cada axila. En el árbol no.",
+   "p": {
+    "escenario": "baño",
+    "accion": "mostrar",
+    "frasco": true,
+    "aroma": "lavanda",
+    "persona": {
+     "tono": 1,
+     "peinado": "corto",
+     "barba": true,
+     "ropa": "#2a9d8f",
+     "pelo": "#3a2414"
+    },
+    "sticker": "UN POQUITO ☝️",
+    "stickerY": 1380
+   },
+   "paso": 2,
+   "id": "ad03_4"
+  },
+  {
+   "plantilla": "sello",
+   "text": "Paso tres: listo. Sin aluminio, sin tapar el sudor, cuidando el olor.",
+   "p": {
+    "heroe": "frasco",
+    "aroma": "lavanda",
+    "texto": "SIN ALUMINIO",
+    "tipo": "realidad",
+    "frase": "Cuida el <b>olor</b> 🌿"
+   },
+   "paso": 3,
+   "id": "ad03_5"
+  },
+  {
+   "plantilla": "ingredientes",
+   "text": "Ahora él quiere el suyo: lavanda con manzanilla, o citronela con árbol de té.",
+   "p": {
+    "aroma": "citronela",
+    "chips": [
+     "💜 Lavanda",
+     "🌼 Manzanilla",
+     "💚 Citronela",
+     "🌿 Árbol de té"
+    ]
+   },
+   "paso": 3,
+   "id": "ad03_6"
+  },
+  {
+   "plantilla": "navidad",
+   "text": "Oferta de diciembre: desde treinta y nueve mil novecientos, con envío gratis a toda Colombia.",
+   "p": {
+    "aroma": "lavanda",
+    "sticker": "DESDE $39.900 🎁",
+    "stickerY": 1600
+   },
+   "paso": 3,
+   "id": "ad03_7"
+  },
+  {
+   "plantilla": "revista",
+   "text": "Dale clic abajo y pide el tuyo. Pero no lo cuelgues en el árbol.",
+   "p": {
+    "arriba": "elige el tuyo",
+    "palabra": "Pídelo",
+    "fondo": "cielo",
+    "foto": "ambos",
+    "fotoY": 1040,
+    "pills": [
+     {
+      "t": "👇 DALE CLIC ABAJO",
+      "x": 540,
+      "y": 1460,
+      "cls": "acento",
+      "at": 0.6
+     }
+    ]
+   },
+   "id": "ad03_8"
+  }
+ ],
+ "pasos": 3
+}

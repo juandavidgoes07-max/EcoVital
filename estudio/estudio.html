@@ -4,6 +4,35 @@
 @font-face{font-family:P;src:url(fuentes/Poppins-Bold.ttf);font-weight:700 900}
 @font-face{font-family:P;src:url(fuentes/Poppins-Medium.ttf);font-weight:500 600}
 @font-face{font-family:P;src:url(fuentes/Poppins-Regular.ttf);font-weight:400}
+@font-face{font-family:PF;src:url(fuentes/playfair-display-latin-900-normal.woff2);font-weight:900}
+@font-face{font-family:PF;src:url(fuentes/playfair-display-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:PF;src:url(fuentes/playfair-display-latin-700-italic.woff2);font-weight:700;font-style:italic}
+@font-face{font-family:CG;src:url(fuentes/cormorant-garamond-latin-600-italic.woff2);font-weight:600;font-style:italic}
+@font-face{font-family:CG;src:url(fuentes/cormorant-garamond-latin-700-italic.woff2);font-weight:700;font-style:italic}
+@font-face{font-family:CG;src:url(fuentes/cormorant-garamond-latin-700-normal.woff2);font-weight:700}
+/* ===== estilo EDITORIAL / revista científica (2026-12-07) ===== */
+body.editorial{--tinta:#16348e;--tinta2:#2f4a86}
+body.editorial #vig,body.editorial #sup{display:none}
+body.editorial #grano{opacity:.11;mix-blend-mode:multiply}
+body.editorial .caps{top:1650px;font-family:PF,serif;font-style:italic;font-weight:700;font-size:56px;line-height:1.2;color:rgba(22,52,142,.38);text-shadow:none;letter-spacing:0}
+body.editorial .caps .w.pas{color:var(--tinta)}
+body.editorial .caps .w.res{color:var(--tinta);text-decoration:underline;text-decoration-color:var(--acento);text-decoration-thickness:7px;text-underline-offset:8px}
+body.editorial .caps .w.act{color:#fff;background:var(--tinta);box-shadow:0 8px 20px rgba(22,52,142,.25);transform:scale(1.05);text-decoration:none}
+body.editorial .marca{color:var(--tinta);text-shadow:none;opacity:.7;font-family:CG,serif;font-style:italic;font-size:34px;font-weight:700;top:120px}
+body.editorial .pd{border-color:rgba(22,52,142,.35);color:var(--tinta);background:rgba(255,255,255,.6)}
+body.editorial .pd.hecho{background:var(--tinta);border-color:var(--tinta);color:#fff}
+body.editorial .pd.act{background:var(--tinta);border-color:#fff;color:#fff;box-shadow:0 0 0 6px rgba(22,52,142,.15)}
+.edPal{position:absolute;left:540px;transform:translate(-50%,0);font-family:PF,serif;font-weight:900;font-size:220px;line-height:.92;letter-spacing:-5px;color:var(--tinta,#16348e);white-space:nowrap;text-shadow:0 2px 0 rgba(255,255,255,.6),0 14px 30px rgba(22,52,142,.12)}
+.edArr{position:absolute;font-family:CG,serif;font-style:italic;font-weight:700;font-size:50px;color:#2b3f6e;background:rgba(255,255,255,.88);padding:2px 20px 6px;border-radius:6px;box-shadow:0 6px 18px rgba(22,52,142,.12);white-space:nowrap}
+.edPill{position:absolute;padding:10px 24px;border-radius:30px;background:var(--tinta,#16348e);color:#fff;font-family:P,sans-serif;font-weight:700;font-size:27px;letter-spacing:2.5px;white-space:nowrap;box-shadow:0 8px 20px rgba(22,52,142,.25);z-index:2}
+.edPill.clara{background:#fff;color:var(--tinta,#16348e);border:3px solid var(--tinta,#16348e)}
+.edPill.acento{background:var(--acento);color:#0f1a33}
+.edLn{position:absolute;height:3px;background:var(--tinta,#16348e);transform-origin:0 50%;z-index:1;opacity:.85}
+.edLn::after{content:'';position:absolute;right:-7px;top:-6px;width:15px;height:15px;border-radius:50%;background:#fff;border:3px solid var(--tinta,#16348e)}
+.edFoto{position:absolute;transform-origin:50% 60%;filter:drop-shadow(6px 0 0 #fff) drop-shadow(-6px 0 0 #fff) drop-shadow(0 6px 0 #fff) drop-shadow(0 -6px 0 #fff) drop-shadow(0 26px 30px rgba(22,52,142,.28))}
+.edNum{position:absolute;padding:10px 30px;border-radius:40px;border:4px solid var(--tinta,#16348e);background:#fff;color:var(--tinta,#16348e);font-family:P,sans-serif;font-weight:800;font-size:44px;letter-spacing:1px;white-space:nowrap;box-shadow:0 10px 24px rgba(22,52,142,.18)}
+.edCita{position:absolute;left:540px;transform:translate(-50%,0);width:900px;text-align:center;font-family:PF,serif;font-weight:800;font-size:84px;line-height:1.02;color:var(--tinta,#16348e)}
+.edCita i{font-family:CG,serif;font-weight:700;color:#2b3f6e}
 :root{--acento:#9be15d;--acento2:#f7c948}
 html,body{margin:0;padding:0;background:#000;width:1080px;height:1920px;overflow:hidden;font-family:P,Arial,sans-serif}
 #gl{position:absolute;left:0;top:0;width:1080px;height:1920px}

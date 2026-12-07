@@ -1,0 +1,142 @@
+{
+ "formato": "v2",
+ "tipo": "promo",
+ "paleta": "menta",
+ "marca": true,
+ "resaltar": [
+  "tapón",
+  "sudar",
+  "olor",
+  "bacterias",
+  "seca",
+  "gratis",
+  "clic",
+  "lavanda",
+  "citronela"
+ ],
+ "scenes": [
+  {
+   "plantilla": "pizarra",
+   "text": "Te explico la diferencia entre desodorante y antitranspirante, como a un niño de cinco años.",
+   "p": {
+    "lineas": [
+     "DESODORANTE",
+     "vs",
+     "ANTITRANSPIRANTE"
+    ],
+    "inicio": 0,
+    "fin": 0.5,
+    "titulo": "Como a un <b>niño de 5</b>"
+   },
+   "paso": 0,
+   "id": "ad09_1"
+  },
+  {
+   "plantilla": "pizarra",
+   "text": "Uno: el antitranspirante es como un tapón: tapa el sudor con sales de aluminio.",
+   "p": {
+    "lineas": [
+     "1. ANTITRANSPIRANTE",
+     "= un tapón",
+     "sales de aluminio"
+    ],
+    "marca": 1,
+    "heroe": "aerosol",
+    "fin": 0.62
+   },
+   "paso": 1,
+   "id": "ad09_2"
+  },
+  {
+   "plantilla": "pizarra",
+   "text": "Dos: el desodorante te deja sudar, y cuida el olor.",
+   "p": {
+    "lineas": [
+     "2. DESODORANTE",
+     "te deja sudar",
+     "y cuida el olor"
+    ],
+    "marca": 2,
+    "heroe": "frasco",
+    "aroma": "lavanda",
+    "fin": 0.62
+   },
+   "paso": 2,
+   "id": "ad09_3"
+  },
+  {
+   "plantilla": "dato",
+   "text": "Porque el olor no lo hace el sudor: lo hacen las bacterias de la piel.",
+   "p": {
+    "objeto": "bacteria",
+    "giro": 0.3,
+    "escala": 1.0,
+    "y": 1.7,
+    "etiqueta": "Bacterias 🦠"
+   },
+   "paso": 2,
+   "id": "ad09_4"
+  },
+  {
+   "plantilla": "pizarra",
+   "text": "Tres: piel limpia, bien seca, y un poquito. Listo.",
+   "p": {
+    "lineas": [
+     "3. PIEL LIMPIA",
+     "+ bien seca",
+     "+ un poquito = listo"
+    ],
+    "persona": {
+     "tono": 0,
+     "peinado": "moño",
+     "ropa": "#2a6f97",
+     "pelo": "#5a3825"
+    },
+    "accion": "celebrar",
+    "fin": 0.6
+   },
+   "paso": 3,
+   "id": "ad09_5"
+  },
+  {
+   "plantilla": "pizarra",
+   "text": "Y la tarea de hoy: oferta de diciembre, desde treinta y nueve mil novecientos, con envío gratis.",
+   "p": {
+    "lineas": [
+     "TAREA DE HOY",
+     "oferta de diciembre",
+     "desde $39.900",
+     "envío gratis"
+    ],
+    "marca": 2,
+    "heroe": "frasco",
+    "aroma": "citronela",
+    "fin": 0.65
+   },
+   "paso": 3,
+   "id": "ad09_6"
+  },
+  {
+   "plantilla": "revista",
+   "text": "Dale clic abajo y pide el tuyo. Clase terminada.",
+   "p": {
+    "arriba": "elige el tuyo",
+    "palabra": "Pídelo",
+    "fondo": "menta",
+    "foto": "ambos",
+    "fotoY": 1040,
+    "pills": [
+     {
+      "t": "👇 DALE CLIC ABAJO",
+      "x": 540,
+      "y": 1460,
+      "cls": "acento",
+      "at": 0.6
+     }
+    ]
+   },
+   "id": "ad09_7"
+  }
+ ],
+ "pasos": 3
+}
