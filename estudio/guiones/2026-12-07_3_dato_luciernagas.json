@@ -1,0 +1,665 @@
+{
+ "formato": "v2",
+ "tipo": "tip",
+ "paleta": "noche",
+ "marca": false,
+ "resaltar": [
+  "luciérnagas",
+  "calienta",
+  "química",
+  "luciferina",
+  "código",
+  "responde",
+  "trampa",
+  "no sabía"
+ ],
+ "scenes": [
+  {
+   "id": "l1",
+   "plantilla": "gancho",
+   "text": "Esta noche prendemos velitas, pero las luciérnagas tienen una luz que casi no calienta.",
+   "p": {
+    "heroe": "luciernagas",
+    "giroHeroe": 0.05,
+    "escalaHeroe": 1.0,
+    "titulo": "Su luz casi<br><b>no calienta</b>"
+   }
+  },
+  {
+   "id": "l2",
+   "plantilla": "quiz",
+   "text": "Adivina de dónde sale su luz. De una reacción química, en la punta de su cuerpo.",
+   "p": {
+    "pregunta": "¿De dónde sale <b>su luz</b>?",
+    "opciones": [
+     "De un fuego",
+     "De electricidad",
+     "De una reacción química"
+    ],
+    "correcta": 2,
+    "heroe": "luciernagaSola",
+    "alzar": 0.7,
+    "giroHeroe": 0.3,
+    "escalaHeroe": 1.6
+   }
+  },
+  {
+   "id": "l3",
+   "plantilla": "dato",
+   "text": "Ahí, una sustancia llamada luciferina se junta con oxígeno y una enzima, y se enciende.",
+   "p": {
+    "objeto": "luciernagaLuz",
+    "giro": 0.1,
+    "escala": 1.2,
+    "y": 1.6,
+    "etiqueta": "Luciferina + oxígeno"
+   }
+  },
+  {
+   "id": "l4",
+   "plantilla": "versus",
+   "text": "Un bombillo viejo se calienta mucho. Ella casi no: casi toda la energía sale como luz.",
+   "p": {
+    "a": "luciernagaSola",
+    "b": "bombillo",
+    "alzar": 1.3,
+    "yB": 1.4,
+    "etA": "Luz fría",
+    "etB": "Se calienta",
+    "colorA": "#d8ff4a",
+    "colorB": "#ff7a3d",
+    "giroHeroe": 0.25,
+    "etY": 1.2,
+    "escalaLuci": 1.4
+   }
+  },
+  {
+   "id": "l5",
+   "plantilla": "dato",
+   "text": "Y no titilan al azar: cada especie tiene su propio código de destellos.",
+   "p": {
+    "objeto": "luciernagaCodigo",
+    "giro": 0.05,
+    "escala": 1.5,
+    "y": 1.4,
+    "etiqueta": "Su propio código"
+   }
+  },
+  {
+   "id": "l6",
+   "plantilla": "persona",
+   "text": "El macho vuela destellando, y la hembra le responde desde el pasto, si le gusta.",
+   "p": {
+    "escenario": "habitacion",
+    "accion": "señalar",
+    "persona": {
+     "tono": 3,
+     "peinado": "moño",
+     "ropa": "#2a6f97",
+     "pelo": "#1a1210"
+    },
+    "objeto": "luciernagaSola",
+    "objetoPos": [
+     1.2,
+     2.9,
+     1.0
+    ],
+    "objetoEscala": 0.6,
+    "sticker": "¡ELLA RESPONDE! 💬",
+    "stickerY": 1680
+   }
+  },
+  {
+   "id": "l7",
+   "plantilla": "dato",
+   "text": "Pero ojo: hay hembras que copian el código de otra especie, y se comen al macho.",
+   "p": {
+    "objeto": "luciernagaTrampa",
+    "ataca": 2.6,
+    "giro": 0.05,
+    "escala": 1.5,
+    "y": 1.4,
+    "etiqueta": "¡Trampa! 😱"
+   }
+  },
+  {
+   "id": "l8",
+   "plantilla": "contador",
+   "text": "En el mundo hay unas dos mil especies, y hasta sus larvas brillan.",
+   "p": {
+    "numero": "2.000",
+    "palabra": "ESPECIES",
+    "size": 1.5
+   }
+  },
+  {
+   "id": "l9",
+   "plantilla": "comentario",
+   "text": "Así que esta noche de velitas, ellas también prenden su luz. Déjame un no sabía aquí abajo.",
+   "p": {
+    "heroe": "luciernagas",
+    "giroHeroe": 0.05,
+    "escalaHeroe": 0.9,
+    "palabra": "NO SABÍA"
+   }
+  }
+ ],
+ "durations": [
+  3.712,
+  3.675,
+  4.315,
+  4.12,
+  3.353,
+  3.653,
+  4.011,
+  3.062,
+  4.351
+ ],
+ "words": [
+  [
+   {
+    "s": 0.0,
+    "e": 0.26
+   },
+   {
+    "s": 0.26,
+    "e": 0.44
+   },
+   {
+    "s": 0.44,
+    "e": 0.8
+   },
+   {
+    "s": 0.8,
+    "e": 1.22
+   },
+   {
+    "s": 1.58,
+    "e": 1.7
+   },
+   {
+    "s": 1.7,
+    "e": 1.8
+   },
+   {
+    "s": 1.8,
+    "e": 2.28
+   },
+   {
+    "s": 2.28,
+    "e": 2.46
+   },
+   {
+    "s": 2.46,
+    "e": 2.62
+   },
+   {
+    "s": 2.62,
+    "e": 2.78
+   },
+   {
+    "s": 2.78,
+    "e": 2.9
+   },
+   {
+    "s": 2.9,
+    "e": 3.06
+   },
+   {
+    "s": 3.06,
+    "e": 3.2
+   },
+   {
+    "s": 3.2,
+    "e": 3.62
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.46
+   },
+   {
+    "s": 0.46,
+    "e": 0.54
+   },
+   {
+    "s": 0.54,
+    "e": 0.64
+   },
+   {
+    "s": 0.64,
+    "e": 0.88
+   },
+   {
+    "s": 0.88,
+    "e": 1.02
+   },
+   {
+    "s": 1.02,
+    "e": 1.22
+   },
+   {
+    "s": 1.42,
+    "e": 1.6
+   },
+   {
+    "s": 1.6,
+    "e": 1.7
+   },
+   {
+    "s": 1.7,
+    "e": 2.04
+   },
+   {
+    "s": 2.04,
+    "e": 2.5
+   },
+   {
+    "s": 2.5,
+    "e": 2.74
+   },
+   {
+    "s": 2.74,
+    "e": 2.82
+   },
+   {
+    "s": 2.82,
+    "e": 3.08
+   },
+   {
+    "s": 3.08,
+    "e": 3.18
+   },
+   {
+    "s": 3.18,
+    "e": 3.24
+   },
+   {
+    "s": 3.24,
+    "e": 3.46
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.3
+   },
+   {
+    "s": 0.54,
+    "e": 0.66
+   },
+   {
+    "s": 0.66,
+    "e": 1.04
+   },
+   {
+    "s": 1.04,
+    "e": 1.3
+   },
+   {
+    "s": 1.3,
+    "e": 1.86
+   },
+   {
+    "s": 1.86,
+    "e": 2.04
+   },
+   {
+    "s": 2.04,
+    "e": 2.3
+   },
+   {
+    "s": 2.3,
+    "e": 2.44
+   },
+   {
+    "s": 2.44,
+    "e": 2.9
+   },
+   {
+    "s": 2.9,
+    "e": 2.96
+   },
+   {
+    "s": 2.96,
+    "e": 3.04
+   },
+   {
+    "s": 3.04,
+    "e": 3.54
+   },
+   {
+    "s": 3.7,
+    "e": 3.82
+   },
+   {
+    "s": 3.82,
+    "e": 3.9
+   },
+   {
+    "s": 3.9,
+    "e": 4.18
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.18
+   },
+   {
+    "s": 0.18,
+    "e": 0.46
+   },
+   {
+    "s": 0.46,
+    "e": 0.78
+   },
+   {
+    "s": 0.78,
+    "e": 0.88
+   },
+   {
+    "s": 0.88,
+    "e": 1.26
+   },
+   {
+    "s": 1.26,
+    "e": 1.48
+   },
+   {
+    "s": 1.76,
+    "e": 1.9
+   },
+   {
+    "s": 1.9,
+    "e": 2.12
+   },
+   {
+    "s": 2.12,
+    "e": 2.36
+   },
+   {
+    "s": 2.56,
+    "e": 2.68
+   },
+   {
+    "s": 2.68,
+    "e": 2.88
+   },
+   {
+    "s": 2.88,
+    "e": 3.0
+   },
+   {
+    "s": 3.0,
+    "e": 3.24
+   },
+   {
+    "s": 3.24,
+    "e": 3.54
+   },
+   {
+    "s": 3.54,
+    "e": 3.74
+   },
+   {
+    "s": 3.74,
+    "e": 3.92
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "s": 0.2,
+    "e": 0.34
+   },
+   {
+    "s": 0.34,
+    "e": 0.68
+   },
+   {
+    "s": 0.68,
+    "e": 0.82
+   },
+   {
+    "s": 0.82,
+    "e": 1.1
+   },
+   {
+    "s": 1.46,
+    "e": 1.64
+   },
+   {
+    "s": 1.64,
+    "e": 1.86
+   },
+   {
+    "s": 1.86,
+    "e": 2.12
+   },
+   {
+    "s": 2.12,
+    "e": 2.26
+   },
+   {
+    "s": 2.26,
+    "e": 2.4
+   },
+   {
+    "s": 2.4,
+    "e": 2.68
+   },
+   {
+    "s": 2.68,
+    "e": 2.82
+   },
+   {
+    "s": 2.82,
+    "e": 3.22
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.22
+   },
+   {
+    "s": 0.22,
+    "e": 0.54
+   },
+   {
+    "s": 0.54,
+    "e": 0.72
+   },
+   {
+    "s": 0.72,
+    "e": 1.24
+   },
+   {
+    "s": 1.24,
+    "e": 1.64
+   },
+   {
+    "s": 1.64,
+    "e": 1.76
+   },
+   {
+    "s": 1.76,
+    "e": 1.98
+   },
+   {
+    "s": 1.98,
+    "e": 2.06
+   },
+   {
+    "s": 2.06,
+    "e": 2.5
+   },
+   {
+    "s": 2.5,
+    "e": 2.6
+   },
+   {
+    "s": 2.6,
+    "e": 2.74
+   },
+   {
+    "s": 2.74,
+    "e": 3.1
+   },
+   {
+    "s": 3.1,
+    "e": 3.18
+   },
+   {
+    "s": 3.18,
+    "e": 3.28
+   },
+   {
+    "s": 3.28,
+    "e": 3.44
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.22
+   },
+   {
+    "s": 0.22,
+    "e": 0.52
+   },
+   {
+    "s": 0.92,
+    "e": 1.06
+   },
+   {
+    "s": 1.06,
+    "e": 1.36
+   },
+   {
+    "s": 1.36,
+    "e": 1.48
+   },
+   {
+    "s": 1.48,
+    "e": 1.76
+   },
+   {
+    "s": 1.76,
+    "e": 1.88
+   },
+   {
+    "s": 1.88,
+    "e": 2.1
+   },
+   {
+    "s": 2.1,
+    "e": 2.26
+   },
+   {
+    "s": 2.26,
+    "e": 2.4
+   },
+   {
+    "s": 2.4,
+    "e": 2.72
+   },
+   {
+    "s": 2.72,
+    "e": 3.14
+   },
+   {
+    "s": 3.14,
+    "e": 3.24
+   },
+   {
+    "s": 3.24,
+    "e": 3.42
+   },
+   {
+    "s": 3.42,
+    "e": 3.6
+   },
+   {
+    "s": 3.6,
+    "e": 3.9
+   }
+  ],
+  null,
+  [
+   {
+    "s": 0.0,
+    "e": 0.28
+   },
+   {
+    "s": 0.28,
+    "e": 0.44
+   },
+   {
+    "s": 0.44,
+    "e": 0.58
+   },
+   {
+    "s": 0.58,
+    "e": 0.78
+   },
+   {
+    "s": 0.78,
+    "e": 0.96
+   },
+   {
+    "s": 0.96,
+    "e": 1.38
+   },
+   {
+    "s": 1.4,
+    "e": 1.6
+   },
+   {
+    "s": 1.6,
+    "e": 1.9
+   },
+   {
+    "s": 1.9,
+    "e": 2.28
+   },
+   {
+    "s": 2.28,
+    "e": 2.42
+   },
+   {
+    "s": 2.42,
+    "e": 2.62
+   },
+   {
+    "s": 2.96,
+    "e": 3.36
+   },
+   {
+    "s": 3.36,
+    "e": 3.48
+   },
+   {
+    "s": 3.48,
+    "e": 3.66
+   },
+   {
+    "s": 3.66,
+    "e": 3.88
+   },
+   {
+    "s": 3.88,
+    "e": 3.96
+   },
+   {
+    "s": 3.96,
+    "e": 4.12
+   }
+  ]
+ ]
+}

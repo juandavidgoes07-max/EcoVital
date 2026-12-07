@@ -189,6 +189,20 @@ def efectos(ev, dur, sr=44100):
             m = (t >= st + .1) & (t < st + .9); tt = t[m] - st - .1; n = rng.standard_normal(m.sum()); y = np.zeros_like(n); acc = 0
             for j in range(len(n)): acc += .08 * (n[j] - acc); y[j] = acc
             sig[m] += 1.2 * y * np.exp(-tt * 3.5) * np.minimum(1, tt / .04)
+        elif e["tipo"] == "latido":  # (2026-12-07) latido de corazón: "pum-pum" grave (lub-dub)
+            for kk, a in ((0, 1.0), (.2, .7)):
+                m = (t >= st + kk) & (t < st + kk + .16); tt = t[m] - st - kk
+                sig[m] += .55 * a * np.exp(-tt * 28) * np.sin(2 * np.pi * (48 + 30 * np.exp(-tt * 40)) * tt)
+        elif e["tipo"] == "grillos":  # (2026-12-07) noche: grillos (chirridos de ~4,5 kHz en ráfagas) para escenas nocturnas
+            L = e.get("d", 3.0); kk = st
+            while kk < st + L:
+                for j in range(3):
+                    a0 = kk + j * .05; m = (t >= a0) & (t < a0 + .035); tt = t[m] - a0
+                    sig[m] += .05 * np.sin(2 * np.pi * 4500 * tt) * np.sin(np.pi * tt / .035)
+                kk += .45 + .25 * rng.random()
+        elif e["tipo"] == "rechinido":  # (2026-12-07) dedo sobre el vidrio empañado: chirrido agudo que sube y baja mientras escribe
+            L = e.get("d", 1.2); m = (t >= st) & (t < st + L); tt = t[m] - st; f = 1500 + 500 * np.sin(2 * np.pi * 1.6 * tt) + 250 * np.sin(2 * np.pi * 5.3 * tt)
+            sig[m] += .035 * np.sin(2 * np.pi * np.cumsum(f) / sr) * (.5 + .5 * np.abs(np.sin(2 * np.pi * 2.2 * tt))) * np.minimum(1, tt / .05) * np.minimum(1, (L - tt) / .1)
         elif e["tipo"] == "teclas":
             for kk in np.arange(st, st + e.get("d", 1), .11):
                 m = (t >= kk) & (t < kk + .03); sig[m] += .35 * rng.standard_normal(m.sum()) * np.exp(-(t[m] - kk) * 200)
