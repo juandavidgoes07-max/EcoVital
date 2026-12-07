@@ -1,0 +1,595 @@
+{
+ "formato": "v2",
+ "tipo": "promo",
+ "paleta": "terracota",
+ "pasos": 3,
+ "marca": true,
+ "resaltar": [
+  "velitas",
+  "primero",
+  "seca",
+  "poquito",
+  "aluminio",
+  "minuto",
+  "lavanda",
+  "citronela",
+  "recibir"
+ ],
+ "scenes": [
+  {
+   "id": "g1",
+   "plantilla": "espejo",
+   "text": "Arréglate con mi novio para la noche de velitas: tres pasos, y el tercero casi nadie lo hace.",
+   "paso": 0,
+   "p": {
+    "persona": {
+     "tono": 1,
+     "peinado": "corto",
+     "barba": true,
+     "ropa": "#f4f1ea",
+     "pelo": "#2b1d16"
+    },
+    "accion": "hablar",
+    "pasos": [
+     "Secarse bien",
+     "Un poquito",
+     "Esperar 1 min"
+    ],
+    "tituloLista": "NOCHE DE VELITAS ✨",
+    "activo": -1,
+    "titulo": "GRWM: <b>noche de velitas</b>",
+    "tituloY": 1650,
+    "vapor": true
+   }
+  },
+  {
+   "id": "g2",
+   "plantilla": "quiz",
+   "text": "Adivina qué va primero: ¿la camisa o el desodorante? El desodorante, sobre la piel seca.",
+   "paso": 0,
+   "p": {
+    "pregunta": "¿Qué va <b>primero</b>?",
+    "opciones": [
+     "La camisa",
+     "El desodorante"
+    ],
+    "correcta": 1,
+    "heroe": "frasco",
+    "aroma": "citronela"
+   }
+  },
+  {
+   "id": "g3",
+   "plantilla": "espejo",
+   "text": "Paso uno: sale de la ducha y se seca muy bien, sobre todo las axilas.",
+   "paso": 1,
+   "p": {
+    "persona": {
+     "tono": 1,
+     "peinado": "corto",
+     "barba": true,
+     "ropa": "#f4f1ea",
+     "pelo": "#2b1d16"
+    },
+    "accion": "mostrar",
+    "item": "toalla",
+    "escalaItem": 0.42,
+    "pasos": [
+     "Secarse bien",
+     "Un poquito",
+     "Esperar 1 min"
+    ],
+    "tituloLista": "NOCHE DE VELITAS ✨",
+    "activo": 0,
+    "hecho": true,
+    "vapor": true,
+    "aroma": "citronela"
+   }
+  },
+  {
+   "id": "g4",
+   "plantilla": "espejo",
+   "text": "Paso dos: un poquito de desodorante en cada axila. Sin aluminio y con aroma a citronela.",
+   "paso": 2,
+   "p": {
+    "persona": {
+     "tono": 1,
+     "peinado": "corto",
+     "barba": true,
+     "ropa": "#f4f1ea",
+     "pelo": "#2b1d16"
+    },
+    "accion": "aplicar",
+    "item": "frasco",
+    "aroma": "citronela",
+    "pasos": [
+     "Secarse bien",
+     "Un poquito",
+     "Esperar 1 min"
+    ],
+    "tituloLista": "NOCHE DE VELITAS ✨",
+    "activo": 1,
+    "hecho": true,
+    "sticker": "¡UN POQUITO!",
+    "stickerY": 1700
+   }
+  },
+  {
+   "id": "g5",
+   "plantilla": "versus",
+   "text": "El antitranspirante tapa el sudor con aluminio. Este no lo tapa: cuida el olor.",
+   "paso": 2,
+   "p": {
+    "a": "frasco",
+    "b": "aerosol",
+    "aromaA": "citronela",
+    "etA": "Cuida el olor",
+    "etB": "Tapa el sudor"
+   }
+  },
+  {
+   "id": "g6",
+   "plantilla": "espejo",
+   "text": "Paso tres, el que casi nadie hace: esperar un minuto antes de ponerse la camisa.",
+   "paso": 3,
+   "p": {
+    "persona": {
+     "tono": 1,
+     "peinado": "corto",
+     "barba": true,
+     "ropa": "#f4f1ea",
+     "pelo": "#2b1d16"
+    },
+    "accion": "mostrar",
+    "item": "camiseta",
+    "escalaItem": 0.3,
+    "mancha": false,
+    "color": "#c0392b",
+    "pasos": [
+     "Secarse bien",
+     "Un poquito",
+     "Esperar 1 min"
+    ],
+    "tituloLista": "NOCHE DE VELITAS ✨",
+    "activo": 2,
+    "hecho": true,
+    "sticker": "⏱️ 1 MINUTO",
+    "stickerY": 1700,
+    "aroma": "citronela"
+   }
+  },
+  {
+   "id": "g7",
+   "plantilla": "ingredientes",
+   "text": "Él usa citronela con árbol de té, y yo, lavanda con manzanilla.",
+   "paso": 3,
+   "p": {
+    "aroma": "lavanda",
+    "chips": [
+     "💚 Citronela",
+     "💜 Lavanda"
+    ]
+   }
+  },
+  {
+   "id": "g8",
+   "plantilla": "espejo",
+   "text": "Lo enviamos a toda Colombia, y pagas al recibir en la puerta.",
+   "paso": 3,
+   "p": {
+    "modo": "empañado",
+    "persona": {
+     "tono": 1,
+     "peinado": "corto",
+     "barba": true,
+     "ropa": "#c0392b",
+     "pelo": "#2b1d16"
+    },
+    "accion": "celebrar",
+    "aroma": "lavanda",
+    "texto": "PAGAS AL|RECIBIR",
+    "escribe": 0.08,
+    "finEscribe": 0.6,
+    "abre": 0.62,
+    "titulo": "Envíos a toda <b>Colombia</b> 📦",
+    "tituloY": 1640,
+    "tituloT": 1.6,
+    "rec": true
+   }
+  },
+  {
+   "id": "g9",
+   "plantilla": "comentario",
+   "text": "Comenta lavanda o citronela, y arréglate con tu novio esta noche de velitas.",
+   "paso": 3,
+   "p": {
+    "heroe": "frasco2",
+    "palabra": "LAVANDA"
+   }
+  }
+ ],
+ "durations": [
+  4.078,
+  4.617,
+  3.072,
+  4.663,
+  3.741,
+  3.568,
+  3.528,
+  4.237,
+  3.611
+ ],
+ "words": [
+  [
+   {
+    "s": 0.0,
+    "e": 0.48
+   },
+   {
+    "s": 0.48,
+    "e": 0.64
+   },
+   {
+    "s": 0.64,
+    "e": 0.76
+   },
+   {
+    "s": 0.76,
+    "e": 1.02
+   },
+   {
+    "s": 1.02,
+    "e": 1.16
+   },
+   {
+    "s": 1.16,
+    "e": 1.28
+   },
+   {
+    "s": 1.28,
+    "e": 1.46
+   },
+   {
+    "s": 1.46,
+    "e": 1.6
+   },
+   {
+    "s": 1.6,
+    "e": 1.96
+   },
+   {
+    "s": 2.1,
+    "e": 2.22
+   },
+   {
+    "s": 2.22,
+    "e": 2.66
+   },
+   {
+    "s": 2.66,
+    "e": 2.8
+   },
+   {
+    "s": 2.8,
+    "e": 2.9
+   },
+   {
+    "s": 2.9,
+    "e": 3.26
+   },
+   {
+    "s": 3.26,
+    "e": 3.38
+   },
+   {
+    "s": 3.38,
+    "e": 3.66
+   },
+   {
+    "s": 3.66,
+    "e": 3.84
+   },
+   {
+    "s": 3.84,
+    "e": 3.98
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.44
+   },
+   {
+    "s": 0.44,
+    "e": 0.54
+   },
+   {
+    "s": 0.54,
+    "e": 0.64
+   },
+   {
+    "s": 0.64,
+    "e": 0.96
+   },
+   {
+    "s": 1.26,
+    "e": 1.36
+   },
+   {
+    "s": 1.36,
+    "e": 1.74
+   },
+   {
+    "s": 1.74,
+    "e": 1.86
+   },
+   {
+    "s": 1.86,
+    "e": 1.92
+   },
+   {
+    "s": 1.92,
+    "e": 2.44
+   },
+   {
+    "s": 2.94,
+    "e": 3.14
+   },
+   {
+    "s": 3.14,
+    "e": 3.72
+   },
+   {
+    "s": 3.72,
+    "e": 3.94
+   },
+   {
+    "s": 3.94,
+    "e": 4.06
+   },
+   {
+    "s": 4.06,
+    "e": 4.16
+   },
+   {
+    "s": 4.16,
+    "e": 4.48
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.34
+   },
+   {
+    "s": 0.34,
+    "e": 0.52
+   },
+   {
+    "s": 0.74,
+    "e": 0.92
+   },
+   {
+    "s": 0.92,
+    "e": 1.06
+   },
+   {
+    "s": 1.06,
+    "e": 1.14
+   },
+   {
+    "s": 1.14,
+    "e": 1.32
+   },
+   {
+    "s": 1.32,
+    "e": 1.38
+   },
+   {
+    "s": 1.38,
+    "e": 1.44
+   },
+   {
+    "s": 1.44,
+    "e": 1.66
+   },
+   {
+    "s": 1.66,
+    "e": 1.82
+   },
+   {
+    "s": 1.82,
+    "e": 2.04
+   },
+   {
+    "s": 2.16,
+    "e": 2.28
+   },
+   {
+    "s": 2.28,
+    "e": 2.46
+   },
+   {
+    "s": 2.46,
+    "e": 2.62
+   },
+   {
+    "s": 2.62,
+    "e": 2.98
+   }
+  ],
+  null,
+  [
+   {
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "s": 0.2,
+    "e": 0.94
+   },
+   {
+    "s": 0.94,
+    "e": 1.16
+   },
+   {
+    "s": 1.16,
+    "e": 1.3
+   },
+   {
+    "s": 1.3,
+    "e": 1.56
+   },
+   {
+    "s": 1.56,
+    "e": 1.66
+   },
+   {
+    "s": 1.66,
+    "e": 2.12
+   },
+   {
+    "s": 2.4,
+    "e": 2.62
+   },
+   {
+    "s": 2.62,
+    "e": 2.76
+   },
+   {
+    "s": 2.76,
+    "e": 2.82
+   },
+   {
+    "s": 2.82,
+    "e": 3.02
+   },
+   {
+    "s": 3.24,
+    "e": 3.42
+   },
+   {
+    "s": 3.42,
+    "e": 3.48
+   },
+   {
+    "s": 3.48,
+    "e": 3.62
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.32
+   },
+   {
+    "s": 0.32,
+    "e": 0.48
+   },
+   {
+    "s": 0.74,
+    "e": 0.84
+   },
+   {
+    "s": 0.84,
+    "e": 0.92
+   },
+   {
+    "s": 0.92,
+    "e": 1.1
+   },
+   {
+    "s": 1.1,
+    "e": 1.36
+   },
+   {
+    "s": 1.36,
+    "e": 1.62
+   },
+   {
+    "s": 1.84,
+    "e": 2.18
+   },
+   {
+    "s": 2.18,
+    "e": 2.24
+   },
+   {
+    "s": 2.24,
+    "e": 2.52
+   },
+   {
+    "s": 2.52,
+    "e": 2.7
+   },
+   {
+    "s": 2.7,
+    "e": 2.82
+   },
+   {
+    "s": 2.82,
+    "e": 3.08
+   },
+   {
+    "s": 3.08,
+    "e": 3.18
+   },
+   {
+    "s": 3.18,
+    "e": 3.46
+   }
+  ],
+  null,
+  [
+   {
+    "s": 0.0,
+    "e": 0.24
+   },
+   {
+    "s": 0.24,
+    "e": 0.54
+   },
+   {
+    "s": 0.54,
+    "e": 0.68
+   },
+   {
+    "s": 0.68,
+    "e": 0.82
+   },
+   {
+    "s": 0.82,
+    "e": 1.2
+   },
+   {
+    "s": 1.2,
+    "e": 1.5
+   },
+   {
+    "s": 1.5,
+    "e": 1.78
+   },
+   {
+    "s": 1.78,
+    "e": 1.88
+   },
+   {
+    "s": 1.88,
+    "e": 2.12
+   },
+   {
+    "s": 2.12,
+    "e": 2.26
+   },
+   {
+    "s": 2.26,
+    "e": 2.32
+   },
+   {
+    "s": 2.32,
+    "e": 2.5
+   }
+  ],
+  null
+ ]
+}
