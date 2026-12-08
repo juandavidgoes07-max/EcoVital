@@ -209,7 +209,7 @@
   },
   {
    "plantilla": "revista",
-   "text": "Dale clic abajo, y cuando te llegue, voltéalo tú también.",
+   "text": "Dale clic abajo, y cuando te llegue, revisa la etiqueta tú también.",
    "p": {
     "arriba": "cuando te llegue,",
     "palabra": "Voltéalo",
@@ -240,7 +240,7 @@
   3.065,
   3.005,
   5.438,
-  2.636
+  3.294
  ],
  "words": [
   [
@@ -504,6 +504,55 @@
    }
   ],
   null,
-  null
+  [
+   {
+    "s": 0.0,
+    "e": 0.3
+   },
+   {
+    "s": 0.3,
+    "e": 0.5
+   },
+   {
+    "s": 0.5,
+    "e": 0.8
+   },
+   {
+    "s": 0.8,
+    "e": 1.08
+   },
+   {
+    "s": 1.08,
+    "e": 1.22
+   },
+   {
+    "s": 1.22,
+    "e": 1.42
+   },
+   {
+    "s": 1.42,
+    "e": 1.96
+   },
+   {
+    "s": 1.98,
+    "e": 2.34
+   },
+   {
+    "s": 2.34,
+    "e": 2.44
+   },
+   {
+    "s": 2.44,
+    "e": 2.76
+   },
+   {
+    "s": 2.76,
+    "e": 2.88
+   },
+   {
+    "s": 2.88,
+    "e": 3.1
+   }
+  ]
  ]
 }
