@@ -1,0 +1,560 @@
+{
+ "formato": "v2",
+ "tipo": "tip",
+ "paleta": "lila",
+ "marca": false,
+ "resaltar": [
+  "rosados",
+  "grises",
+  "comen",
+  "carotenoides",
+  "boca abajo",
+  "tobillo",
+  "una pata",
+  "guajira",
+  "no sabía"
+ ],
+ "scenes": [
+  {
+   "id": "f1",
+   "plantilla": "botones",
+   "text": "¿Mito o realidad? Los flamencos nacen rosados. Mito: nacen grises.",
+   "p": {
+    "frase": "Los flamencos <b>nacen rosados</b>",
+    "a": "MITO",
+    "b": "REALIDAD",
+    "correcta": 0,
+    "resultado": "¡NACEN GRISES!",
+    "revela": 2.3,
+    "heroe": "pollitoFlamenco",
+    "alzar": 2.2,
+    "escalaPollito": 1.25
+   }
+  },
+  {
+   "id": "f2",
+   "plantilla": "dato",
+   "text": "Se pintan con lo que comen: algas y camaroncitos llenos de carotenoides.",
+   "p": {
+    "objeto": "artemia",
+    "giro": 0.05,
+    "escala": 1.5,
+    "y": 1.7,
+    "etiqueta": "Carotenoides 🧡"
+   }
+  },
+  {
+   "id": "f3",
+   "plantilla": "versus",
+   "text": "Ese pigmento va a sus plumas, y en varios años el pollito gris se vuelve rosado.",
+   "p": {
+    "a": "pollitoFlamenco",
+    "b": "flamencoSolo",
+    "nido": false,
+    "escalaPollito": 0.9,
+    "yA": 1.0,
+    "yB": 1.75,
+    "escalaFlam": 0.62,
+    "giroHeroe": 0.0,
+    "etA": "Al nacer: gris",
+    "etB": "Adulto: rosado",
+    "colorA": "#c9c3bf",
+    "colorB": "#f58ea6",
+    "etY": 1.3
+   }
+  },
+  {
+   "id": "f4",
+   "plantilla": "dato",
+   "text": "Y comen al revés: meten la cabeza boca abajo y filtran el agua con el pico.",
+   "p": {
+    "objeto": "flamencoCome",
+    "giro": 0.12,
+    "escala": 1.05,
+    "y": 1.5,
+    "etiqueta": "Cabeza boca abajo 🙃"
+   }
+  },
+  {
+   "id": "f5",
+   "plantilla": "botones",
+   "text": "¿Mito o realidad? Sus rodillas se doblan al revés. Mito: eso es su tobillo.",
+   "p": {
+    "frase": "Sus rodillas se doblan <b>al revés</b>",
+    "a": "MITO",
+    "b": "REALIDAD",
+    "correcta": 0,
+    "resultado": "¡ES SU TOBILLO!",
+    "revela": 2.6,
+    "heroe": "flamencoTobillo",
+    "alzar": 2.5,
+    "colorB": "#f58ea6",
+    "escalaFlam": 1.0
+   }
+  },
+  {
+   "id": "f6",
+   "plantilla": "persona",
+   "text": "¿Y por qué se paran en una pata? Al parecer, así gastan menos fuerza.",
+   "p": {
+    "escenario": "calle",
+    "accion": "sorpresa",
+    "persona": {
+     "tono": 2,
+     "peinado": "corto",
+     "barba": true,
+     "ropa": "#e0567a",
+     "pelo": "#20140e"
+    },
+    "objeto": "flamencoUnaPata",
+    "objetoPos": [
+     -1.7,
+     1.9,
+     -1.4
+    ],
+    "objetoEscala": 0.85,
+    "sticker": "¡EN UNA PATA! 🦩",
+    "stickerY": 1660
+   }
+  },
+  {
+   "id": "f7",
+   "plantilla": "dato",
+   "text": "En Colombia los puedes ver en La Guajira, en el Santuario Los Flamencos.",
+   "p": {
+    "objeto": "lagunaFlamencos",
+    "giro": 0.04,
+    "escala": 1.12,
+    "y": 2.4,
+    "etiqueta": "📍 La Guajira"
+   }
+  },
+  {
+   "id": "f8",
+   "plantilla": "contador",
+   "text": "Y en el Caribe viven más de doscientos mil flamencos en libertad.",
+   "p": {
+    "numero": "200.000",
+    "palabra": "EN EL CARIBE",
+    "size": 0.72
+   }
+  },
+  {
+   "id": "f9",
+   "plantilla": "comentario",
+   "text": "Así que el flamenco es, literalmente, lo que come. Déjame un no sabía aquí abajo.",
+   "p": {
+    "heroe": "flamencoSolo",
+    "giroHeroe": 0.0,
+    "escalaFlam": 0.6,
+    "alzar": 0.2,
+    "palabra": "NO SABÍA"
+   }
+  }
+ ],
+ "durations": [
+  3.549,
+  4.083,
+  3.667,
+  3.349,
+  3.897,
+  3.363,
+  3.101,
+  2.672,
+  3.903
+ ],
+ "words": [
+  [
+   {
+    "s": 0.0,
+    "e": 0.36
+   },
+   {
+    "s": 0.36,
+    "e": 0.52
+   },
+   {
+    "s": 0.52,
+    "e": 0.76
+   },
+   {
+    "s": 1.1,
+    "e": 1.18
+   },
+   {
+    "s": 1.18,
+    "e": 1.58
+   },
+   {
+    "s": 1.58,
+    "e": 1.86
+   },
+   {
+    "s": 1.86,
+    "e": 2.24
+   },
+   {
+    "s": 2.42,
+    "e": 2.74
+   },
+   {
+    "s": 2.88,
+    "e": 3.12
+   },
+   {
+    "s": 3.12,
+    "e": 3.34
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.22
+   },
+   {
+    "s": 0.22,
+    "e": 0.52
+   },
+   {
+    "s": 0.52,
+    "e": 0.64
+   },
+   {
+    "s": 0.64,
+    "e": 0.72
+   },
+   {
+    "s": 0.72,
+    "e": 0.82
+   },
+   {
+    "s": 0.82,
+    "e": 1.04
+   },
+   {
+    "s": 1.36,
+    "e": 1.86
+   },
+   {
+    "s": 1.86,
+    "e": 2.0
+   },
+   {
+    "s": 2.0,
+    "e": 2.6
+   },
+   {
+    "s": 2.6,
+    "e": 3.12
+   },
+   {
+    "s": 3.12,
+    "e": 3.24
+   },
+   {
+    "s": 3.24,
+    "e": 3.82
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.24
+   },
+   {
+    "s": 0.24,
+    "e": 0.66
+   },
+   {
+    "s": 0.66,
+    "e": 0.76
+   },
+   {
+    "s": 0.76,
+    "e": 0.82
+   },
+   {
+    "s": 0.82,
+    "e": 0.9
+   },
+   {
+    "s": 0.9,
+    "e": 1.32
+   },
+   {
+    "s": 1.32,
+    "e": 1.64
+   },
+   {
+    "s": 1.64,
+    "e": 1.74
+   },
+   {
+    "s": 1.74,
+    "e": 1.9
+   },
+   {
+    "s": 1.9,
+    "e": 2.14
+   },
+   {
+    "s": 2.14,
+    "e": 2.38
+   },
+   {
+    "s": 2.38,
+    "e": 2.66
+   },
+   {
+    "s": 2.66,
+    "e": 2.86
+   },
+   {
+    "s": 2.86,
+    "e": 2.98
+   },
+   {
+    "s": 2.98,
+    "e": 3.2
+   },
+   {
+    "s": 3.2,
+    "e": 3.54
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "s": 0.2,
+    "e": 0.38
+   },
+   {
+    "s": 0.38,
+    "e": 0.54
+   },
+   {
+    "s": 0.54,
+    "e": 0.88
+   },
+   {
+    "s": 0.98,
+    "e": 1.16
+   },
+   {
+    "s": 1.16,
+    "e": 1.26
+   },
+   {
+    "s": 1.26,
+    "e": 1.46
+   },
+   {
+    "s": 1.46,
+    "e": 1.7
+   },
+   {
+    "s": 1.7,
+    "e": 1.96
+   },
+   {
+    "s": 1.96,
+    "e": 2.16
+   },
+   {
+    "s": 2.16,
+    "e": 2.48
+   },
+   {
+    "s": 2.48,
+    "e": 2.58
+   },
+   {
+    "s": 2.58,
+    "e": 2.72
+   },
+   {
+    "s": 2.72,
+    "e": 2.88
+   },
+   {
+    "s": 2.88,
+    "e": 2.98
+   },
+   {
+    "s": 2.98,
+    "e": 3.2
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.36
+   },
+   {
+    "s": 0.36,
+    "e": 0.52
+   },
+   {
+    "s": 0.52,
+    "e": 0.84
+   },
+   {
+    "s": 1.14,
+    "e": 1.24
+   },
+   {
+    "s": 1.24,
+    "e": 1.56
+   },
+   {
+    "s": 1.56,
+    "e": 1.72
+   },
+   {
+    "s": 1.72,
+    "e": 1.94
+   },
+   {
+    "s": 1.94,
+    "e": 2.04
+   },
+   {
+    "s": 2.04,
+    "e": 2.34
+   },
+   {
+    "s": 2.5,
+    "e": 2.76
+   },
+   {
+    "s": 3.1,
+    "e": 3.28
+   },
+   {
+    "s": 3.28,
+    "e": 3.38
+   },
+   {
+    "s": 3.38,
+    "e": 3.46
+   },
+   {
+    "s": 3.46,
+    "e": 3.74
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.18
+   },
+   {
+    "s": 0.18,
+    "e": 0.3
+   },
+   {
+    "s": 0.3,
+    "e": 0.42
+   },
+   {
+    "s": 0.42,
+    "e": 0.54
+   },
+   {
+    "s": 0.54,
+    "e": 0.72
+   },
+   {
+    "s": 0.72,
+    "e": 0.86
+   },
+   {
+    "s": 0.86,
+    "e": 1.0
+   },
+   {
+    "s": 1.0,
+    "e": 1.34
+   },
+   {
+    "s": 1.52,
+    "e": 1.6
+   },
+   {
+    "s": 1.6,
+    "e": 1.94
+   },
+   {
+    "s": 2.22,
+    "e": 2.36
+   },
+   {
+    "s": 2.36,
+    "e": 2.7
+   },
+   {
+    "s": 2.7,
+    "e": 2.86
+   },
+   {
+    "s": 2.86,
+    "e": 3.1
+   }
+  ],
+  null,
+  [
+   {
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "s": 0.2,
+    "e": 0.28
+   },
+   {
+    "s": 0.28,
+    "e": 0.36
+   },
+   {
+    "s": 0.36,
+    "e": 0.62
+   },
+   {
+    "s": 0.62,
+    "e": 0.88
+   },
+   {
+    "s": 0.88,
+    "e": 1.0
+   },
+   {
+    "s": 1.0,
+    "e": 1.1
+   },
+   {
+    "s": 1.1,
+    "e": 1.22
+   },
+   {
+    "s": 1.22,
+    "e": 1.62
+   },
+   {
+    "s": 1.62,
+    "e": 2.08
+   },
+   {
+    "s": 2.08,
+    "e": 2.2
+   },
+   {
+    "s": 2.2,
+    "e": 2.58
+   }
+  ],
+  null
+ ]
+}
