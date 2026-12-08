@@ -1,0 +1,623 @@
+{
+ "formato": "v2",
+ "tipo": "tip",
+ "paleta": "menta",
+ "marca": false,
+ "resaltar": [
+  "tres corazones",
+  "azul",
+  "cobre",
+  "hierro",
+  "branquias",
+  "pausa",
+  "neuronas",
+  "brazos",
+  "no sabía"
+ ],
+ "scenes": [
+  {
+   "id": "o1",
+   "plantilla": "gancho",
+   "text": "El pulpo tiene tres corazones, y además su sangre es azul.",
+   "p": {
+    "heroe": "pulpoCorazones",
+    "giroHeroe": 0.15,
+    "escalaHeroe": 1.0,
+    "titulo": "Tiene <b>3 corazones</b>",
+    "sub": "y sangre azul 💙"
+   }
+  },
+  {
+   "id": "o2",
+   "plantilla": "quiz",
+   "text": "¿Por qué será azul? Por el cobre: su sangre lleva cobre en vez de hierro.",
+   "p": {
+    "pregunta": "¿Por qué su sangre es <b>azul</b>?",
+    "opciones": [
+     "Por el agua fría",
+     "Por el cobre",
+     "Por la tinta"
+    ],
+    "correcta": 1,
+    "heroe": "pulpoSolo",
+    "alzar": 1.2,
+    "giroHeroe": 0.25
+   }
+  },
+  {
+   "id": "o3",
+   "plantilla": "versus",
+   "text": "Nuestra sangre usa hierro y se ve roja. La suya usa cobre y se ve azul.",
+   "p": {
+    "a": "gotaRoja",
+    "b": "gotaAzul",
+    "yA": 1.5,
+    "yB": 1.5,
+    "giroHeroe": 0.2,
+    "etA": "Hierro: roja",
+    "etB": "Cobre: azul",
+    "colorA": "#d8203a",
+    "colorB": "#2f7dff",
+    "etY": 1.3
+   }
+  },
+  {
+   "id": "o4",
+   "plantilla": "dato",
+   "text": "Dos corazones mandan la sangre a las branquias, y el tercero, a todo el cuerpo.",
+   "p": {
+    "objeto": "pulpoCorazones",
+    "giro": 0.15,
+    "escala": 1.25,
+    "y": 1.3,
+    "etiqueta": "2 + 1 corazones 🫀"
+   }
+  },
+  {
+   "id": "o5",
+   "plantilla": "sello",
+   "text": "Y cuando nada, su corazón principal hace una pausa. Por eso prefiere caminar.",
+   "p": {
+    "heroe": "pulpoNada",
+    "giroHeroe": 0.1,
+    "texto": "SE PAUSA ⏸",
+    "tipo": "mito"
+   }
+  },
+  {
+   "id": "o6",
+   "plantilla": "dato",
+   "text": "Y casi dos tercios de sus neuronas están en los brazos, no en la cabeza.",
+   "p": {
+    "objeto": "pulpoNeuronas",
+    "giro": 0.2,
+    "escala": 1.1,
+    "y": 1.5,
+    "etiqueta": "🧠 en los brazos"
+   }
+  },
+  {
+   "id": "o7",
+   "plantilla": "persona",
+   "text": "O sea, un brazo puede resolver algo mientras los otros hacen otra cosa.",
+   "p": {
+    "escenario": "gimnasio",
+    "accion": "sorpresa",
+    "persona": {
+     "tono": 1,
+     "peinado": "largo",
+     "ropa": "#1f8a70",
+     "pelo": "#3a2214"
+    },
+    "objeto": "pulpoColor",
+    "objetoPos": [
+     -1.45,
+     2.3,
+     -1.6
+    ],
+    "objetoEscala": 0.8,
+    "sticker": "¡PIENSA CON LOS BRAZOS! 🐙",
+    "stickerY": 1660
+   }
+  },
+  {
+   "id": "o8",
+   "plantilla": "contador",
+   "text": "Y una hembra puede poner hasta cuatrocientos mil huevos, y deja de comer por cuidarlos.",
+   "p": {
+    "numero": "400.000",
+    "palabra": "HUEVOS",
+    "size": 0.72
+   }
+  },
+  {
+   "id": "o9",
+   "plantilla": "comentario",
+   "text": "Tres corazones, sangre azul y brazos que piensan. Déjame un no sabía aquí abajo.",
+   "p": {
+    "heroe": "pulpoSolo",
+    "alzar": 0.3,
+    "giroHeroe": 0.2,
+    "palabra": "NO SABÍA"
+   }
+  }
+ ],
+ "durations": [
+  2.642,
+  3.148,
+  3.588,
+  3.649,
+  3.551,
+  3.241,
+  3.049,
+  3.578,
+  3.89
+ ],
+ "words": [
+  [
+   {
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "s": 0.2,
+    "e": 0.46
+   },
+   {
+    "s": 0.46,
+    "e": 0.62
+   },
+   {
+    "s": 0.62,
+    "e": 0.8
+   },
+   {
+    "s": 0.8,
+    "e": 1.26
+   },
+   {
+    "s": 1.26,
+    "e": 1.5
+   },
+   {
+    "s": 1.5,
+    "e": 1.68
+   },
+   {
+    "s": 1.68,
+    "e": 1.86
+   },
+   {
+    "s": 1.86,
+    "e": 2.12
+   },
+   {
+    "s": 2.12,
+    "e": 2.28
+   },
+   {
+    "s": 2.28,
+    "e": 2.48
+   }
+  ],
+  null,
+  [
+   {
+    "s": 0.0,
+    "e": 0.42
+   },
+   {
+    "s": 0.42,
+    "e": 0.64
+   },
+   {
+    "s": 0.64,
+    "e": 0.8
+   },
+   {
+    "s": 0.8,
+    "e": 1.16
+   },
+   {
+    "s": 1.16,
+    "e": 1.28
+   },
+   {
+    "s": 1.28,
+    "e": 1.38
+   },
+   {
+    "s": 1.38,
+    "e": 1.46
+   },
+   {
+    "s": 1.46,
+    "e": 1.78
+   },
+   {
+    "s": 1.96,
+    "e": 2.24
+   },
+   {
+    "s": 2.24,
+    "e": 2.48
+   },
+   {
+    "s": 2.48,
+    "e": 2.62
+   },
+   {
+    "s": 2.62,
+    "e": 2.96
+   },
+   {
+    "s": 2.96,
+    "e": 3.1
+   },
+   {
+    "s": 3.1,
+    "e": 3.2
+   },
+   {
+    "s": 3.2,
+    "e": 3.28
+   },
+   {
+    "s": 3.28,
+    "e": 3.44
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.28
+   },
+   {
+    "s": 0.28,
+    "e": 0.74
+   },
+   {
+    "s": 0.74,
+    "e": 1.04
+   },
+   {
+    "s": 1.04,
+    "e": 1.14
+   },
+   {
+    "s": 1.14,
+    "e": 1.36
+   },
+   {
+    "s": 1.36,
+    "e": 1.46
+   },
+   {
+    "s": 1.46,
+    "e": 1.54
+   },
+   {
+    "s": 1.54,
+    "e": 1.96
+   },
+   {
+    "s": 1.96,
+    "e": 2.22
+   },
+   {
+    "s": 2.22,
+    "e": 2.32
+   },
+   {
+    "s": 2.32,
+    "e": 2.78
+   },
+   {
+    "s": 2.78,
+    "e": 2.96
+   },
+   {
+    "s": 2.96,
+    "e": 3.12
+   },
+   {
+    "s": 3.12,
+    "e": 3.24
+   },
+   {
+    "s": 3.24,
+    "e": 3.42
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.18
+   },
+   {
+    "s": 0.18,
+    "e": 0.28
+   },
+   {
+    "s": 0.28,
+    "e": 0.58
+   },
+   {
+    "s": 0.86,
+    "e": 0.96
+   },
+   {
+    "s": 0.96,
+    "e": 1.16
+   },
+   {
+    "s": 1.16,
+    "e": 1.6
+   },
+   {
+    "s": 1.6,
+    "e": 1.86
+   },
+   {
+    "s": 1.86,
+    "e": 1.98
+   },
+   {
+    "s": 1.98,
+    "e": 2.3
+   },
+   {
+    "s": 2.58,
+    "e": 2.74
+   },
+   {
+    "s": 2.74,
+    "e": 2.84
+   },
+   {
+    "s": 2.84,
+    "e": 3.16
+   },
+   {
+    "s": 3.16,
+    "e": 3.44
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.18
+   },
+   {
+    "s": 0.18,
+    "e": 0.34
+   },
+   {
+    "s": 0.34,
+    "e": 0.54
+   },
+   {
+    "s": 0.54,
+    "e": 0.8
+   },
+   {
+    "s": 0.8,
+    "e": 0.92
+   },
+   {
+    "s": 0.92,
+    "e": 0.98
+   },
+   {
+    "s": 0.98,
+    "e": 1.46
+   },
+   {
+    "s": 1.46,
+    "e": 1.68
+   },
+   {
+    "s": 1.68,
+    "e": 1.82
+   },
+   {
+    "s": 1.82,
+    "e": 1.9
+   },
+   {
+    "s": 1.9,
+    "e": 2.32
+   },
+   {
+    "s": 2.44,
+    "e": 2.62
+   },
+   {
+    "s": 2.62,
+    "e": 2.7
+   },
+   {
+    "s": 2.7,
+    "e": 2.78
+   },
+   {
+    "s": 2.78,
+    "e": 2.98
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.22
+   },
+   {
+    "s": 0.22,
+    "e": 0.4
+   },
+   {
+    "s": 0.6,
+    "e": 0.68
+   },
+   {
+    "s": 0.68,
+    "e": 0.92
+   },
+   {
+    "s": 0.92,
+    "e": 1.06
+   },
+   {
+    "s": 1.06,
+    "e": 1.3
+   },
+   {
+    "s": 1.3,
+    "e": 1.6
+   },
+   {
+    "s": 1.6,
+    "e": 1.78
+   },
+   {
+    "s": 1.78,
+    "e": 2.0
+   },
+   {
+    "s": 2.0,
+    "e": 2.2
+   },
+   {
+    "s": 2.2,
+    "e": 2.48
+   },
+   {
+    "s": 2.48,
+    "e": 2.66
+   },
+   {
+    "s": 2.66,
+    "e": 2.86
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.18
+   },
+   {
+    "s": 0.18,
+    "e": 0.28
+   },
+   {
+    "s": 0.28,
+    "e": 0.54
+   },
+   {
+    "s": 0.54,
+    "e": 0.7
+   },
+   {
+    "s": 0.7,
+    "e": 0.94
+   },
+   {
+    "s": 0.94,
+    "e": 1.1
+   },
+   {
+    "s": 1.1,
+    "e": 1.38
+   },
+   {
+    "s": 1.38,
+    "e": 1.76
+   },
+   {
+    "s": 1.76,
+    "e": 2.14
+   },
+   {
+    "s": 2.14,
+    "e": 2.4
+   },
+   {
+    "s": 2.4,
+    "e": 2.58
+   },
+   {
+    "s": 2.58,
+    "e": 2.66
+   },
+   {
+    "s": 2.66,
+    "e": 2.84
+   },
+   {
+    "s": 2.84,
+    "e": 2.98
+   },
+   {
+    "s": 2.98,
+    "e": 3.36
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.22
+   },
+   {
+    "s": 0.22,
+    "e": 0.76
+   },
+   {
+    "s": 0.94,
+    "e": 1.12
+   },
+   {
+    "s": 1.12,
+    "e": 1.36
+   },
+   {
+    "s": 1.36,
+    "e": 1.56
+   },
+   {
+    "s": 1.56,
+    "e": 1.82
+   },
+   {
+    "s": 1.82,
+    "e": 1.92
+   },
+   {
+    "s": 1.92,
+    "e": 2.32
+   },
+   {
+    "s": 2.5,
+    "e": 2.84
+   },
+   {
+    "s": 2.84,
+    "e": 2.96
+   },
+   {
+    "s": 2.96,
+    "e": 3.1
+   },
+   {
+    "s": 3.1,
+    "e": 3.38
+   },
+   {
+    "s": 3.38,
+    "e": 3.5
+   },
+   {
+    "s": 3.5,
+    "e": 3.7
+   }
+  ]
+ ]
+}
