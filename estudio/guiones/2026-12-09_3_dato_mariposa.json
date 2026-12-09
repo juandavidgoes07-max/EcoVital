@@ -1,0 +1,632 @@
+{
+ "formato": "v2",
+ "tipo": "tip",
+ "paleta": "terracota",
+ "marca": false,
+ "resaltar": [
+  "patas",
+  "sabor",
+  "huevo",
+  "trompa",
+  "escamas",
+  "colombia",
+  "especies",
+  "mariposas"
+ ],
+ "scenes": [
+  {
+   "id": "m1",
+   "plantilla": "persona",
+   "text": "Las mariposas sienten el sabor con las patas, y tiene todo el sentido.",
+   "p": {
+    "escenario": "invernadero",
+    "accion": "sorpresa",
+    "persona": {
+     "tono": 4,
+     "peinado": "largo",
+     "ropa": "#1d4e89",
+     "pelo": "#1a120c"
+    },
+    "objeto": "mariposa",
+    "objetoPos": [
+     -1.6,
+     2.1,
+     -1.2
+    ],
+    "objetoEscala": 0.6,
+    "sticker": "¿CON LAS PATAS? 🦋",
+    "stickerY": 1640
+   }
+  },
+  {
+   "id": "m2",
+   "plantilla": "quiz",
+   "text": "¿Para qué crees que la mamá mariposa prueba las hojas? Piénsalo.",
+   "p": {
+    "pregunta": "¿Para qué <b>prueba</b> las hojas?",
+    "opciones": [
+     "Para comérselas",
+     "Para poner sus huevos"
+    ],
+    "correcta": 1,
+    "heroe": "mariposa",
+    "tipo": "naranja",
+    "alzar": 1.2,
+    "giroHeroe": 0
+   }
+  },
+  {
+   "id": "m3",
+   "plantilla": "dato",
+   "text": "Antes de poner un huevo, tamborilea la hoja con las patas para sacarle el jugo.",
+   "p": {
+    "objeto": "mariposaPatas",
+    "tipo": "naranja",
+    "etiqueta": "Sensores en las patas",
+    "giro": 0.08,
+    "y": 1.3
+   }
+  },
+  {
+   "id": "m4",
+   "plantilla": "sello",
+   "text": "Así sabe si esa planta es segura para sus orugas, y ahí pone el huevo.",
+   "p": {
+    "heroe": "mariposaHuevo",
+    "tipo": "realidad",
+    "giroHeroe": 0.06,
+    "texto": "APROBADA",
+    "alaTipo": "naranja"
+   }
+  },
+  {
+   "id": "m5",
+   "plantilla": "dato",
+   "text": "También prueba con la boca: tiene una trompa enrollada que estira como un pitillo.",
+   "p": {
+    "objeto": "mariposaLengua",
+    "tipo": "azul",
+    "etiqueta": "Trompa = pitillo",
+    "giro": 0.05,
+    "y": 1.4
+   }
+  },
+  {
+   "id": "m6",
+   "plantilla": "pedestal",
+   "text": "Y sus alas están cubiertas de escamas diminutas, como las tejas de un techo.",
+   "p": {
+    "heroe": "alaEscamas",
+    "giroHeroe": 0,
+    "chips": [
+     "🦋 Escamas diminutas"
+    ],
+    "alzar": 0.5
+   }
+  },
+  {
+   "id": "m7",
+   "plantilla": "contador",
+   "text": "Colombia es el país con más mariposas del mundo: más de tres mil seiscientas especies.",
+   "p": {
+    "numero": "+3.600",
+    "palabra": "ESPECIES",
+    "size": 0.7
+   }
+  },
+  {
+   "id": "m8",
+   "plantilla": "dato",
+   "text": "Una de cada cinco mariposas del planeta, y más de doscientas solo viven aquí.",
+   "p": {
+    "objeto": "mariposas",
+    "giro": 0.1,
+    "y": 1.7,
+    "chips": [
+     "🌎 1 de cada 5",
+     "📍 +200 solo aquí"
+    ]
+   }
+  },
+  {
+   "id": "m9",
+   "plantilla": "comentario",
+   "text": "Así que si una mariposa se para en una hoja, la está probando. Déjame un no sabía aquí abajo.",
+   "p": {
+    "heroe": "mariposa",
+    "giroHeroe": 0,
+    "palabra": "NO SABÍA"
+   }
+  }
+ ],
+ "durations": [
+  3.424,
+  2.878,
+  3.338,
+  3.345,
+  3.406,
+  3.527,
+  3.515,
+  3.591,
+  4.295
+ ],
+ "words": [
+  [
+   {
+    "s": 0.0,
+    "e": 0.22
+   },
+   {
+    "s": 0.22,
+    "e": 0.66
+   },
+   {
+    "s": 0.66,
+    "e": 1.0
+   },
+   {
+    "s": 1.0,
+    "e": 1.1
+   },
+   {
+    "s": 1.1,
+    "e": 1.3
+   },
+   {
+    "s": 1.3,
+    "e": 1.48
+   },
+   {
+    "s": 1.48,
+    "e": 1.62
+   },
+   {
+    "s": 1.62,
+    "e": 2.0
+   },
+   {
+    "s": 2.0,
+    "e": 2.38
+   },
+   {
+    "s": 2.38,
+    "e": 2.58
+   },
+   {
+    "s": 2.58,
+    "e": 2.78
+   },
+   {
+    "s": 2.78,
+    "e": 2.9
+   },
+   {
+    "s": 2.9,
+    "e": 3.16
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.22
+   },
+   {
+    "s": 0.22,
+    "e": 0.34
+   },
+   {
+    "s": 0.34,
+    "e": 0.58
+   },
+   {
+    "s": 0.58,
+    "e": 0.68
+   },
+   {
+    "s": 0.68,
+    "e": 0.76
+   },
+   {
+    "s": 0.76,
+    "e": 0.98
+   },
+   {
+    "s": 0.98,
+    "e": 1.32
+   },
+   {
+    "s": 1.32,
+    "e": 1.56
+   },
+   {
+    "s": 1.56,
+    "e": 1.76
+   },
+   {
+    "s": 1.76,
+    "e": 2.04
+   },
+   {
+    "s": 2.3,
+    "e": 2.7
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.34
+   },
+   {
+    "s": 0.34,
+    "e": 0.46
+   },
+   {
+    "s": 0.46,
+    "e": 0.64
+   },
+   {
+    "s": 0.64,
+    "e": 0.78
+   },
+   {
+    "s": 0.78,
+    "e": 1.06
+   },
+   {
+    "s": 1.2,
+    "e": 1.62
+   },
+   {
+    "s": 1.62,
+    "e": 1.7
+   },
+   {
+    "s": 1.7,
+    "e": 1.9
+   },
+   {
+    "s": 1.9,
+    "e": 2.02
+   },
+   {
+    "s": 2.02,
+    "e": 2.14
+   },
+   {
+    "s": 2.14,
+    "e": 2.42
+   },
+   {
+    "s": 2.42,
+    "e": 2.58
+   },
+   {
+    "s": 2.58,
+    "e": 2.94
+   },
+   {
+    "s": 2.94,
+    "e": 3.04
+   },
+   {
+    "s": 3.04,
+    "e": 3.24
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.28
+   },
+   {
+    "s": 0.28,
+    "e": 0.56
+   },
+   {
+    "s": 0.56,
+    "e": 0.74
+   },
+   {
+    "s": 0.74,
+    "e": 0.88
+   },
+   {
+    "s": 0.88,
+    "e": 1.22
+   },
+   {
+    "s": 1.22,
+    "e": 1.24
+   },
+   {
+    "s": 1.24,
+    "e": 1.54
+   },
+   {
+    "s": 1.54,
+    "e": 1.7
+   },
+   {
+    "s": 1.7,
+    "e": 1.82
+   },
+   {
+    "s": 1.82,
+    "e": 2.26
+   },
+   {
+    "s": 2.26,
+    "e": 2.54
+   },
+   {
+    "s": 2.54,
+    "e": 2.66
+   },
+   {
+    "s": 2.66,
+    "e": 2.9
+   },
+   {
+    "s": 2.9,
+    "e": 3.02
+   },
+   {
+    "s": 3.02,
+    "e": 3.24
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.36
+   },
+   {
+    "s": 0.36,
+    "e": 0.6
+   },
+   {
+    "s": 0.6,
+    "e": 0.78
+   },
+   {
+    "s": 0.78,
+    "e": 0.88
+   },
+   {
+    "s": 0.88,
+    "e": 1.06
+   },
+   {
+    "s": 1.34,
+    "e": 1.58
+   },
+   {
+    "s": 1.58,
+    "e": 1.72
+   },
+   {
+    "s": 1.72,
+    "e": 2.0
+   },
+   {
+    "s": 2.0,
+    "e": 2.36
+   },
+   {
+    "s": 2.36,
+    "e": 2.48
+   },
+   {
+    "s": 2.48,
+    "e": 2.68
+   },
+   {
+    "s": 2.68,
+    "e": 2.84
+   },
+   {
+    "s": 2.84,
+    "e": 2.94
+   },
+   {
+    "s": 2.94,
+    "e": 3.26
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.18
+   },
+   {
+    "s": 0.18,
+    "e": 0.24
+   },
+   {
+    "s": 0.24,
+    "e": 0.5
+   },
+   {
+    "s": 0.5,
+    "e": 0.66
+   },
+   {
+    "s": 0.66,
+    "e": 1.16
+   },
+   {
+    "s": 1.16,
+    "e": 1.24
+   },
+   {
+    "s": 1.24,
+    "e": 1.52
+   },
+   {
+    "s": 1.52,
+    "e": 2.14
+   },
+   {
+    "s": 2.24,
+    "e": 2.48
+   },
+   {
+    "s": 2.48,
+    "e": 2.62
+   },
+   {
+    "s": 2.62,
+    "e": 2.98
+   },
+   {
+    "s": 2.98,
+    "e": 3.06
+   },
+   {
+    "s": 3.06,
+    "e": 3.14
+   },
+   {
+    "s": 3.14,
+    "e": 3.42
+   }
+  ],
+  null,
+  [
+   {
+    "s": 0.0,
+    "e": 0.28
+   },
+   {
+    "s": 0.28,
+    "e": 0.4
+   },
+   {
+    "s": 0.4,
+    "e": 0.54
+   },
+   {
+    "s": 0.54,
+    "e": 0.82
+   },
+   {
+    "s": 0.82,
+    "e": 1.3
+   },
+   {
+    "s": 1.3,
+    "e": 1.46
+   },
+   {
+    "s": 1.46,
+    "e": 1.8
+   },
+   {
+    "s": 1.8,
+    "e": 2.2
+   },
+   {
+    "s": 2.2,
+    "e": 2.36
+   },
+   {
+    "s": 2.36,
+    "e": 2.46
+   },
+   {
+    "s": 2.46,
+    "e": 2.6
+   },
+   {
+    "s": 2.6,
+    "e": 3.02
+   },
+   {
+    "s": 3.02,
+    "e": 3.3
+   },
+   {
+    "s": 3.3,
+    "e": 3.42
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.3
+   },
+   {
+    "s": 0.3,
+    "e": 0.44
+   },
+   {
+    "s": 0.44,
+    "e": 0.54
+   },
+   {
+    "s": 0.54,
+    "e": 0.66
+   },
+   {
+    "s": 0.66,
+    "e": 0.98
+   },
+   {
+    "s": 0.98,
+    "e": 1.12
+   },
+   {
+    "s": 1.12,
+    "e": 1.26
+   },
+   {
+    "s": 1.26,
+    "e": 1.36
+   },
+   {
+    "s": 1.36,
+    "e": 1.48
+   },
+   {
+    "s": 1.48,
+    "e": 1.78
+   },
+   {
+    "s": 1.88,
+    "e": 1.94
+   },
+   {
+    "s": 1.94,
+    "e": 2.08
+   },
+   {
+    "s": 2.08,
+    "e": 2.48
+   },
+   {
+    "s": 2.7,
+    "e": 2.98
+   },
+   {
+    "s": 2.98,
+    "e": 3.14
+   },
+   {
+    "s": 3.3,
+    "e": 3.4
+   },
+   {
+    "s": 3.4,
+    "e": 3.7
+   },
+   {
+    "s": 3.7,
+    "e": 3.84
+   },
+   {
+    "s": 3.84,
+    "e": 4.04
+   }
+  ]
+ ]
+}

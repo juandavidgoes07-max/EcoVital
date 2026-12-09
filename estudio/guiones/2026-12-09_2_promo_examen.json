@@ -1,0 +1,671 @@
+{
+ "formato": "v2",
+ "tipo": "promo",
+ "paleta": "arena",
+ "pasos": 3,
+ "marca": true,
+ "resaltar": [
+  "examen",
+  "novio",
+  "seca",
+  "poquito",
+  "aluminio",
+  "lavanda",
+  "citronela",
+  "recibir",
+  "colombia"
+ ],
+ "scenes": [
+  {
+   "id": "e1",
+   "plantilla": "examen",
+   "text": "Le hice un examen sorpresa a mi novio sobre su desodorante. Mira lo que respondió.",
+   "paso": 0,
+   "p": {
+    "preguntas": [
+     {
+      "q": "¿Axila mojada o seca?"
+     },
+     {
+      "q": "¿Cuánto te aplicas?"
+     },
+     {
+      "q": "¿Qué lo hace distinto?"
+     }
+    ],
+    "persona": {
+     "tono": 1,
+     "peinado": "corto",
+     "barba": true,
+     "ropa": "#2a6f97",
+     "pelo": "#2b1d16"
+    },
+    "accion": "pensar",
+    "heroe": "frasco",
+    "aroma": "citronela"
+   }
+  },
+  {
+   "id": "e2",
+   "plantilla": "quiz",
+   "text": "Pregunta uno: ¿con la axila mojada o bien seca? ¿Tú qué le pondrías?",
+   "paso": 1,
+   "p": {
+    "pregunta": "¿Axila <b>mojada</b> o <b>seca</b>?",
+    "opciones": [
+     "Mojada",
+     "Bien seca"
+    ],
+    "correcta": 1,
+    "heroe": "frasco",
+    "aroma": "citronela"
+   }
+  },
+  {
+   "id": "e3",
+   "plantilla": "examen",
+   "text": "Él puso mojada, recién bañado. Error: va sobre la piel limpia y bien seca.",
+   "paso": 1,
+   "p": {
+    "preguntas": [
+     {
+      "q": "¿Axila mojada o seca?",
+      "r": "Mojada, recién bañado",
+      "ok": false,
+      "corrige": "¡Bien seca!"
+     },
+     {
+      "q": "¿Cuánto te aplicas?"
+     },
+     {
+      "q": "¿Qué lo hace distinto?"
+     }
+    ],
+    "activa": 0,
+    "persona": {
+     "tono": 1,
+     "peinado": "corto",
+     "barba": true,
+     "ropa": "#2a6f97",
+     "pelo": "#2b1d16"
+    },
+    "accion": "sorpresa",
+    "heroe": "frasco",
+    "aroma": "citronela"
+   }
+  },
+  {
+   "id": "e4",
+   "plantilla": "persona",
+   "text": "Pregunta dos: ¿cuánto se aplica? Él escribió: mucho. No: con un poquito basta.",
+   "paso": 2,
+   "p": {
+    "escenario": "baño",
+    "accion": "mostrar",
+    "persona": {
+     "tono": 1,
+     "peinado": "corto",
+     "barba": true,
+     "ropa": "#2a6f97",
+     "pelo": "#2b1d16"
+    },
+    "frasco": true,
+    "aroma": "citronela",
+    "sticker": "¡UN POQUITO! ✅",
+    "stickerY": 1640
+   }
+  },
+  {
+   "id": "e5",
+   "plantilla": "versus",
+   "text": "Pregunta tres: ¿qué lo hace distinto? El antitranspirante tapa el sudor con aluminio.",
+   "paso": 3,
+   "p": {
+    "a": "frasco",
+    "b": "aerosol",
+    "aromaA": "citronela",
+    "etA": "Cuida el olor",
+    "etB": "Tapa el sudor"
+   }
+  },
+  {
+   "id": "e6",
+   "plantilla": "examen",
+   "text": "Y esa sí la sacó perfecta: no lleva aluminio, te deja sudar y cuida el olor.",
+   "paso": 3,
+   "p": {
+    "preguntas": [
+     {
+      "q": "¿Axila mojada o seca?",
+      "r": "Mojada, recién bañado",
+      "ok": false,
+      "corrige": "¡Bien seca!"
+     },
+     {
+      "q": "¿Cuánto te aplicas?",
+      "r": "Mucho",
+      "ok": false,
+      "corrige": "Un poquito"
+     },
+     {
+      "q": "¿Qué lo hace distinto?",
+      "r": "No lleva aluminio",
+      "ok": true
+     }
+    ],
+    "activa": 2,
+    "persona": {
+     "tono": 1,
+     "peinado": "corto",
+     "barba": true,
+     "ropa": "#2a6f97",
+     "pelo": "#2b1d16"
+    },
+    "accion": "celebrar",
+    "heroe": "frasco",
+    "aroma": "citronela"
+   }
+  },
+  {
+   "id": "e7",
+   "plantilla": "ingredientes",
+   "text": "Puntos extra: viene en lavanda con manzanilla, o en citronela con árbol de té.",
+   "p": {
+    "aroma": "lavanda",
+    "chips": [
+     "💜 Lavanda",
+     "🌼 Manzanilla",
+     "💚 Citronela",
+     "🌿 Árbol de té"
+    ]
+   }
+  },
+  {
+   "id": "e8",
+   "plantilla": "examen",
+   "text": "Repitió el examen y sacó cinco. Envíos a toda Colombia, y pagas al recibir en la puerta.",
+   "p": {
+    "preguntas": [
+     {
+      "q": "¿Axila mojada o seca?",
+      "r": "Bien seca",
+      "ok": true
+     },
+     {
+      "q": "¿Cuánto te aplicas?",
+      "r": "Un poquito",
+      "ok": true
+     },
+     {
+      "q": "¿Qué lo hace distinto?",
+      "r": "No lleva aluminio",
+      "ok": true
+     }
+    ],
+    "activa": 3,
+    "nota": "5.0",
+    "tNota": 0.06,
+    "caja": true,
+    "tCaja": 0.3,
+    "aroma": "lavanda",
+    "persona": {
+     "tono": 1,
+     "peinado": "corto",
+     "barba": true,
+     "ropa": "#2a6f97",
+     "pelo": "#2b1d16"
+    },
+    "accion": "celebrar",
+    "sticker": "PAGAS AL RECIBIR 💵",
+    "stickerT": 2.4,
+    "stickerY": 1700
+   }
+  },
+  {
+   "id": "e9",
+   "plantilla": "comentario",
+   "text": "¿Tú cuánto sacarías? Comenta lavanda o citronela, y hazle el examen a tu novio.",
+   "p": {
+    "heroe": "frasco2",
+    "palabra": "LAVANDA"
+   }
+  }
+ ],
+ "durations": [
+  3.653,
+  4.142,
+  4.161,
+  3.94,
+  4.13,
+  3.487,
+  4.216,
+  4.07,
+  3.336
+ ],
+ "words": [
+  [
+   {
+    "s": 0.0,
+    "e": 0.16
+   },
+   {
+    "s": 0.16,
+    "e": 0.32
+   },
+   {
+    "s": 0.32,
+    "e": 0.42
+   },
+   {
+    "s": 0.42,
+    "e": 0.76
+   },
+   {
+    "s": 0.76,
+    "e": 1.12
+   },
+   {
+    "s": 1.12,
+    "e": 1.28
+   },
+   {
+    "s": 1.28,
+    "e": 1.36
+   },
+   {
+    "s": 1.36,
+    "e": 1.62
+   },
+   {
+    "s": 1.62,
+    "e": 1.8
+   },
+   {
+    "s": 1.8,
+    "e": 1.96
+   },
+   {
+    "s": 1.96,
+    "e": 2.44
+   },
+   {
+    "s": 2.7,
+    "e": 2.88
+   },
+   {
+    "s": 2.88,
+    "e": 3.02
+   },
+   {
+    "s": 3.02,
+    "e": 3.12
+   },
+   {
+    "s": 3.12,
+    "e": 3.52
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.46
+   },
+   {
+    "s": 0.46,
+    "e": 0.72
+   },
+   {
+    "s": 1.14,
+    "e": 1.24
+   },
+   {
+    "s": 1.24,
+    "e": 1.38
+   },
+   {
+    "s": 1.38,
+    "e": 1.68
+   },
+   {
+    "s": 1.68,
+    "e": 2.12
+   },
+   {
+    "s": 2.12,
+    "e": 2.32
+   },
+   {
+    "s": 2.32,
+    "e": 2.48
+   },
+   {
+    "s": 2.48,
+    "e": 2.84
+   },
+   {
+    "s": 3.16,
+    "e": 3.36
+   },
+   {
+    "s": 3.36,
+    "e": 3.46
+   },
+   {
+    "s": 3.46,
+    "e": 3.56
+   },
+   {
+    "s": 3.56,
+    "e": 3.96
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.22
+   },
+   {
+    "s": 0.22,
+    "e": 0.44
+   },
+   {
+    "s": 0.44,
+    "e": 0.8
+   },
+   {
+    "s": 1.04,
+    "e": 1.3
+   },
+   {
+    "s": 1.3,
+    "e": 1.62
+   },
+   {
+    "s": 1.96,
+    "e": 2.22
+   },
+   {
+    "s": 2.52,
+    "e": 2.7
+   },
+   {
+    "s": 2.7,
+    "e": 2.86
+   },
+   {
+    "s": 2.86,
+    "e": 3.0
+   },
+   {
+    "s": 3.0,
+    "e": 3.12
+   },
+   {
+    "s": 3.12,
+    "e": 3.56
+   },
+   {
+    "s": 3.56,
+    "e": 3.66
+   },
+   {
+    "s": 3.66,
+    "e": 3.78
+   },
+   {
+    "s": 3.78,
+    "e": 4.04
+   }
+  ],
+  null,
+  [
+   {
+    "s": 0.0,
+    "e": 0.36
+   },
+   {
+    "s": 0.36,
+    "e": 0.68
+   },
+   {
+    "s": 0.84,
+    "e": 1.08
+   },
+   {
+    "s": 1.08,
+    "e": 1.16
+   },
+   {
+    "s": 1.16,
+    "e": 1.28
+   },
+   {
+    "s": 1.28,
+    "e": 1.74
+   },
+   {
+    "s": 2.1,
+    "e": 2.18
+   },
+   {
+    "s": 2.18,
+    "e": 2.86
+   },
+   {
+    "s": 2.86,
+    "e": 3.06
+   },
+   {
+    "s": 3.06,
+    "e": 3.22
+   },
+   {
+    "s": 3.22,
+    "e": 3.5
+   },
+   {
+    "s": 3.5,
+    "e": 3.6
+   },
+   {
+    "s": 3.6,
+    "e": 4.02
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "s": 0.2,
+    "e": 0.36
+   },
+   {
+    "s": 0.36,
+    "e": 0.5
+   },
+   {
+    "s": 0.5,
+    "e": 0.58
+   },
+   {
+    "s": 0.58,
+    "e": 0.8
+   },
+   {
+    "s": 0.8,
+    "e": 1.24
+   },
+   {
+    "s": 1.34,
+    "e": 1.5
+   },
+   {
+    "s": 1.5,
+    "e": 1.66
+   },
+   {
+    "s": 1.66,
+    "e": 2.12
+   },
+   {
+    "s": 2.22,
+    "e": 2.3
+   },
+   {
+    "s": 2.3,
+    "e": 2.46
+   },
+   {
+    "s": 2.46,
+    "e": 2.82
+   },
+   {
+    "s": 2.82,
+    "e": 2.94
+   },
+   {
+    "s": 2.94,
+    "e": 3.14
+   },
+   {
+    "s": 3.14,
+    "e": 3.22
+   },
+   {
+    "s": 3.22,
+    "e": 3.4
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.34
+   },
+   {
+    "s": 0.34,
+    "e": 0.72
+   },
+   {
+    "s": 0.72,
+    "e": 1.36
+   },
+   {
+    "s": 1.36,
+    "e": 1.6
+   },
+   {
+    "s": 1.6,
+    "e": 1.82
+   },
+   {
+    "s": 1.82,
+    "e": 2.0
+   },
+   {
+    "s": 2.0,
+    "e": 2.54
+   },
+   {
+    "s": 2.54,
+    "e": 2.86
+   },
+   {
+    "s": 2.86,
+    "e": 2.94
+   },
+   {
+    "s": 2.94,
+    "e": 3.38
+   },
+   {
+    "s": 3.38,
+    "e": 3.58
+   },
+   {
+    "s": 3.58,
+    "e": 3.84
+   },
+   {
+    "s": 3.84,
+    "e": 3.96
+   },
+   {
+    "s": 3.96,
+    "e": 4.1
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.48
+   },
+   {
+    "s": 0.48,
+    "e": 0.54
+   },
+   {
+    "s": 0.54,
+    "e": 0.86
+   },
+   {
+    "s": 0.86,
+    "e": 0.96
+   },
+   {
+    "s": 0.96,
+    "e": 1.18
+   },
+   {
+    "s": 1.18,
+    "e": 1.42
+   },
+   {
+    "s": 1.9,
+    "e": 2.16
+   },
+   {
+    "s": 2.16,
+    "e": 2.22
+   },
+   {
+    "s": 2.22,
+    "e": 2.32
+   },
+   {
+    "s": 2.32,
+    "e": 2.72
+   },
+   {
+    "s": 2.72,
+    "e": 2.94
+   },
+   {
+    "s": 2.94,
+    "e": 3.16
+   },
+   {
+    "s": 3.16,
+    "e": 3.26
+   },
+   {
+    "s": 3.26,
+    "e": 3.46
+   },
+   {
+    "s": 3.46,
+    "e": 3.62
+   },
+   {
+    "s": 3.62,
+    "e": 3.7
+   },
+   {
+    "s": 3.7,
+    "e": 3.82
+   }
+  ],
+  null
+ ]
+}

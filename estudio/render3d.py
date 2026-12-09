@@ -207,6 +207,22 @@ def efectos(ev, dur, sr=44100):
             L = .32; m = (t >= st) & (t < st + L); tt = t[m] - st; n = rng.standard_normal(m.sum()); y = np.zeros_like(n); acc = 0
             for j in range(len(n)): acc += .3 * (n[j] - acc); y[j] = n[j] - acc
             sig[m] += .3 * y * np.sin(np.pi * tt / L) ** 2
+        elif e["tipo"] == "ulular":  # (2026-12-09) búho: "hu… hu-huuu" grave con vibrato suave y algo de aire
+            for kk, L, a in ((0, .32, .8), (.55, .16, .6), (.78, .5, 1.0)):
+                m = (t >= st + kk) & (t < st + kk + L); tt = t[m] - st - kk; f = 330 - 25 * (tt / L) + 6 * np.sin(2 * np.pi * 6 * tt); ph = 2 * np.pi * np.cumsum(f) / sr
+                env = np.minimum(1, tt / .06) * np.minimum(1, (L - tt) / .1); sig[m] += .16 * a * env * (np.sin(ph) + .25 * np.sin(2 * ph) + .04 * rng.standard_normal(m.sum()))
+        elif e["tipo"] == "esfero":  # (2026-12-09) esfero sobre papel: raspones suaves y rápidos (escritura) o un trazo largo (chulo / tachón)
+            L = e.get("d", .8); kk = st
+            while kk < st + L:
+                ln = .04 + .04 * rng.random(); m = (t >= kk) & (t < kk + ln); tt = t[m] - kk; n = rng.standard_normal(m.sum()); y = np.zeros_like(n); acc = 0
+                for j in range(len(n)): acc += .35 * (n[j] - acc); y[j] = n[j] - acc
+                sig[m] += .12 * y * np.sin(np.pi * tt / ln); kk += ln + .02 + .03 * rng.random()
+        elif e["tipo"] == "alas":  # (2026-12-09) mariposa: aleteo suave (soplos cortos de aire cada ~0,2 s)
+            L = e.get("d", 1.5); kk = st
+            while kk < st + L:
+                m = (t >= kk) & (t < kk + .09); tt = t[m] - kk; n = rng.standard_normal(m.sum()); y = np.zeros_like(n); acc = 0
+                for j in range(len(n)): acc += .1 * (n[j] - acc); y[j] = acc
+                sig[m] += .35 * y * np.sin(np.pi * tt / .09) * min(1, (kk - st) / .3 + .2) * min(1, (st + L - kk) / .3 + .1); kk += .19 + .03 * rng.random()
         elif e["tipo"] == "teclas":
             for kk in np.arange(st, st + e.get("d", 1), .11):
                 m = (t >= kk) & (t < kk + .03); sig[m] += .35 * rng.standard_normal(m.sum()) * np.exp(-(t[m] - kk) * 200)

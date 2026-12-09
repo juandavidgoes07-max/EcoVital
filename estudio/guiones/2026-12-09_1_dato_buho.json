@@ -1,0 +1,457 @@
+{
+ "formato": "v2",
+ "tipo": "tip",
+ "paleta": "noche",
+ "marca": false,
+ "resaltar": [
+  "ojos",
+  "cabeza",
+  "grados",
+  "tubos",
+  "silencio",
+  "plumas",
+  "búho"
+ ],
+ "scenes": [
+  {
+   "id": "b1",
+   "plantilla": "gancho",
+   "text": "Mira: este pájaro no puede mover los ojos. Por eso hace esto con la cabeza.",
+   "p": {
+    "heroe": "buhoGira",
+    "gira": 0.5,
+    "durGira": 1.6,
+    "giroHeroe": 0,
+    "escalaHeroe": 1.15,
+    "titulo": "No mueve <b>los ojos</b> 🦉"
+   }
+  },
+  {
+   "id": "b2",
+   "plantilla": "quiz",
+   "text": "¿Cuánto crees que puede girar la cabeza un búho? Piénsalo rápido.",
+   "p": {
+    "pregunta": "¿Cuánto gira su <b>cabeza</b>?",
+    "opciones": [
+     "90°",
+     "180°",
+     "270°"
+    ],
+    "correcta": 2,
+    "heroe": "buhoSolo",
+    "alzar": 0.9,
+    "giroHeroe": 0
+   }
+  },
+  {
+   "id": "b3",
+   "plantilla": "contador",
+   "text": "Hasta doscientos setenta grados, casi hasta mirar por encima de su espalda.",
+   "p": {
+    "numero": "270°",
+    "palabra": "GRADOS",
+    "size": 1.5
+   }
+  },
+  {
+   "id": "b4",
+   "plantilla": "dato",
+   "text": "Sus ojos no son bolitas como los nuestros: son como tubos, y están fijos.",
+   "p": {
+    "objeto": "buhoOjos",
+    "etiqueta": "Ojos en forma de TUBO",
+    "giro": 0,
+    "y": 1.5
+   }
+  },
+  {
+   "id": "b5",
+   "plantilla": "versus",
+   "text": "Tú mueves los ojos para mirar a un lado. Él tiene que girar toda la cabeza.",
+   "p": {
+    "a": "ojoBola",
+    "b": "ojoTubo",
+    "etA": "Se mueve 👀",
+    "etB": "Fijo 🔒",
+    "yA": 1.4,
+    "yB": 1.4,
+    "giroHeroe": 0
+   }
+  },
+  {
+   "id": "b6",
+   "plantilla": "persona",
+   "text": "Y no lo intentes: nosotros giramos mucho menos, unos ciento setenta grados.",
+   "p": {
+    "escenario": "bus",
+    "accion": "sorpresa",
+    "persona": {
+     "tono": 0,
+     "peinado": "calvo",
+     "barba": true,
+     "ropa": "#2a6f97"
+    },
+    "objeto": "buhoSolo",
+    "objetoPos": [
+     -1.35,
+     1.95,
+     -1.4
+    ],
+    "objetoEscala": 0.42,
+    "sticker": "¡NO LO INTENTES! 😅",
+    "stickerY": 1640
+   }
+  },
+  {
+   "id": "b7",
+   "plantilla": "dato",
+   "text": "Y hay más: cuando vuela, casi no hace ruido, y así caza de noche.",
+   "p": {
+    "objeto": "buhoVuela",
+    "giro": 0,
+    "y": 1.6,
+    "chips": [
+     "🔇 Casi en silencio"
+    ]
+   }
+  },
+  {
+   "id": "b8",
+   "plantilla": "sello",
+   "text": "Sus plumas son suaves y tienen un borde especial que rompe el aire.",
+   "p": {
+    "heroe": "plumaBuho",
+    "giroHeroe": 0,
+    "texto": "SILENCIO",
+    "tipo": "realidad",
+    "escalaHeroe": 1.3
+   }
+  },
+  {
+   "id": "b9",
+   "plantilla": "comentario",
+   "text": "Por eso el búho gira la cabeza: no puede mover los ojos. Déjame un no sabía aquí abajo.",
+   "p": {
+    "heroe": "buho",
+    "giroHeroe": 0,
+    "escalaHeroe": 0.8,
+    "palabra": "NO SABÍA"
+   }
+  }
+ ],
+ "durations": [
+  3.63,
+  2.84,
+  3.552,
+  3.388,
+  3.255,
+  3.588,
+  3.011,
+  2.866,
+  4.447
+ ],
+ "words": [
+  [
+   {
+    "s": 0.0,
+    "e": 0.22
+   },
+   {
+    "s": 0.44,
+    "e": 0.62
+   },
+   {
+    "s": 0.62,
+    "e": 0.92
+   },
+   {
+    "s": 0.92,
+    "e": 1.04
+   },
+   {
+    "s": 1.04,
+    "e": 1.28
+   },
+   {
+    "s": 1.28,
+    "e": 1.5
+   },
+   {
+    "s": 1.5,
+    "e": 1.66
+   },
+   {
+    "s": 1.66,
+    "e": 1.88
+   },
+   {
+    "s": 2.22,
+    "e": 2.38
+   },
+   {
+    "s": 2.38,
+    "e": 2.5
+   },
+   {
+    "s": 2.5,
+    "e": 2.68
+   },
+   {
+    "s": 2.68,
+    "e": 2.9
+   },
+   {
+    "s": 2.9,
+    "e": 3.06
+   },
+   {
+    "s": 3.06,
+    "e": 3.14
+   },
+   {
+    "s": 3.14,
+    "e": 3.32
+   }
+  ],
+  null,
+  null,
+  [
+   {
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "s": 0.2,
+    "e": 0.4
+   },
+   {
+    "s": 0.4,
+    "e": 0.52
+   },
+   {
+    "s": 0.52,
+    "e": 0.68
+   },
+   {
+    "s": 0.68,
+    "e": 0.98
+   },
+   {
+    "s": 0.98,
+    "e": 1.16
+   },
+   {
+    "s": 1.16,
+    "e": 1.26
+   },
+   {
+    "s": 1.26,
+    "e": 1.52
+   },
+   {
+    "s": 1.8,
+    "e": 1.94
+   },
+   {
+    "s": 1.94,
+    "e": 2.1
+   },
+   {
+    "s": 2.1,
+    "e": 2.54
+   },
+   {
+    "s": 2.54,
+    "e": 2.68
+   },
+   {
+    "s": 2.68,
+    "e": 2.84
+   },
+   {
+    "s": 2.84,
+    "e": 3.22
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.18
+   },
+   {
+    "s": 0.18,
+    "e": 0.4
+   },
+   {
+    "s": 0.4,
+    "e": 0.5
+   },
+   {
+    "s": 0.5,
+    "e": 0.72
+   },
+   {
+    "s": 0.72,
+    "e": 0.9
+   },
+   {
+    "s": 0.9,
+    "e": 1.14
+   },
+   {
+    "s": 1.14,
+    "e": 1.2
+   },
+   {
+    "s": 1.2,
+    "e": 1.26
+   },
+   {
+    "s": 1.26,
+    "e": 1.46
+   },
+   {
+    "s": 1.92,
+    "e": 2.02
+   },
+   {
+    "s": 2.02,
+    "e": 2.18
+   },
+   {
+    "s": 2.18,
+    "e": 2.28
+   },
+   {
+    "s": 2.28,
+    "e": 2.58
+   },
+   {
+    "s": 2.58,
+    "e": 2.66
+   },
+   {
+    "s": 2.66,
+    "e": 2.78
+   },
+   {
+    "s": 2.78,
+    "e": 3.0
+   }
+  ],
+  null,
+  [
+   {
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "s": 0.2,
+    "e": 0.32
+   },
+   {
+    "s": 0.32,
+    "e": 0.5
+   },
+   {
+    "s": 0.5,
+    "e": 0.72
+   },
+   {
+    "s": 0.72,
+    "e": 1.1
+   },
+   {
+    "s": 1.22,
+    "e": 1.34
+   },
+   {
+    "s": 1.34,
+    "e": 1.54
+   },
+   {
+    "s": 1.54,
+    "e": 1.66
+   },
+   {
+    "s": 1.66,
+    "e": 1.96
+   },
+   {
+    "s": 2.08,
+    "e": 2.16
+   },
+   {
+    "s": 2.16,
+    "e": 2.26
+   },
+   {
+    "s": 2.26,
+    "e": 2.48
+   },
+   {
+    "s": 2.48,
+    "e": 2.62
+   },
+   {
+    "s": 2.62,
+    "e": 2.76
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "s": 0.2,
+    "e": 0.56
+   },
+   {
+    "s": 0.56,
+    "e": 0.66
+   },
+   {
+    "s": 0.66,
+    "e": 1.02
+   },
+   {
+    "s": 1.02,
+    "e": 1.2
+   },
+   {
+    "s": 1.2,
+    "e": 1.38
+   },
+   {
+    "s": 1.38,
+    "e": 1.5
+   },
+   {
+    "s": 1.5,
+    "e": 1.72
+   },
+   {
+    "s": 1.72,
+    "e": 2.04
+   },
+   {
+    "s": 2.04,
+    "e": 2.22
+   },
+   {
+    "s": 2.22,
+    "e": 2.5
+   },
+   {
+    "s": 2.5,
+    "e": 2.58
+   },
+   {
+    "s": 2.58,
+    "e": 2.7
+   }
+  ],
+  null
+ ]
+}
