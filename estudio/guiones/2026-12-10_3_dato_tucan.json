@@ -1,0 +1,700 @@
+{
+ "formato": "v2",
+ "tipo": "tip",
+ "paleta": "menta",
+ "marca": false,
+ "resaltar": [
+  "pico",
+  "tucán",
+  "calor",
+  "sangre",
+  "radiador",
+  "mitad",
+  "elefante",
+  "dormir"
+ ],
+ "scenes": [
+  {
+   "id": "t1",
+   "plantilla": "gancho",
+   "text": "Este pico gigante no es solo para comer: es el aire acondicionado del tucán.",
+   "p": {
+    "heroe": "tucanSolo",
+    "giroHeroe": 0,
+    "escalaHeroe": 1.1,
+    "titulo": "Su pico es un <b>aire acondicionado</b> 🧡"
+   }
+  },
+  {
+   "id": "t2",
+   "plantilla": "quiz",
+   "text": "A ver: además de comer, ¿para qué más usa el pico? Piénsalo rápido.",
+   "p": {
+    "pregunta": "¿Para qué más usa el <b>pico</b>?",
+    "opciones": [
+     "Pelear",
+     "Soltar calor",
+     "Cantar"
+    ],
+    "correcta": 1,
+    "heroe": "tucanSolo",
+    "alzar": 0.4,
+    "rama": false,
+    "giroHeroe": 0
+   }
+  },
+  {
+   "id": "t3",
+   "plantilla": "dato",
+   "text": "Con una cámara térmica se ve clarito: cuando hace calor, el pico se calienta.",
+   "p": {
+    "objeto": "tucanTermico",
+    "calienta": 0.6,
+    "giro": 0,
+    "y": 1.3
+   }
+  },
+  {
+   "id": "t4",
+   "plantilla": "dato",
+   "text": "Le manda más sangre al pico, y por ahí suelta el calor, como un radiador.",
+   "p": {
+    "objeto": "tucanPico",
+    "giro": 0,
+    "y": 1.3,
+    "etiqueta": "Vasos sanguíneos"
+   }
+  },
+  {
+   "id": "t5",
+   "plantilla": "contador",
+   "text": "Y es enorme: su pico puede ser casi la mitad de la superficie de su cuerpo.",
+   "p": {
+    "numero": "50%",
+    "palabra": "ES PICO",
+    "size": 1.5
+   }
+  },
+  {
+   "id": "t6",
+   "plantilla": "versus",
+   "text": "Cuando hace frío, cierra el paso de la sangre y el pico se queda frío.",
+   "p": {
+    "a": "tucanFrio",
+    "b": "tucanCalor",
+    "etA": "Frío ❄️",
+    "etB": "Calor 🔥",
+    "escalaTucan": 0.62,
+    "yA": 0.6,
+    "yB": 0.6,
+    "giroHeroe": 0
+   }
+  },
+  {
+   "id": "t7",
+   "plantilla": "persona",
+   "text": "Funciona como las orejas del elefante, que también le sirven para soltar calor.",
+   "p": {
+    "escenario": "oficina",
+    "accion": "sorpresa",
+    "persona": {
+     "tono": 0,
+     "peinado": "rizos",
+     "barba": true,
+     "ropa": "#2a6f97",
+     "pelo": "#2b1d16"
+    },
+    "objeto": "tucanSolo",
+    "objetoPos": [
+     -1.5,
+     1.6,
+     -1.3
+    ],
+    "objetoEscala": 0.5,
+    "sticker": "¡COMO UN ELEFANTE! 🐘",
+    "stickerY": 1640
+   }
+  },
+  {
+   "id": "t8",
+   "plantilla": "dato",
+   "text": "Y para dormir, esconde el pico debajo del ala y dobla la cola encima, como una cobija.",
+   "p": {
+    "objeto": "tucanDuerme",
+    "duerme": 0.5,
+    "giro": 0,
+    "y": 1.2
+   }
+  },
+  {
+   "id": "t9",
+   "plantilla": "comentario",
+   "text": "Por eso su pico funciona como un aire acondicionado. Déjame un no sabía aquí abajo.",
+   "p": {
+    "heroe": "tucanSolo",
+    "giroHeroe": 0,
+    "escalaHeroe": 0.85,
+    "palabra": "NO SABÍA"
+   }
+  }
+ ],
+ "durations": [
+  3.811,
+  2.917,
+  3.661,
+  3.798,
+  3.138,
+  3.03,
+  3.293,
+  3.675,
+  4.035
+ ],
+ "words": [
+  [
+   {
+    "s": 0.0,
+    "e": 0.26
+   },
+   {
+    "s": 0.26,
+    "e": 0.5
+   },
+   {
+    "s": 0.5,
+    "e": 0.9
+   },
+   {
+    "s": 0.9,
+    "e": 1.18
+   },
+   {
+    "s": 1.18,
+    "e": 1.26
+   },
+   {
+    "s": 1.26,
+    "e": 1.38
+   },
+   {
+    "s": 1.38,
+    "e": 1.56
+   },
+   {
+    "s": 1.56,
+    "e": 1.82
+   },
+   {
+    "s": 2.26,
+    "e": 2.42
+   },
+   {
+    "s": 2.42,
+    "e": 2.52
+   },
+   {
+    "s": 2.52,
+    "e": 2.66
+   },
+   {
+    "s": 2.66,
+    "e": 3.2
+   },
+   {
+    "s": 3.2,
+    "e": 3.34
+   },
+   {
+    "s": 3.34,
+    "e": 3.66
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "s": 0.2,
+    "e": 0.28
+   },
+   {
+    "s": 0.44,
+    "e": 0.62
+   },
+   {
+    "s": 0.62,
+    "e": 0.76
+   },
+   {
+    "s": 0.76,
+    "e": 0.96
+   },
+   {
+    "s": 1.2,
+    "e": 1.34
+   },
+   {
+    "s": 1.34,
+    "e": 1.44
+   },
+   {
+    "s": 1.44,
+    "e": 1.56
+   },
+   {
+    "s": 1.56,
+    "e": 1.68
+   },
+   {
+    "s": 1.68,
+    "e": 1.76
+   },
+   {
+    "s": 1.76,
+    "e": 2.0
+   },
+   {
+    "s": 2.14,
+    "e": 2.48
+   },
+   {
+    "s": 2.48,
+    "e": 2.68
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "s": 0.2,
+    "e": 0.32
+   },
+   {
+    "s": 0.32,
+    "e": 0.5
+   },
+   {
+    "s": 0.5,
+    "e": 0.94
+   },
+   {
+    "s": 0.94,
+    "e": 1.08
+   },
+   {
+    "s": 1.08,
+    "e": 1.18
+   },
+   {
+    "s": 1.18,
+    "e": 1.58
+   },
+   {
+    "s": 1.8,
+    "e": 1.98
+   },
+   {
+    "s": 1.98,
+    "e": 2.22
+   },
+   {
+    "s": 2.22,
+    "e": 2.54
+   },
+   {
+    "s": 2.78,
+    "e": 2.88
+   },
+   {
+    "s": 2.88,
+    "e": 3.08
+   },
+   {
+    "s": 3.08,
+    "e": 3.16
+   },
+   {
+    "s": 3.16,
+    "e": 3.56
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.24
+   },
+   {
+    "s": 0.24,
+    "e": 0.6
+   },
+   {
+    "s": 0.6,
+    "e": 0.76
+   },
+   {
+    "s": 0.76,
+    "e": 1.04
+   },
+   {
+    "s": 1.04,
+    "e": 1.2
+   },
+   {
+    "s": 1.2,
+    "e": 1.52
+   },
+   {
+    "s": 1.52,
+    "e": 1.9
+   },
+   {
+    "s": 1.9,
+    "e": 2.04
+   },
+   {
+    "s": 2.04,
+    "e": 2.18
+   },
+   {
+    "s": 2.18,
+    "e": 2.48
+   },
+   {
+    "s": 2.48,
+    "e": 2.58
+   },
+   {
+    "s": 2.58,
+    "e": 2.84
+   },
+   {
+    "s": 2.84,
+    "e": 3.22
+   },
+   {
+    "s": 3.22,
+    "e": 3.34
+   },
+   {
+    "s": 3.34,
+    "e": 3.68
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "s": 0.2,
+    "e": 0.32
+   },
+   {
+    "s": 0.32,
+    "e": 0.6
+   },
+   {
+    "s": 0.84,
+    "e": 0.9
+   },
+   {
+    "s": 0.9,
+    "e": 1.14
+   },
+   {
+    "s": 1.14,
+    "e": 1.28
+   },
+   {
+    "s": 1.28,
+    "e": 1.42
+   },
+   {
+    "s": 1.42,
+    "e": 1.58
+   },
+   {
+    "s": 1.58,
+    "e": 1.78
+   },
+   {
+    "s": 1.78,
+    "e": 1.9
+   },
+   {
+    "s": 1.9,
+    "e": 2.06
+   },
+   {
+    "s": 2.06,
+    "e": 2.12
+   },
+   {
+    "s": 2.12,
+    "e": 2.6
+   },
+   {
+    "s": 2.6,
+    "e": 2.66
+   },
+   {
+    "s": 2.66,
+    "e": 2.74
+   },
+   {
+    "s": 2.74,
+    "e": 2.96
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.22
+   },
+   {
+    "s": 0.22,
+    "e": 0.42
+   },
+   {
+    "s": 0.42,
+    "e": 0.78
+   },
+   {
+    "s": 0.94,
+    "e": 1.18
+   },
+   {
+    "s": 1.18,
+    "e": 1.28
+   },
+   {
+    "s": 1.28,
+    "e": 1.46
+   },
+   {
+    "s": 1.46,
+    "e": 1.58
+   },
+   {
+    "s": 1.58,
+    "e": 1.64
+   },
+   {
+    "s": 1.64,
+    "e": 1.92
+   },
+   {
+    "s": 1.92,
+    "e": 2.16
+   },
+   {
+    "s": 2.16,
+    "e": 2.24
+   },
+   {
+    "s": 2.24,
+    "e": 2.44
+   },
+   {
+    "s": 2.44,
+    "e": 2.54
+   },
+   {
+    "s": 2.54,
+    "e": 2.68
+   },
+   {
+    "s": 2.68,
+    "e": 2.94
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.3
+   },
+   {
+    "s": 0.3,
+    "e": 0.58
+   },
+   {
+    "s": 0.58,
+    "e": 0.72
+   },
+   {
+    "s": 0.72,
+    "e": 1.0
+   },
+   {
+    "s": 1.0,
+    "e": 1.14
+   },
+   {
+    "s": 1.14,
+    "e": 1.58
+   },
+   {
+    "s": 1.76,
+    "e": 1.84
+   },
+   {
+    "s": 1.84,
+    "e": 2.06
+   },
+   {
+    "s": 2.06,
+    "e": 2.2
+   },
+   {
+    "s": 2.2,
+    "e": 2.46
+   },
+   {
+    "s": 2.46,
+    "e": 2.62
+   },
+   {
+    "s": 2.62,
+    "e": 2.92
+   },
+   {
+    "s": 2.92,
+    "e": 3.12
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.18
+   },
+   {
+    "s": 0.18,
+    "e": 0.32
+   },
+   {
+    "s": 0.32,
+    "e": 0.58
+   },
+   {
+    "s": 0.8,
+    "e": 1.04
+   },
+   {
+    "s": 1.04,
+    "e": 1.12
+   },
+   {
+    "s": 1.12,
+    "e": 1.32
+   },
+   {
+    "s": 1.32,
+    "e": 1.56
+   },
+   {
+    "s": 1.56,
+    "e": 1.72
+   },
+   {
+    "s": 1.72,
+    "e": 1.96
+   },
+   {
+    "s": 1.96,
+    "e": 2.08
+   },
+   {
+    "s": 2.08,
+    "e": 2.28
+   },
+   {
+    "s": 2.28,
+    "e": 2.36
+   },
+   {
+    "s": 2.36,
+    "e": 2.48
+   },
+   {
+    "s": 2.48,
+    "e": 2.76
+   },
+   {
+    "s": 2.98,
+    "e": 3.1
+   },
+   {
+    "s": 3.1,
+    "e": 3.24
+   },
+   {
+    "s": 3.24,
+    "e": 3.52
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "s": 0.2,
+    "e": 0.38
+   },
+   {
+    "s": 0.38,
+    "e": 0.56
+   },
+   {
+    "s": 0.56,
+    "e": 0.8
+   },
+   {
+    "s": 0.8,
+    "e": 1.12
+   },
+   {
+    "s": 1.12,
+    "e": 1.36
+   },
+   {
+    "s": 1.36,
+    "e": 1.46
+   },
+   {
+    "s": 1.46,
+    "e": 1.58
+   },
+   {
+    "s": 1.58,
+    "e": 2.14
+   },
+   {
+    "s": 2.3,
+    "e": 2.66
+   },
+   {
+    "s": 2.66,
+    "e": 2.92
+   },
+   {
+    "s": 2.92,
+    "e": 3.18
+   },
+   {
+    "s": 3.18,
+    "e": 3.46
+   },
+   {
+    "s": 3.46,
+    "e": 3.64
+   },
+   {
+    "s": 3.64,
+    "e": 3.86
+   }
+  ]
+ ]
+}

@@ -223,6 +223,18 @@ def efectos(ev, dur, sr=44100):
                 m = (t >= kk) & (t < kk + .09); tt = t[m] - kk; n = rng.standard_normal(m.sum()); y = np.zeros_like(n); acc = 0
                 for j in range(len(n)): acc += .1 * (n[j] - acc); y[j] = acc
                 sig[m] += .35 * y * np.sin(np.pi * tt / .09) * min(1, (kk - st) / .3 + .2) * min(1, (st + L - kk) / .3 + .1); kk += .19 + .03 * rng.random()
+        elif e["tipo"] == "mazo":  # (2026-12-10) mazo del juez: dos golpes secos de madera (tac-TAC) con resonancia corta
+            for kk, a in ((0, .7), (.16, 1.0)):
+                m = (t >= st + kk) & (t < st + kk + .3); tt = t[m] - st - kk
+                sig[m] += a * (np.exp(-tt * 38) * (np.sin(2 * np.pi * 420 * tt) + .6 * np.sin(2 * np.pi * 1130 * tt)) + .7 * rng.standard_normal(m.sum()) * np.exp(-tt * 120) + .5 * np.exp(-tt * 18) * np.sin(2 * np.pi * 140 * tt))
+        elif e["tipo"] == "murmullo":  # (2026-12-10) murmullo de la sala: ruido grave filtrado con modulación de voces
+            L = e.get("d", 1.4); m = (t >= st) & (t < st + L); tt = t[m] - st; n = rng.standard_normal(m.sum()); y = np.zeros_like(n); acc = 0
+            for j in range(len(n)): acc += .06 * (n[j] - acc); y[j] = acc
+            sig[m] += 1.6 * y * (.6 + .4 * np.sin(2 * np.pi * 3.3 * tt) * np.sin(2 * np.pi * 1.7 * tt + 1)) * np.minimum(1, tt / .2) * np.minimum(1, (L - tt) / .4)
+        elif e["tipo"] == "graznido":  # (2026-12-10) tucán: "crek-crek-crek" ronco (pulsos con tono que baja + aspereza)
+            for j in range(3):
+                kk = st + j * .2; m = (t >= kk) & (t < kk + .13); tt = t[m] - kk; f = 620 - 900 * tt; ph = 2 * np.pi * np.cumsum(f) / sr
+                sig[m] += .2 * np.sin(np.pi * tt / .13) * (np.sign(np.sin(ph)) * .5 + np.sin(2 * ph) * .5) * (1 + .4 * np.sin(2 * np.pi * 90 * tt))
         elif e["tipo"] == "teclas":
             for kk in np.arange(st, st + e.get("d", 1), .11):
                 m = (t >= kk) & (t < kk + .03); sig[m] += .35 * rng.standard_normal(m.sum()) * np.exp(-(t[m] - kk) * 200)
