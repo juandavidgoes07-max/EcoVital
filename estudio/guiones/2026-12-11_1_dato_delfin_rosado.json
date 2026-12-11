@@ -1,0 +1,560 @@
+{
+ "formato": "v2",
+ "tipo": "tip",
+ "paleta": "terracota",
+ "marca": false,
+ "resaltar": [
+  "rosado",
+  "gris",
+  "cicatrices",
+  "machos",
+  "cuello",
+  "noventa",
+  "ramas",
+  "río"
+ ],
+ "scenes": [
+  {
+   "id": "d1",
+   "plantilla": "gancho",
+   "text": "Este delfín rosado nace gris, y con los años se va poniendo rosado.",
+   "p": {
+    "heroe": "delfinSolo",
+    "giroHeroe": 0,
+    "escalaHeroe": 1.35,
+    "mira": -0.45,
+    "titulo": "Nace <b>gris</b>… y se vuelve <b>rosado</b> 🩷"
+   }
+  },
+  {
+   "id": "d2",
+   "plantilla": "quiz",
+   "text": "¿Por qué se pone rosado? Piénsalo rápido, tienes tres segundos.",
+   "p": {
+    "pregunta": "¿Por qué se pone <b>rosado</b>?",
+    "opciones": [
+     "Por lo que come",
+     "Por cicatrices",
+     "Por el sol"
+    ],
+    "correcta": 1,
+    "heroe": "delfinGris",
+    "alzar": 0.9,
+    "giroHeroe": 0,
+    "escalaHeroe": 1.6
+   }
+  },
+  {
+   "id": "d3",
+   "plantilla": "dato",
+   "text": "Por cicatrices: juega y pelea con otros delfines, se raspa, y la piel nueva sale rosada.",
+   "p": {
+    "objeto": "delfinCambia",
+    "cambia": 0.5,
+    "durCambia": 2.2,
+    "texto": "CICATRICES",
+    "giro": 0,
+    "y": 1.4
+   }
+  },
+  {
+   "id": "d4",
+   "plantilla": "versus",
+   "text": "Por eso los machos, que pelean más, suelen ser los más rosados de todos.",
+   "p": {
+    "a": "delfinGris",
+    "b": "delfinRosado",
+    "etA": "Cría 🩶",
+    "etB": "Macho adulto 🩷",
+    "yA": 1.4,
+    "yB": 1.4,
+    "giroHeroe": 0,
+    "escalaDelfin": 1.05,
+    "mira": -1.15,
+    "dx": -0.1
+   }
+  },
+  {
+   "id": "d5",
+   "plantilla": "dato",
+   "text": "Y su cuello no está soldado: puede doblar la cabeza hasta noventa grados.",
+   "p": {
+    "objeto": "delfinBosque",
+    "gira": 1.1,
+    "giro": 0,
+    "y": 1.2
+   }
+  },
+  {
+   "id": "d6",
+   "plantilla": "persona",
+   "text": "Así nada entre los árboles cuando el río crece y el bosque se inunda.",
+   "p": {
+    "escenario": "habitacion",
+    "accion": "sorpresa",
+    "persona": {
+     "tono": 2,
+     "peinado": "largo",
+     "ropa": "#2a9d8f",
+     "pelo": "#2b1d16"
+    },
+    "objeto": "delfinRosado",
+    "objetoPos": [
+     -1.45,
+     2.5,
+     -1.3
+    ],
+    "objetoEscala": 0.45,
+    "sticker": "¡ENTRE LOS ÁRBOLES! 🌳",
+    "stickerY": 1640
+   }
+  },
+  {
+   "id": "d7",
+   "plantilla": "dato",
+   "text": "Y para conquistar, el macho lleva ramas en la boca y las lanza al agua.",
+   "p": {
+    "objeto": "delfinPalo",
+    "lanza": 1.7,
+    "texto": "CORTEJO",
+    "giro": 0,
+    "y": 1.3
+   }
+  },
+  {
+   "id": "d8",
+   "plantilla": "contador",
+   "text": "Es el delfín de río más grande: un macho llega a medir dos metros y medio.",
+   "p": {
+    "numero": "2,5 M",
+    "palabra": "DE LARGO",
+    "size": 1.5
+   }
+  },
+  {
+   "id": "d9",
+   "plantilla": "comentario",
+   "text": "Por eso el que nace gris termina rosado. Déjame un no sabía aquí abajo.",
+   "p": {
+    "heroe": "delfinSolo",
+    "giroHeroe": 0,
+    "escalaHeroe": 1.15,
+    "mira": -0.45,
+    "palabra": "NO SABÍA"
+   }
+  }
+ ],
+ "durations": [
+  3.667,
+  2.948,
+  4.592,
+  3.537,
+  3.312,
+  2.873,
+  3.209,
+  3.115,
+  3.3
+ ],
+ "words": [
+  null,
+  [
+   {
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "s": 0.2,
+    "e": 0.3
+   },
+   {
+    "s": 0.3,
+    "e": 0.4
+   },
+   {
+    "s": 0.4,
+    "e": 0.58
+   },
+   {
+    "s": 0.58,
+    "e": 1.0
+   },
+   {
+    "s": 1.22,
+    "e": 1.56
+   },
+   {
+    "s": 1.56,
+    "e": 1.78
+   },
+   {
+    "s": 2.06,
+    "e": 2.3
+   },
+   {
+    "s": 2.3,
+    "e": 2.4
+   },
+   {
+    "s": 2.4,
+    "e": 2.66
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "s": 0.2,
+    "e": 0.7
+   },
+   {
+    "s": 1.02,
+    "e": 1.28
+   },
+   {
+    "s": 1.28,
+    "e": 1.34
+   },
+   {
+    "s": 1.34,
+    "e": 1.6
+   },
+   {
+    "s": 1.6,
+    "e": 1.7
+   },
+   {
+    "s": 1.7,
+    "e": 1.84
+   },
+   {
+    "s": 1.84,
+    "e": 2.26
+   },
+   {
+    "s": 2.48,
+    "e": 2.62
+   },
+   {
+    "s": 2.62,
+    "e": 3.0
+   },
+   {
+    "s": 3.0,
+    "e": 3.34
+   },
+   {
+    "s": 3.34,
+    "e": 3.46
+   },
+   {
+    "s": 3.46,
+    "e": 3.62
+   },
+   {
+    "s": 3.62,
+    "e": 3.82
+   },
+   {
+    "s": 3.82,
+    "e": 4.04
+   },
+   {
+    "s": 4.04,
+    "e": 4.44
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.22
+   },
+   {
+    "s": 0.22,
+    "e": 0.38
+   },
+   {
+    "s": 0.38,
+    "e": 0.54
+   },
+   {
+    "s": 0.54,
+    "e": 0.94
+   },
+   {
+    "s": 0.94,
+    "e": 1.06
+   },
+   {
+    "s": 1.06,
+    "e": 1.4
+   },
+   {
+    "s": 1.4,
+    "e": 1.62
+   },
+   {
+    "s": 1.62,
+    "e": 2.24
+   },
+   {
+    "s": 2.24,
+    "e": 2.42
+   },
+   {
+    "s": 2.42,
+    "e": 2.54
+   },
+   {
+    "s": 2.54,
+    "e": 2.72
+   },
+   {
+    "s": 2.72,
+    "e": 3.06
+   },
+   {
+    "s": 3.06,
+    "e": 3.18
+   },
+   {
+    "s": 3.18,
+    "e": 3.38
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.18
+   },
+   {
+    "s": 0.18,
+    "e": 0.28
+   },
+   {
+    "s": 0.28,
+    "e": 0.54
+   },
+   {
+    "s": 0.54,
+    "e": 0.66
+   },
+   {
+    "s": 0.66,
+    "e": 0.78
+   },
+   {
+    "s": 0.78,
+    "e": 1.2
+   },
+   {
+    "s": 1.36,
+    "e": 1.72
+   },
+   {
+    "s": 1.72,
+    "e": 1.98
+   },
+   {
+    "s": 1.98,
+    "e": 2.06
+   },
+   {
+    "s": 2.06,
+    "e": 2.34
+   },
+   {
+    "s": 2.34,
+    "e": 2.58
+   },
+   {
+    "s": 2.58,
+    "e": 2.82
+   },
+   {
+    "s": 2.82,
+    "e": 3.22
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.3
+   },
+   {
+    "s": 0.3,
+    "e": 0.48
+   },
+   {
+    "s": 0.48,
+    "e": 0.66
+   },
+   {
+    "s": 0.66,
+    "e": 0.8
+   },
+   {
+    "s": 0.8,
+    "e": 1.1
+   },
+   {
+    "s": 1.1,
+    "e": 1.28
+   },
+   {
+    "s": 1.28,
+    "e": 1.44
+   },
+   {
+    "s": 1.44,
+    "e": 1.6
+   },
+   {
+    "s": 1.6,
+    "e": 1.9
+   },
+   {
+    "s": 1.9,
+    "e": 2.08
+   },
+   {
+    "s": 2.08,
+    "e": 2.16
+   },
+   {
+    "s": 2.16,
+    "e": 2.38
+   },
+   {
+    "s": 2.38,
+    "e": 2.52
+   },
+   {
+    "s": 2.52,
+    "e": 2.72
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.18
+   },
+   {
+    "s": 0.18,
+    "e": 0.3
+   },
+   {
+    "s": 0.3,
+    "e": 0.84
+   },
+   {
+    "s": 1.16,
+    "e": 1.24
+   },
+   {
+    "s": 1.24,
+    "e": 1.48
+   },
+   {
+    "s": 1.48,
+    "e": 1.58
+   },
+   {
+    "s": 1.58,
+    "e": 1.9
+   },
+   {
+    "s": 1.9,
+    "e": 1.98
+   },
+   {
+    "s": 1.98,
+    "e": 2.08
+   },
+   {
+    "s": 2.08,
+    "e": 2.26
+   },
+   {
+    "s": 2.26,
+    "e": 2.44
+   },
+   {
+    "s": 2.44,
+    "e": 2.58
+   },
+   {
+    "s": 2.58,
+    "e": 2.82
+   },
+   {
+    "s": 2.82,
+    "e": 2.9
+   },
+   {
+    "s": 2.9,
+    "e": 3.08
+   }
+  ],
+  null,
+  [
+   {
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "s": 0.2,
+    "e": 0.34
+   },
+   {
+    "s": 0.34,
+    "e": 0.42
+   },
+   {
+    "s": 0.42,
+    "e": 0.5
+   },
+   {
+    "s": 0.5,
+    "e": 0.72
+   },
+   {
+    "s": 0.72,
+    "e": 0.98
+   },
+   {
+    "s": 0.98,
+    "e": 1.32
+   },
+   {
+    "s": 1.32,
+    "e": 1.7
+   },
+   {
+    "s": 1.88,
+    "e": 2.14
+   },
+   {
+    "s": 2.14,
+    "e": 2.3
+   },
+   {
+    "s": 2.42,
+    "e": 2.52
+   },
+   {
+    "s": 2.52,
+    "e": 2.78
+   },
+   {
+    "s": 2.78,
+    "e": 2.9
+   },
+   {
+    "s": 2.9,
+    "e": 3.12
+   }
+  ]
+ ]
+}
