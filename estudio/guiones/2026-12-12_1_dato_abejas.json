@@ -1,0 +1,578 @@
+{
+ "formato": "v2",
+ "tipo": "tip",
+ "paleta": "lila",
+ "marca": false,
+ "resaltar": [
+  "bailando",
+  "flores",
+  "ocho",
+  "meneo",
+  "sol",
+  "ángulo",
+  "oscuridad",
+  "nobel"
+ ],
+ "scenes": [
+  {
+   "id": "a1",
+   "plantilla": "gancho",
+   "text": "Esta abeja está bailando, y con ese baile les dice a las otras dónde hay flores.",
+   "p": {
+    "heroe": "abejaBaila",
+    "giroHeroe": 0,
+    "escalaHeroe": 1.0,
+    "titulo": "La abeja que <b>baila</b> 🐝"
+   }
+  },
+  {
+   "id": "a2",
+   "plantilla": "quiz",
+   "text": "¿Cómo crees que les explica el camino a las demás? Tienes tres segundos.",
+   "p": {
+    "pregunta": "¿Cómo explica el <b>camino</b>?",
+    "opciones": [
+     "Con un baile",
+     "Con un zumbido",
+     "Con un mapa de cera"
+    ],
+    "correcta": 0,
+    "heroe": "abejaSola",
+    "alzar": 1.6,
+    "giroHeroe": 0
+   }
+  },
+  {
+   "id": "a3",
+   "plantilla": "dato",
+   "text": "Con un baile: camina haciendo un ocho y en el medio menea la cola de lado a lado.",
+   "p": {
+    "objeto": "abejaBaila",
+    "giro": 0,
+    "y": 1.4,
+    "escala": 1.0,
+    "etiqueta": "Danza del meneo",
+    "seguidoras": false
+   }
+  },
+  {
+   "id": "a4",
+   "plantilla": "sello",
+   "text": "Ese baile es un mapa. Y lo hace en la oscuridad de la colmena.",
+   "p": {
+    "heroe": "abejaSola",
+    "giroHeroe": 0,
+    "escalaHeroe": 0.9,
+    "texto": "¡ES UN MAPA!",
+    "tipo": "realidad"
+   }
+  },
+  {
+   "id": "a5",
+   "plantilla": "dato",
+   "text": "Si apunta hacia arriba, las flores están hacia el sol. Si se inclina, las flores también.",
+   "p": {
+    "objeto": "abejaSol",
+    "giro": 0,
+    "y": 1.0,
+    "escala": 0.95,
+    "angulo": 35
+   }
+  },
+  {
+   "id": "a6",
+   "plantilla": "reloj",
+   "text": "Y entre más dura el meneo, más lejos están las flores.",
+   "p": {
+    "etiqueta": "+ largo = + lejos",
+    "sticker": "⏱️ DISTANCIA"
+   }
+  },
+  {
+   "id": "a7",
+   "plantilla": "persona",
+   "text": "Las otras la siguen pegaditas para sentirla, y luego encuentran las flores por el olor.",
+   "p": {
+    "escenario": "cocina",
+    "accion": "sorpresa",
+    "persona": {
+     "tono": 2,
+     "peinado": "rizos",
+     "ropa": "#f2c14e",
+     "pelo": "#2a1a10"
+    },
+    "objeto": "abejaSola",
+    "objetoPos": [
+     1.7,
+     3.4,
+     -0.6
+    ],
+    "objetoEscala": 0.5,
+    "sticker": "¡A OSCURAS! 🐝",
+    "stickerY": 1640
+   }
+  },
+  {
+   "id": "a8",
+   "plantilla": "contador",
+   "text": "El científico que descubrió este baile ganó el Premio Nobel en mil novecientos setenta y tres.",
+   "p": {
+    "numero": "1973",
+    "palabra": "PREMIO NOBEL",
+    "size": 1.7
+   }
+  },
+  {
+   "id": "a9",
+   "plantilla": "comentario",
+   "text": "¿Tú sabías que las abejas bailaban para dar direcciones? Déjame un no sabía.",
+   "p": {
+    "heroe": "abejaSola",
+    "giroHeroe": 0,
+    "escalaHeroe": 0.85,
+    "palabra": "NO SABÍA"
+   }
+  }
+ ],
+ "durations": [
+  3.28,
+  2.915,
+  3.206,
+  2.626,
+  4.077,
+  2.756,
+  4.107,
+  4.121,
+  3.59
+ ],
+ "words": [
+  [
+   {
+    "s": 0.0,
+    "e": 0.28
+   },
+   {
+    "s": 0.28,
+    "e": 0.46
+   },
+   {
+    "s": 0.46,
+    "e": 0.6
+   },
+   {
+    "s": 0.6,
+    "e": 1.04
+   },
+   {
+    "s": 1.04,
+    "e": 1.28
+   },
+   {
+    "s": 1.28,
+    "e": 1.42
+   },
+   {
+    "s": 1.42,
+    "e": 1.54
+   },
+   {
+    "s": 1.54,
+    "e": 1.8
+   },
+   {
+    "s": 1.8,
+    "e": 1.96
+   },
+   {
+    "s": 1.96,
+    "e": 2.16
+   },
+   {
+    "s": 2.16,
+    "e": 2.28
+   },
+   {
+    "s": 2.28,
+    "e": 2.34
+   },
+   {
+    "s": 2.34,
+    "e": 2.48
+   },
+   {
+    "s": 2.48,
+    "e": 2.72
+   },
+   {
+    "s": 2.72,
+    "e": 2.86
+   },
+   {
+    "s": 2.86,
+    "e": 3.12
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.24
+   },
+   {
+    "s": 0.24,
+    "e": 0.5
+   },
+   {
+    "s": 0.5,
+    "e": 0.58
+   },
+   {
+    "s": 0.58,
+    "e": 0.68
+   },
+   {
+    "s": 0.68,
+    "e": 1.02
+   },
+   {
+    "s": 1.02,
+    "e": 1.08
+   },
+   {
+    "s": 1.08,
+    "e": 1.26
+   },
+   {
+    "s": 1.26,
+    "e": 1.44
+   },
+   {
+    "s": 1.44,
+    "e": 1.52
+   },
+   {
+    "s": 1.52,
+    "e": 1.74
+   },
+   {
+    "s": 2.1,
+    "e": 2.32
+   },
+   {
+    "s": 2.32,
+    "e": 2.44
+   },
+   {
+    "s": 2.44,
+    "e": 2.7
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "s": 0.2,
+    "e": 0.3
+   },
+   {
+    "s": 0.3,
+    "e": 0.62
+   },
+   {
+    "s": 0.76,
+    "e": 1.0
+   },
+   {
+    "s": 1.0,
+    "e": 1.16
+   },
+   {
+    "s": 1.16,
+    "e": 1.32
+   },
+   {
+    "s": 1.32,
+    "e": 1.64
+   },
+   {
+    "s": 1.64,
+    "e": 1.74
+   },
+   {
+    "s": 1.74,
+    "e": 1.8
+   },
+   {
+    "s": 1.8,
+    "e": 1.88
+   },
+   {
+    "s": 1.88,
+    "e": 2.02
+   },
+   {
+    "s": 2.02,
+    "e": 2.34
+   },
+   {
+    "s": 2.34,
+    "e": 2.4
+   },
+   {
+    "s": 2.4,
+    "e": 2.6
+   },
+   {
+    "s": 2.6,
+    "e": 2.7
+   },
+   {
+    "s": 2.7,
+    "e": 2.84
+   },
+   {
+    "s": 2.84,
+    "e": 2.84
+   },
+   {
+    "s": 2.84,
+    "e": 3.02
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.26
+   },
+   {
+    "s": 0.26,
+    "e": 0.54
+   },
+   {
+    "s": 0.54,
+    "e": 0.64
+   },
+   {
+    "s": 0.64,
+    "e": 0.74
+   },
+   {
+    "s": 0.74,
+    "e": 0.94
+   },
+   {
+    "s": 0.94,
+    "e": 1.3
+   },
+   {
+    "s": 1.3,
+    "e": 1.4
+   },
+   {
+    "s": 1.4,
+    "e": 1.52
+   },
+   {
+    "s": 1.52,
+    "e": 1.64
+   },
+   {
+    "s": 1.64,
+    "e": 1.66
+   },
+   {
+    "s": 1.66,
+    "e": 1.98
+   },
+   {
+    "s": 1.98,
+    "e": 2.06
+   },
+   {
+    "s": 2.06,
+    "e": 2.12
+   },
+   {
+    "s": 2.12,
+    "e": 2.52
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.22
+   },
+   {
+    "s": 0.22,
+    "e": 0.52
+   },
+   {
+    "s": 0.52,
+    "e": 0.66
+   },
+   {
+    "s": 0.66,
+    "e": 0.86
+   },
+   {
+    "s": 1.16,
+    "e": 1.24
+   },
+   {
+    "s": 1.24,
+    "e": 1.46
+   },
+   {
+    "s": 1.46,
+    "e": 1.68
+   },
+   {
+    "s": 1.68,
+    "e": 1.86
+   },
+   {
+    "s": 1.86,
+    "e": 1.96
+   },
+   {
+    "s": 1.96,
+    "e": 2.12
+   },
+   {
+    "s": 2.4,
+    "e": 2.66
+   },
+   {
+    "s": 2.66,
+    "e": 2.78
+   },
+   {
+    "s": 2.78,
+    "e": 3.12
+   },
+   {
+    "s": 3.28,
+    "e": 3.4
+   },
+   {
+    "s": 3.4,
+    "e": 3.64
+   },
+   {
+    "s": 3.64,
+    "e": 3.84
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.18
+   },
+   {
+    "s": 0.18,
+    "e": 0.3
+   },
+   {
+    "s": 0.3,
+    "e": 0.52
+   },
+   {
+    "s": 0.52,
+    "e": 0.64
+   },
+   {
+    "s": 0.64,
+    "e": 0.78
+   },
+   {
+    "s": 0.78,
+    "e": 1.1
+   },
+   {
+    "s": 1.36,
+    "e": 1.48
+   },
+   {
+    "s": 1.48,
+    "e": 1.8
+   },
+   {
+    "s": 1.8,
+    "e": 2.1
+   },
+   {
+    "s": 2.1,
+    "e": 2.24
+   },
+   {
+    "s": 2.24,
+    "e": 2.54
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.24
+   },
+   {
+    "s": 0.24,
+    "e": 0.54
+   },
+   {
+    "s": 0.54,
+    "e": 0.82
+   },
+   {
+    "s": 0.82,
+    "e": 1.08
+   },
+   {
+    "s": 1.08,
+    "e": 1.46
+   },
+   {
+    "s": 1.46,
+    "e": 1.64
+   },
+   {
+    "s": 1.64,
+    "e": 2.12
+   },
+   {
+    "s": 2.12,
+    "e": 2.58
+   },
+   {
+    "s": 2.58,
+    "e": 2.68
+   },
+   {
+    "s": 2.68,
+    "e": 3.14
+   },
+   {
+    "s": 3.14,
+    "e": 3.26
+   },
+   {
+    "s": 3.26,
+    "e": 3.5
+   },
+   {
+    "s": 3.5,
+    "e": 3.7
+   },
+   {
+    "s": 3.7,
+    "e": 3.8
+   },
+   {
+    "s": 3.8,
+    "e": 4.0
+   }
+  ],
+  null,
+  null
+ ]
+}

@@ -235,6 +235,20 @@ def efectos(ev, dur, sr=44100):
             for j in range(3):
                 kk = st + j * .2; m = (t >= kk) & (t < kk + .13); tt = t[m] - kk; f = 620 - 900 * tt; ph = 2 * np.pi * np.cumsum(f) / sr
                 sig[m] += .2 * np.sin(np.pi * tt / .13) * (np.sign(np.sin(ph)) * .5 + np.sin(2 * ph) * .5) * (1 + .4 * np.sin(2 * np.pi * 90 * tt))
+        elif e["tipo"] == "abeja":  # (2026-12-12) abeja: zumbido ~230 Hz con armónicos y vibrato que entra y sale
+            L = e.get("d", 1.5); m = (t >= st) & (t < st + L); tt = t[m] - st; f = 232 + 14 * np.sin(2 * np.pi * 3.1 * tt) + 6 * np.sin(2 * np.pi * 7.3 * tt); ph = 2 * np.pi * np.cumsum(f) / sr
+            sig[m] += .09 * (np.sin(ph) + .55 * np.sin(2 * ph) + .3 * np.sin(3 * ph) + .15 * np.sign(np.sin(ph))) * np.minimum(1, tt / .25) * np.minimum(1, (L - tt) / .35) * (.75 + .25 * np.sin(2 * np.pi * .9 * tt))
+        elif e["tipo"] == "eco":  # (2026-12-12) murciélago: chillidos cortos que bajan de tono (ecolocalización hecha audible) + su eco más suave
+            for kk in np.arange(st, st + e.get("d", 2), .55):
+                for dl, a in ((0, .22), (.18, .08)):
+                    m = (t >= kk + dl) & (t < kk + dl + .06); tt = t[m] - kk - dl; f = 5200 - 30000 * tt; ph = 2 * np.pi * np.cumsum(f) / sr
+                    sig[m] += a * np.sin(ph) * np.sin(np.pi * tt / .06)
+        elif e["tipo"] == "banda":  # (2026-12-12) banda transportadora: rumor grave + tac-tac de los rodillos
+            L = e.get("d", 2); m = (t >= st) & (t < st + L); tt = t[m] - st; n = rng.standard_normal(m.sum()); y = np.zeros_like(n); acc = 0
+            for j in range(len(n)): acc += .03 * (n[j] - acc); y[j] = acc
+            sig[m] += (1.4 * y + .05 * np.sin(2 * np.pi * 60 * tt)) * np.minimum(1, tt / .2) * np.minimum(1, (L - tt) / .3)
+            for kk in np.arange(st, st + L, .16):
+                m2 = (t >= kk) & (t < kk + .025); sig[m2] += .12 * rng.standard_normal(m2.sum()) * np.exp(-(t[m2] - kk) * 220)
         elif e["tipo"] == "teclas":
             for kk in np.arange(st, st + e.get("d", 1), .11):
                 m = (t >= kk) & (t < kk + .03); sig[m] += .35 * rng.standard_normal(m.sum()) * np.exp(-(t[m] - kk) * 200)

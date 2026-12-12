@@ -1,0 +1,458 @@
+{
+ "formato": "v2",
+ "tipo": "promo",
+ "paleta": "menta",
+ "marca": true,
+ "resaltar": [
+  "aeropuerto",
+  "desodorante",
+  "lavanda",
+  "aluminio",
+  "olor",
+  "poquito",
+  "citronela",
+  "recibir"
+ ],
+ "scenes": [
+  {
+   "id": "v1",
+   "plantilla": "aeropuerto",
+   "text": "Pararon a mi novio en el aeropuerto por culpa de mi desodorante.",
+   "p": {
+    "modo": "rayos",
+    "alerta": 0.42,
+    "persona": {
+     "tono": 1,
+     "peinado": "corto",
+     "barba": true,
+     "ropa": "#e2725b",
+     "pelo": "#2a1a10"
+    },
+    "accion": "sorpresa",
+    "sticker": "🚨 ¿QUÉ ES ESO?",
+    "stickerY": 1600
+   }
+  },
+  {
+   "id": "v2",
+   "plantilla": "quiz",
+   "text": "¿Qué crees que vio el guardia en los rayos equis? Responde antes de que salga.",
+   "p": {
+    "pregunta": "¿Qué había en el <b>frasco</b>?",
+    "opciones": [
+     "Mermelada",
+     "Desodorante natural",
+     "Perfume"
+    ],
+    "correcta": 1,
+    "heroe": "frasco",
+    "aroma": "lavanda",
+    "expr": "sorpresa"
+   }
+  },
+  {
+   "id": "v3",
+   "plantilla": "aeropuerto",
+   "text": "Abrió la maleta, sacó el frasco, lo destapó y dijo: esto huele a lavanda.",
+   "p": {
+    "modo": "revision",
+    "aroma": "lavanda",
+    "pantalla": "DESODORANTE NATURAL · SIN ALUMINIO",
+    "guardia": {
+     "tono": 3,
+     "peinado": "moño",
+     "ropa": "#1f2d4a",
+     "pelo": "#1a120c",
+     "gafas": true
+    },
+    "sticker": "HUELE A LAVANDA 💜",
+    "stickerY": 1640
+   }
+  },
+  {
+   "id": "v4",
+   "plantilla": "versus",
+   "text": "Es que no es un antitranspirante con aluminio. Este no tapa el sudor: cuida el olor.",
+   "p": {
+    "a": "aerosol",
+    "b": "frasco",
+    "etA": "Tapa el sudor",
+    "etB": "Sin aluminio ✅",
+    "aromaB": "lavanda"
+   }
+  },
+  {
+   "id": "v5",
+   "plantilla": "persona",
+   "text": "Mi novio se lo pone después del baño, con la axila bien seca, y un poquito alcanza.",
+   "p": {
+    "escenario": "baño",
+    "accion": "mostrar",
+    "persona": {
+     "tono": 1,
+     "peinado": "corto",
+     "barba": true,
+     "ropa": "#2f6fdf",
+     "pelo": "#2a1a10"
+    },
+    "frasco": true,
+    "aroma": "citronela",
+    "sticker": "✈️ LISTO PA'L VIAJE",
+    "stickerY": 1640
+   }
+  },
+  {
+   "id": "v6",
+   "plantilla": "ingredientes",
+   "text": "Hay de lavanda con manzanilla, y de citronela con árbol de té, en frasco de vidrio.",
+   "p": {
+    "aroma": "lavanda",
+    "chips": [
+     "💜 Lavanda",
+     "🌿 Citronela"
+    ]
+   }
+  },
+  {
+   "id": "v7",
+   "plantilla": "aeropuerto",
+   "text": "Y no tienes que viajar: envíos a toda Colombia y pagas al recibir.",
+   "p": {
+    "modo": "llegadas",
+    "aroma": "lavanda",
+    "lugar": "TU CIUDAD",
+    "llega": 0.42,
+    "sticker": "PAGAS AL RECIBIR 📦",
+    "stickerY": 1660
+   }
+  },
+  {
+   "id": "v8",
+   "plantilla": "comentario",
+   "text": "Comenta lavanda o citronela, y etiqueta a quien se lo llevaría de viaje.",
+   "p": {
+    "heroe": "frasco",
+    "aroma": "lavanda",
+    "palabra": "LAVANDA",
+    "encima": "¿LAVANDA o CITRONELA?"
+   }
+  }
+ ],
+ "durations": [
+  2.96,
+  2.971,
+  3.932,
+  3.316,
+  3.413,
+  3.62,
+  4.009,
+  4.452
+ ],
+ "words": [
+  [
+   {
+    "s": 0.0,
+    "e": 0.42
+   },
+   {
+    "s": 0.42,
+    "e": 0.48
+   },
+   {
+    "s": 0.48,
+    "e": 0.58
+   },
+   {
+    "s": 0.58,
+    "e": 0.9
+   },
+   {
+    "s": 0.9,
+    "e": 1.04
+   },
+   {
+    "s": 1.04,
+    "e": 1.14
+   },
+   {
+    "s": 1.14,
+    "e": 1.56
+   },
+   {
+    "s": 1.56,
+    "e": 1.82
+   },
+   {
+    "s": 1.82,
+    "e": 2.06
+   },
+   {
+    "s": 2.06,
+    "e": 2.24
+   },
+   {
+    "s": 2.24,
+    "e": 2.3
+   },
+   {
+    "s": 2.3,
+    "e": 2.84
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.18
+   },
+   {
+    "s": 0.18,
+    "e": 0.38
+   },
+   {
+    "s": 0.38,
+    "e": 0.46
+   },
+   {
+    "s": 0.46,
+    "e": 0.6
+   },
+   {
+    "s": 0.6,
+    "e": 0.66
+   },
+   {
+    "s": 0.66,
+    "e": 0.98
+   },
+   {
+    "s": 0.98,
+    "e": 1.0
+   },
+   {
+    "s": 1.0,
+    "e": 1.08
+   },
+   {
+    "s": 1.08,
+    "e": 1.3
+   },
+   {
+    "s": 1.3,
+    "e": 1.48
+   },
+   {
+    "s": 1.86,
+    "e": 2.22
+   },
+   {
+    "s": 2.22,
+    "e": 2.4
+   },
+   {
+    "s": 2.4,
+    "e": 2.54
+   },
+   {
+    "s": 2.54,
+    "e": 2.6
+   },
+   {
+    "s": 2.6,
+    "e": 2.88
+   }
+  ],
+  null,
+  [
+   {
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "s": 0.2,
+    "e": 0.26
+   },
+   {
+    "s": 0.26,
+    "e": 0.38
+   },
+   {
+    "s": 0.38,
+    "e": 0.46
+   },
+   {
+    "s": 0.46,
+    "e": 0.54
+   },
+   {
+    "s": 0.54,
+    "e": 1.12
+   },
+   {
+    "s": 1.12,
+    "e": 1.24
+   },
+   {
+    "s": 1.24,
+    "e": 1.66
+   },
+   {
+    "s": 1.78,
+    "e": 2.0
+   },
+   {
+    "s": 2.0,
+    "e": 2.14
+   },
+   {
+    "s": 2.14,
+    "e": 2.26
+   },
+   {
+    "s": 2.26,
+    "e": 2.4
+   },
+   {
+    "s": 2.4,
+    "e": 2.66
+   },
+   {
+    "s": 2.82,
+    "e": 2.96
+   },
+   {
+    "s": 2.96,
+    "e": 3.04
+   },
+   {
+    "s": 3.04,
+    "e": 3.2
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.18
+   },
+   {
+    "s": 0.18,
+    "e": 0.44
+   },
+   {
+    "s": 0.44,
+    "e": 0.52
+   },
+   {
+    "s": 0.52,
+    "e": 0.58
+   },
+   {
+    "s": 0.58,
+    "e": 0.76
+   },
+   {
+    "s": 0.76,
+    "e": 0.96
+   },
+   {
+    "s": 0.96,
+    "e": 1.14
+   },
+   {
+    "s": 1.14,
+    "e": 1.4
+   },
+   {
+    "s": 1.54,
+    "e": 1.6
+   },
+   {
+    "s": 1.6,
+    "e": 1.72
+   },
+   {
+    "s": 1.72,
+    "e": 1.92
+   },
+   {
+    "s": 1.92,
+    "e": 2.06
+   },
+   {
+    "s": 2.06,
+    "e": 2.4
+   },
+   {
+    "s": 2.4,
+    "e": 2.58
+   },
+   {
+    "s": 2.58,
+    "e": 2.66
+   },
+   {
+    "s": 2.66,
+    "e": 2.84
+   },
+   {
+    "s": 2.84,
+    "e": 3.3
+   }
+  ],
+  null,
+  [
+   {
+    "s": 0.0,
+    "e": 0.18
+   },
+   {
+    "s": 0.18,
+    "e": 0.26
+   },
+   {
+    "s": 0.26,
+    "e": 0.4
+   },
+   {
+    "s": 0.4,
+    "e": 0.52
+   },
+   {
+    "s": 0.52,
+    "e": 0.9
+   },
+   {
+    "s": 1.12,
+    "e": 1.3
+   },
+   {
+    "s": 1.3,
+    "e": 1.4
+   },
+   {
+    "s": 1.4,
+    "e": 1.5
+   },
+   {
+    "s": 1.5,
+    "e": 1.82
+   },
+   {
+    "s": 1.82,
+    "e": 1.92
+   },
+   {
+    "s": 1.92,
+    "e": 2.16
+   },
+   {
+    "s": 2.16,
+    "e": 2.24
+   },
+   {
+    "s": 2.24,
+    "e": 2.54
+   }
+  ],
+  null
+ ]
+}
