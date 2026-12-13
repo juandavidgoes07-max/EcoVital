@@ -1,0 +1,622 @@
+{
+ "formato": "v2",
+ "tipo": "tip",
+ "paleta": "menta",
+ "marca": false,
+ "pasos": 3,
+ "resaltar": [
+  "arena",
+  "macho",
+  "hembra",
+  "caliente",
+  "cien",
+  "luna",
+  "playa",
+  "nacieron"
+ ],
+ "scenes": [
+  {
+   "id": "t1",
+   "plantilla": "gancho",
+   "text": "La temperatura de la arena decide si una tortuga marina nace macho o hembra.",
+   "p": {
+    "heroe": "tortugaSola",
+    "titulo": "La <b>arena</b> decide<br>si es macho o hembra",
+    "escalaTortuga": 1.1,
+    "giroHeroe": 0
+   }
+  },
+  {
+   "id": "t2",
+   "plantilla": "quiz",
+   "text": "Adivina: si la arena está más caliente, ¿nacen más machos o más hembras?",
+   "p": {
+    "pregunta": "¿Arena <b>caliente</b>?",
+    "opciones": [
+     "Más machos",
+     "Más hembras",
+     "Da igual"
+    ],
+    "correcta": 1,
+    "heroe": "tortuguita",
+    "alzar": 0.9,
+    "escalaTortuga": 0.9
+   }
+  },
+  {
+   "id": "t3",
+   "plantilla": "dato",
+   "paso": 1,
+   "text": "Más hembras. Con la arena fría nacen más machos, y con la arena caliente, más hembras.",
+   "p": {
+    "objeto": "nidoCorte",
+    "giro": 0,
+    "y": 1.5,
+    "escala": 0.9,
+    "sube": 1.2,
+    "durSube": 1.8
+   }
+  },
+  {
+   "id": "t4",
+   "plantilla": "versus",
+   "paso": 1,
+   "text": "Por eso, con el calor de estos años, hay playas donde casi todas nacen hembras.",
+   "p": {
+    "a": "huevosFrio",
+    "b": "huevosCaliente",
+    "etA": "Más machos",
+    "etB": "Más hembras",
+    "yA": 1.0,
+    "yB": 1.0
+   }
+  },
+  {
+   "id": "t5",
+   "plantilla": "contador",
+   "paso": 2,
+   "text": "Dato dos: cada hembra pone hasta cien huevos, y se quedan unos sesenta días en la arena.",
+   "p": {
+    "numero": "100",
+    "palabra": "HUEVOS",
+    "size": 2.0
+   }
+  },
+  {
+   "id": "t6",
+   "plantilla": "dato",
+   "paso": 2,
+   "text": "Al nacer, buscan el mar bajando por la playa y siguiendo el reflejo de la luna en el agua.",
+   "p": {
+    "objeto": "tortuguitas",
+    "giro": 0,
+    "y": -0.6,
+    "escala": 1.15,
+    "sale": 0.3
+   }
+  },
+  {
+   "id": "t7",
+   "plantilla": "dato",
+   "paso": 3,
+   "text": "Y el tres, el más loco: años después, las hembras vuelven a poner huevos en la misma playa donde nacieron.",
+   "p": {
+    "objeto": "tortugaPlaya",
+    "giro": 0,
+    "y": -0.6,
+    "escala": 1.0,
+    "pone": 2.4
+   }
+  },
+  {
+   "id": "t8",
+   "plantilla": "persona",
+   "paso": 3,
+   "text": "Pasan años nadando en el mar, y aun así saben volver a su playa.",
+   "p": {
+    "escenario": "gimnasio",
+    "accion": "sorpresa",
+    "persona": {
+     "tono": 3,
+     "peinado": "moño",
+     "barba": false,
+     "ropa": "#2a6f97",
+     "pelo": "#1a120c"
+    },
+    "objeto": "tortugaSola",
+    "objetoPos": [
+     -1.5,
+     2.2,
+     -1.0
+    ],
+    "objetoEscala": 0.45,
+    "sticker": "¡A SU MISMA PLAYA! 🐢",
+    "stickerY": 1640
+   }
+  },
+  {
+   "id": "t9",
+   "plantilla": "comentario",
+   "text": "¿Tú sabías que la arena decidía si era macho o hembra? Déjame un no sabía.",
+   "p": {
+    "heroe": "tortugaSola",
+    "giroHeroe": 0,
+    "escalaHeroe": 0.85,
+    "palabra": "NO SABÍA"
+   }
+  }
+ ],
+ "durations": [
+  3.248,
+  3.454,
+  4.507,
+  3.631,
+  4.123,
+  4.138,
+  4.652,
+  3.025,
+  3.218
+ ],
+ "words": [
+  [
+   {
+    "s": 0.0,
+    "e": 0.16
+   },
+   {
+    "s": 0.16,
+    "e": 0.5
+   },
+   {
+    "s": 0.5,
+    "e": 0.74
+   },
+   {
+    "s": 0.74,
+    "e": 0.76
+   },
+   {
+    "s": 0.76,
+    "e": 0.96
+   },
+   {
+    "s": 0.96,
+    "e": 1.36
+   },
+   {
+    "s": 1.36,
+    "e": 1.5
+   },
+   {
+    "s": 1.5,
+    "e": 1.62
+   },
+   {
+    "s": 1.62,
+    "e": 1.92
+   },
+   {
+    "s": 1.92,
+    "e": 2.22
+   },
+   {
+    "s": 2.22,
+    "e": 2.46
+   },
+   {
+    "s": 2.46,
+    "e": 2.82
+   },
+   {
+    "s": 2.82,
+    "e": 2.92
+   },
+   {
+    "s": 2.92,
+    "e": 3.16
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.46
+   },
+   {
+    "s": 0.74,
+    "e": 0.86
+   },
+   {
+    "s": 0.86,
+    "e": 0.96
+   },
+   {
+    "s": 0.96,
+    "e": 1.08
+   },
+   {
+    "s": 1.08,
+    "e": 1.24
+   },
+   {
+    "s": 1.24,
+    "e": 1.4
+   },
+   {
+    "s": 1.4,
+    "e": 1.78
+   },
+   {
+    "s": 1.98,
+    "e": 2.3
+   },
+   {
+    "s": 2.3,
+    "e": 2.42
+   },
+   {
+    "s": 2.42,
+    "e": 2.78
+   },
+   {
+    "s": 2.78,
+    "e": 2.9
+   },
+   {
+    "s": 2.9,
+    "e": 3.02
+   },
+   {
+    "s": 3.02,
+    "e": 3.28
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.32
+   },
+   {
+    "s": 0.32,
+    "e": 0.66
+   },
+   {
+    "s": 0.92,
+    "e": 1.18
+   },
+   {
+    "s": 1.18,
+    "e": 1.28
+   },
+   {
+    "s": 1.28,
+    "e": 1.44
+   },
+   {
+    "s": 1.44,
+    "e": 1.82
+   },
+   {
+    "s": 1.82,
+    "e": 2.2
+   },
+   {
+    "s": 2.2,
+    "e": 2.34
+   },
+   {
+    "s": 2.34,
+    "e": 2.8
+   },
+   {
+    "s": 2.8,
+    "e": 2.92
+   },
+   {
+    "s": 2.92,
+    "e": 3.06
+   },
+   {
+    "s": 3.06,
+    "e": 3.16
+   },
+   {
+    "s": 3.16,
+    "e": 3.28
+   },
+   {
+    "s": 3.28,
+    "e": 3.72
+   },
+   {
+    "s": 3.72,
+    "e": 4.06
+   },
+   {
+    "s": 4.06,
+    "e": 4.38
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.18
+   },
+   {
+    "s": 0.18,
+    "e": 0.38
+   },
+   {
+    "s": 0.74,
+    "e": 0.88
+   },
+   {
+    "s": 0.88,
+    "e": 0.96
+   },
+   {
+    "s": 0.96,
+    "e": 1.14
+   },
+   {
+    "s": 1.14,
+    "e": 1.24
+   },
+   {
+    "s": 1.24,
+    "e": 1.36
+   },
+   {
+    "s": 1.36,
+    "e": 1.64
+   },
+   {
+    "s": 1.8,
+    "e": 1.92
+   },
+   {
+    "s": 1.92,
+    "e": 2.24
+   },
+   {
+    "s": 2.24,
+    "e": 2.34
+   },
+   {
+    "s": 2.34,
+    "e": 2.54
+   },
+   {
+    "s": 2.54,
+    "e": 2.78
+   },
+   {
+    "s": 2.78,
+    "e": 3.16
+   },
+   {
+    "s": 3.16,
+    "e": 3.4
+   }
+  ],
+  null,
+  [
+   {
+    "s": 0.0,
+    "e": 0.22
+   },
+   {
+    "s": 0.22,
+    "e": 0.56
+   },
+   {
+    "s": 0.78,
+    "e": 1.04
+   },
+   {
+    "s": 1.04,
+    "e": 1.18
+   },
+   {
+    "s": 1.18,
+    "e": 1.32
+   },
+   {
+    "s": 1.32,
+    "e": 1.74
+   },
+   {
+    "s": 1.74,
+    "e": 1.86
+   },
+   {
+    "s": 1.86,
+    "e": 1.96
+   },
+   {
+    "s": 1.96,
+    "e": 2.32
+   },
+   {
+    "s": 2.32,
+    "e": 2.44
+   },
+   {
+    "s": 2.44,
+    "e": 2.78
+   },
+   {
+    "s": 2.78,
+    "e": 2.84
+   },
+   {
+    "s": 2.84,
+    "e": 3.18
+   },
+   {
+    "s": 3.18,
+    "e": 3.24
+   },
+   {
+    "s": 3.24,
+    "e": 3.34
+   },
+   {
+    "s": 3.34,
+    "e": 3.58
+   },
+   {
+    "s": 3.58,
+    "e": 3.74
+   },
+   {
+    "s": 3.74,
+    "e": 3.84
+   },
+   {
+    "s": 3.84,
+    "e": 3.98
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.18
+   },
+   {
+    "s": 0.18,
+    "e": 0.28
+   },
+   {
+    "s": 0.28,
+    "e": 0.46
+   },
+   {
+    "s": 0.72,
+    "e": 0.78
+   },
+   {
+    "s": 0.78,
+    "e": 0.92
+   },
+   {
+    "s": 0.92,
+    "e": 1.2
+   },
+   {
+    "s": 1.34,
+    "e": 1.52
+   },
+   {
+    "s": 1.52,
+    "e": 1.86
+   },
+   {
+    "s": 2.18,
+    "e": 2.24
+   },
+   {
+    "s": 2.24,
+    "e": 2.52
+   },
+   {
+    "s": 2.52,
+    "e": 2.78
+   },
+   {
+    "s": 2.78,
+    "e": 2.8
+   },
+   {
+    "s": 2.8,
+    "e": 3.0
+   },
+   {
+    "s": 3.0,
+    "e": 3.34
+   },
+   {
+    "s": 3.34,
+    "e": 3.46
+   },
+   {
+    "s": 3.46,
+    "e": 3.54
+   },
+   {
+    "s": 3.54,
+    "e": 3.7
+   },
+   {
+    "s": 3.7,
+    "e": 4.06
+   },
+   {
+    "s": 4.06,
+    "e": 4.16
+   },
+   {
+    "s": 4.16,
+    "e": 4.54
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.34
+   },
+   {
+    "s": 0.34,
+    "e": 0.5
+   },
+   {
+    "s": 0.5,
+    "e": 0.88
+   },
+   {
+    "s": 0.88,
+    "e": 0.96
+   },
+   {
+    "s": 0.96,
+    "e": 1.06
+   },
+   {
+    "s": 1.06,
+    "e": 1.26
+   },
+   {
+    "s": 1.26,
+    "e": 1.54
+   },
+   {
+    "s": 1.54,
+    "e": 1.66
+   },
+   {
+    "s": 1.66,
+    "e": 1.92
+   },
+   {
+    "s": 1.92,
+    "e": 2.22
+   },
+   {
+    "s": 2.22,
+    "e": 2.44
+   },
+   {
+    "s": 2.44,
+    "e": 2.56
+   },
+   {
+    "s": 2.56,
+    "e": 2.66
+   },
+   {
+    "s": 2.66,
+    "e": 2.92
+   }
+  ],
+  null
+ ]
+}

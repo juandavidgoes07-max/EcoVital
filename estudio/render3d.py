@@ -249,6 +249,24 @@ def efectos(ev, dur, sr=44100):
             sig[m] += (1.4 * y + .05 * np.sin(2 * np.pi * 60 * tt)) * np.minimum(1, tt / .2) * np.minimum(1, (L - tt) / .3)
             for kk in np.arange(st, st + L, .16):
                 m2 = (t >= kk) & (t < kk + .025); sig[m2] += .12 * rng.standard_normal(m2.sum()) * np.exp(-(t[m2] - kk) * 220)
+        elif e["tipo"] == "moneda":  # (2026-12-13) videojuego: moneda de 8 bits (dos notas cuadradas rápidas: si5 → mi6)
+            for kk, f, L in ((0, 988, .07), (.07, 1319, .28)):
+                m = (t >= st + kk) & (t < st + kk + L); tt = t[m] - st - kk; sig[m] += .09 * np.sign(np.sin(2 * np.pi * f * tt)) * np.exp(-tt * 9)
+        elif e["tipo"] == "salto":  # (2026-12-13) salto de videojuego: barrido cuadrado que sube
+            L = .28; m = (t >= st) & (t < st + L); tt = t[m] - st; f = 300 + 1500 * tt / L; sig[m] += .07 * np.sign(np.sin(2 * np.pi * np.cumsum(f) / sr)) * (1 - tt / L)
+        elif e["tipo"] == "powerup":  # (2026-12-13) power-up: arpegio ascendente de 8 bits
+            for j, f in enumerate((523, 659, 784, 1047, 1319, 1568)):
+                kk = st + j * .06; m = (t >= kk) & (t < kk + .07); tt = t[m] - kk; sig[m] += .07 * np.sign(np.sin(2 * np.pi * f * tt)) * (1 - tt / .07)
+        elif e["tipo"] == "nivel":  # (2026-12-13) nivel completado: fanfarria de 8 bits (do-mi-sol-do' + acorde final)
+            for kk, fs, L in ((0, (523,), .12), (.13, (659,), .12), (.26, (784,), .12), (.39, (1047, 784, 659), .6)):
+                m = (t >= st + kk) & (t < st + kk + L); tt = t[m] - st - kk
+                for f in fs: sig[m] += .06 * np.sign(np.sin(2 * np.pi * f * tt)) * np.exp(-tt * 3)
+        elif e["tipo"] == "olfateo":  # (2026-12-13) armadillo olfateando: soplos cortos de aire por la nariz
+            L = e.get("d", 1.2); kk = st
+            while kk < st + L:
+                m = (t >= kk) & (t < kk + .07); tt = t[m] - kk; n = rng.standard_normal(m.sum()); y = np.zeros_like(n); acc = 0
+                for j in range(len(n)): acc += .25 * (n[j] - acc); y[j] = n[j] - acc
+                sig[m] += .18 * y * np.sin(np.pi * tt / .07); kk += .13 + (.25 if rng.random() < .3 else 0)
         elif e["tipo"] == "teclas":
             for kk in np.arange(st, st + e.get("d", 1), .11):
                 m = (t >= kk) & (t < kk + .03); sig[m] += .35 * rng.standard_normal(m.sum()) * np.exp(-(t[m] - kk) * 200)
