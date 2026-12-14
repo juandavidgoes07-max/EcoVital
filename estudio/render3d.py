@@ -193,6 +193,24 @@ def efectos(ev, dur, sr=44100):
             for kk, a in ((0, 1.0), (.2, .7)):
                 m = (t >= st + kk) & (t < st + kk + .16); tt = t[m] - st - kk
                 sig[m] += .55 * a * np.exp(-tt * 28) * np.sin(2 * np.pi * (48 + 30 * np.exp(-tt * 40)) * tt)
+        elif e["tipo"] == "suspenso":  # (2026-12-14) concurso: zumbido grave que crece + latidos de tambor (antes de revelar)
+            L = e.get("d", 2.0); m = (t >= st) & (t < st + L); tt = t[m] - st; env = np.minimum(1, tt / .4) * (0.35 + .65 * tt / L) * np.minimum(1, (st + L - t[m]) / .08)
+            sig[m] += .09 * env * (np.sin(2 * np.pi * 55 * tt) + .6 * np.sin(2 * np.pi * 82.4 * tt + np.sin(2 * np.pi * 3 * tt)) + .35 * np.sin(2 * np.pi * 110 * tt) * np.sin(2 * np.pi * 5 * tt))
+            kk = st + .2; per = .5
+            while kk < st + L - .05:
+                m2 = (t >= kk) & (t < kk + .18); tt2 = t[m2] - kk; sig[m2] += .35 * np.exp(-tt2 * 22) * np.sin(2 * np.pi * (70 + 60 * np.exp(-tt2 * 30)) * tt2); kk += per; per = max(.22, per * .9)
+        elif e["tipo"] == "correcto":  # (2026-12-14) concurso: respuesta correcta (acorde brillante sol-si-re-sol con brillo)
+            for j, f in enumerate((784, 988, 1175, 1568)):
+                kk = st + j * .05; m = (t >= kk) & (t < kk + 1.2); tt = t[m] - kk; sig[m] += .07 * np.exp(-tt * 2.6) * (np.sin(2 * np.pi * f * tt) + .3 * np.sin(2 * np.pi * 2 * f * tt))
+        elif e["tipo"] == "aplausos":  # (2026-12-14) público: aplausos (muchos golpes de ruido cortos al azar) que se apagan
+            L = e.get("d", 2.0); n_ = int(L * 70)
+            for j in range(n_):
+                kk = st + rng.random() * L; m = (t >= kk) & (t < kk + .025); tt = t[m] - kk; amp = .05 * (1 - (kk - st) / L * .7) * min(1, (kk - st) / .15 + .3)
+                sig[m] += amp * rng.standard_normal(m.sum()) * np.exp(-tt * 160)
+        elif e["tipo"] == "obturador":  # (2026-12-14) documental: obturador de cámara (clic-clac) + bip de grabación
+            for kk, a in ((st, .5), (st + .07, .35)):
+                m = (t >= kk) & (t < kk + .03); tt = t[m] - kk; sig[m] += a * rng.standard_normal(m.sum()) * np.exp(-tt * 180)
+            m = (t >= st + .15) & (t < st + .27); tt = t[m] - st - .15; sig[m] += .05 * np.sin(2 * np.pi * 1800 * tt)
         elif e["tipo"] == "grillos":  # (2026-12-07) noche: grillos (chirridos de ~4,5 kHz en ráfagas) para escenas nocturnas
             L = e.get("d", 3.0); kk = st
             while kk < st + L:
