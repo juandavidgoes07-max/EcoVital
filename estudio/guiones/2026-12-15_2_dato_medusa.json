@@ -1,0 +1,570 @@
+{
+ "formato": "v2",
+ "tipo": "tip",
+ "paleta": "menta",
+ "marca": false,
+ "resaltar": [
+  "cerebro",
+  "corazon",
+  "sangre",
+  "agua",
+  "nervios",
+  "musculos",
+  "quinientos",
+  "joven"
+ ],
+ "scenes": [
+  {
+   "id": "m1",
+   "plantilla": "gancho",
+   "text": "Este animal no tiene cerebro, ni corazón, ni sangre. Y aun así nada por el mar.",
+   "p": {
+    "heroe": "medusa",
+    "escalaHeroe": 1.25,
+    "giroHeroe": 0,
+    "titulo": "Sin <b>cerebro</b>"
+   }
+  },
+  {
+   "id": "m2",
+   "plantilla": "quiz",
+   "text": "Adivina: ¿de qué está hecho casi todo su cuerpo?",
+   "p": {
+    "pregunta": "¿De qué está hecho<br>casi todo su <b>cuerpo</b>?",
+    "opciones": [
+     "Gelatina",
+     "Agua",
+     "Músculo"
+    ],
+    "correcta": 1,
+    "heroe": "medusa",
+    "fondo": false,
+    "alzar": 1.2,
+    "escalaMedusa": 0.8,
+    "giroHeroe": 0
+   }
+  },
+  {
+   "id": "m3",
+   "plantilla": "contador",
+   "text": "De agua: cerca del noventa y cinco por ciento de su cuerpo es agua.",
+   "p": {
+    "numero": "95%",
+    "palabra": "AGUA",
+    "size": 1.6
+   }
+  },
+  {
+   "id": "m4",
+   "plantilla": "dato",
+   "text": "En vez de cerebro tiene una red de nervios, que le sirve para sentir la luz.",
+   "p": {
+    "objeto": "medusaNervios",
+    "enciende": 0.5,
+    "etiqueta": "Red de nervios ⚡",
+    "chips": [
+     "Sin cerebro",
+     "Siente la luz"
+    ],
+    "giro": 0
+   }
+  },
+  {
+   "id": "m5",
+   "plantilla": "dato",
+   "text": "Nada abriendo y cerrando su campana: fue de los primeros animales en nadar con músculos.",
+   "p": {
+    "objeto": "medusaNada",
+    "etiqueta": "La campana 💓",
+    "chips": [
+     "Abre y cierra"
+    ],
+    "giro": 0
+   }
+  },
+  {
+   "id": "m6",
+   "plantilla": "contador",
+   "text": "Y existen desde hace más de quinientos millones de años, mucho antes que los dinosaurios.",
+   "p": {
+    "numero": "+500",
+    "palabra": "MILLONES",
+    "size": 1.6
+   }
+  },
+  {
+   "id": "m7",
+   "plantilla": "persona",
+   "text": "Pero la más loca es una medusa diminuta, que puede volver a ser joven.",
+   "p": {
+    "escenario": "bus",
+    "accion": "sorpresa",
+    "persona": {
+     "tono": 3,
+     "peinado": "rizos",
+     "barba": false,
+     "ropa": "#2a6f97",
+     "pelo": "#1a1410"
+    },
+    "objeto": "medusa",
+    "fondo": false,
+    "objetoPos": [
+     -1.6,
+     1.7,
+     -0.8
+    ],
+    "objetoEscala": 0.5,
+    "sticker": "¿VUELVE A SER JOVEN? 😳",
+    "stickerY": 1450
+   }
+  },
+  {
+   "id": "m8",
+   "plantilla": "dato",
+   "text": "Cuando está herida o vieja, se transforma otra vez en pólipo, y vuelve a empezar.",
+   "p": {
+    "objeto": "medusaInmortal",
+    "vuelve": 0.6,
+    "etiqueta": "Medusa inmortal ♾️",
+    "chips": [
+     "Mide 4,5 mm"
+    ],
+    "giro": 0
+   }
+  },
+  {
+   "id": "m9",
+   "plantilla": "comentario",
+   "text": "Sin cerebro, sin corazón, y sin sangre. Déjame un no sabía aquí abajo.",
+   "p": {
+    "heroe": "medusa",
+    "fondo": false,
+    "escalaHeroe": 0.8,
+    "giroHeroe": 0,
+    "palabra": "NO SABÍA",
+    "encima": "¿SIN CEREBRO?"
+   }
+  }
+ ],
+ "durations": [
+  3.717,
+  2.667,
+  3.525,
+  2.972,
+  4.079,
+  3.771,
+  3.352,
+  4.864,
+  4.13
+ ],
+ "words": [
+  [
+   {
+    "s": 0.0,
+    "e": 0.26
+   },
+   {
+    "s": 0.26,
+    "e": 0.52
+   },
+   {
+    "s": 0.52,
+    "e": 0.7
+   },
+   {
+    "s": 0.7,
+    "e": 0.86
+   },
+   {
+    "s": 0.86,
+    "e": 1.32
+   },
+   {
+    "s": 1.4,
+    "e": 1.46
+   },
+   {
+    "s": 1.46,
+    "e": 1.76
+   },
+   {
+    "s": 2.06,
+    "e": 2.12
+   },
+   {
+    "s": 2.12,
+    "e": 2.4
+   },
+   {
+    "s": 2.68,
+    "e": 2.74
+   },
+   {
+    "s": 2.74,
+    "e": 2.82
+   },
+   {
+    "s": 2.82,
+    "e": 3.04
+   },
+   {
+    "s": 3.04,
+    "e": 3.18
+   },
+   {
+    "s": 3.18,
+    "e": 3.38
+   },
+   {
+    "s": 3.38,
+    "e": 3.48
+   },
+   {
+    "s": 3.48,
+    "e": 3.6
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.62
+   },
+   {
+    "s": 0.62,
+    "e": 0.84
+   },
+   {
+    "s": 0.84,
+    "e": 0.92
+   },
+   {
+    "s": 0.92,
+    "e": 1.06
+   },
+   {
+    "s": 1.06,
+    "e": 1.26
+   },
+   {
+    "s": 1.26,
+    "e": 1.44
+   },
+   {
+    "s": 1.44,
+    "e": 1.66
+   },
+   {
+    "s": 1.66,
+    "e": 1.78
+   },
+   {
+    "s": 1.78,
+    "e": 2.04
+   }
+  ],
+  null,
+  [
+   {
+    "s": 0.0,
+    "e": 0.22
+   },
+   {
+    "s": 0.22,
+    "e": 0.34
+   },
+   {
+    "s": 0.34,
+    "e": 0.42
+   },
+   {
+    "s": 0.42,
+    "e": 0.76
+   },
+   {
+    "s": 0.76,
+    "e": 0.94
+   },
+   {
+    "s": 0.94,
+    "e": 1.08
+   },
+   {
+    "s": 1.08,
+    "e": 1.22
+   },
+   {
+    "s": 1.22,
+    "e": 1.28
+   },
+   {
+    "s": 1.28,
+    "e": 1.62
+   },
+   {
+    "s": 1.78,
+    "e": 1.92
+   },
+   {
+    "s": 1.92,
+    "e": 2.04
+   },
+   {
+    "s": 2.04,
+    "e": 2.2
+   },
+   {
+    "s": 2.2,
+    "e": 2.32
+   },
+   {
+    "s": 2.32,
+    "e": 2.52
+   },
+   {
+    "s": 2.52,
+    "e": 2.66
+   },
+   {
+    "s": 2.66,
+    "e": 2.78
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.28
+   },
+   {
+    "s": 0.28,
+    "e": 0.64
+   },
+   {
+    "s": 0.64,
+    "e": 0.72
+   },
+   {
+    "s": 0.72,
+    "e": 0.98
+   },
+   {
+    "s": 0.98,
+    "e": 1.14
+   },
+   {
+    "s": 1.14,
+    "e": 1.52
+   },
+   {
+    "s": 1.52,
+    "e": 1.98
+   },
+   {
+    "s": 1.98,
+    "e": 2.08
+   },
+   {
+    "s": 2.08,
+    "e": 2.18
+   },
+   {
+    "s": 2.18,
+    "e": 2.54
+   },
+   {
+    "s": 2.54,
+    "e": 2.84
+   },
+   {
+    "s": 2.84,
+    "e": 3.12
+   },
+   {
+    "s": 3.12,
+    "e": 3.38
+   },
+   {
+    "s": 3.38,
+    "e": 3.5
+   },
+   {
+    "s": 3.5,
+    "e": 3.88
+   }
+  ],
+  null,
+  [
+   {
+    "s": 0.0,
+    "e": 0.26
+   },
+   {
+    "s": 0.26,
+    "e": 0.42
+   },
+   {
+    "s": 0.42,
+    "e": 0.58
+   },
+   {
+    "s": 0.58,
+    "e": 0.8
+   },
+   {
+    "s": 0.8,
+    "e": 1.06
+   },
+   {
+    "s": 1.06,
+    "e": 1.18
+   },
+   {
+    "s": 1.18,
+    "e": 1.52
+   },
+   {
+    "s": 1.52,
+    "e": 1.96
+   },
+   {
+    "s": 2.18,
+    "e": 2.36
+   },
+   {
+    "s": 2.36,
+    "e": 2.54
+   },
+   {
+    "s": 2.54,
+    "e": 2.74
+   },
+   {
+    "s": 2.74,
+    "e": 2.86
+   },
+   {
+    "s": 2.86,
+    "e": 2.94
+   },
+   {
+    "s": 2.94,
+    "e": 3.24
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.24
+   },
+   {
+    "s": 0.24,
+    "e": 0.5
+   },
+   {
+    "s": 0.5,
+    "e": 0.82
+   },
+   {
+    "s": 0.82,
+    "e": 0.92
+   },
+   {
+    "s": 0.92,
+    "e": 1.26
+   },
+   {
+    "s": 1.54,
+    "e": 1.6
+   },
+   {
+    "s": 1.6,
+    "e": 2.04
+   },
+   {
+    "s": 2.04,
+    "e": 2.14
+   },
+   {
+    "s": 2.14,
+    "e": 2.3
+   },
+   {
+    "s": 2.3,
+    "e": 2.44
+   },
+   {
+    "s": 2.44,
+    "e": 3.02
+   },
+   {
+    "s": 3.02,
+    "e": 3.2
+   },
+   {
+    "s": 3.2,
+    "e": 3.44
+   },
+   {
+    "s": 3.44,
+    "e": 3.48
+   },
+   {
+    "s": 3.48,
+    "e": 3.74
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.3
+   },
+   {
+    "s": 0.3,
+    "e": 0.82
+   },
+   {
+    "s": 0.94,
+    "e": 1.06
+   },
+   {
+    "s": 1.06,
+    "e": 1.4
+   },
+   {
+    "s": 1.4,
+    "e": 1.7
+   },
+   {
+    "s": 1.7,
+    "e": 1.86
+   },
+   {
+    "s": 1.86,
+    "e": 2.22
+   },
+   {
+    "s": 2.56,
+    "e": 2.9
+   },
+   {
+    "s": 2.9,
+    "e": 3.06
+   },
+   {
+    "s": 3.06,
+    "e": 3.2
+   },
+   {
+    "s": 3.2,
+    "e": 3.48
+   },
+   {
+    "s": 3.48,
+    "e": 3.64
+   },
+   {
+    "s": 3.64,
+    "e": 3.86
+   }
+  ]
+ ]
+}

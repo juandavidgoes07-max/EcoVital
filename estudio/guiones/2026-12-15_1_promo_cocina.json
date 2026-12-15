@@ -1,0 +1,539 @@
+{
+ "formato": "v2",
+ "tipo": "promo",
+ "paleta": "terracota",
+ "marca": true,
+ "pasos": 3,
+ "resaltar": [
+  "cocina",
+  "receta",
+  "secas",
+  "poquito",
+  "aluminio",
+  "aroma",
+  "lavanda",
+  "citronela",
+  "recibir"
+ ],
+ "scenes": [
+  {
+   "id": "k1",
+   "plantilla": "cocina",
+   "text": "Mi novio estrenó su programa de cocina, y la receta de hoy es oler rico todo el día.",
+   "p": {
+    "persona": {
+     "tono": 1,
+     "peinado": "corto",
+     "barba": true,
+     "ropa": "#f4f1ea",
+     "pelo": "#2b1d16"
+    },
+    "aroma": "lavanda",
+    "item": "frasco",
+    "tItem": 0.35,
+    "receta": {
+     "titulo": "RECETA: <span>OLER RICO</span> TODO EL DÍA",
+     "lineas": [
+      "Ducha y secar muy bien",
+      "Un poquito en cada axila",
+      "Escoge tu aroma"
+     ]
+    },
+    "sticker": "¿Y ESA RECETA? 🤨",
+    "stickerY": 1150,
+    "stickerT": 1.2
+   }
+  },
+  {
+   "id": "k2",
+   "plantilla": "quiz",
+   "text": "Pregunta: ¿cuál es el ingrediente que más se le olvida a la gente?",
+   "p": {
+    "pregunta": "¿Qué <b>ingrediente</b><br>se olvida más?",
+    "opciones": [
+     "Secarse bien",
+     "Echar más",
+     "Perfume encima"
+    ],
+    "correcta": 0,
+    "heroe": "frasco",
+    "aroma": "lavanda"
+   }
+  },
+  {
+   "id": "k3",
+   "plantilla": "cocina",
+   "paso": 1,
+   "text": "Paso uno: sales de la ducha y te secas muy bien, sobre todo las axilas.",
+   "p": {
+    "persona": {
+     "tono": 1,
+     "peinado": "corto",
+     "barba": true,
+     "ropa": "#f4f1ea",
+     "pelo": "#2b1d16"
+    },
+    "item": "toalla",
+    "receta": {
+     "titulo": "RECETA: <span>OLER RICO</span> TODO EL DÍA",
+     "lineas": [
+      "Ducha y secar muy bien",
+      "Un poquito en cada axila",
+      "Escoge tu aroma"
+     ]
+    },
+    "hecho": 0,
+    "activo": 0,
+    "tMarca": 0.6
+   }
+  },
+  {
+   "id": "k4",
+   "plantilla": "cocina",
+   "paso": 2,
+   "text": "Paso dos: aplícalo, solo un poquito en cada axila, sin echarle de más.",
+   "p": {
+    "persona": {
+     "tono": 1,
+     "peinado": "corto",
+     "barba": true,
+     "ropa": "#f4f1ea",
+     "pelo": "#2b1d16"
+    },
+    "aroma": "lavanda",
+    "item": "frasco",
+    "receta": {
+     "titulo": "RECETA: <span>OLER RICO</span> TODO EL DÍA",
+     "lineas": [
+      "Ducha y secar muy bien",
+      "Un poquito en cada axila",
+      "Escoge tu aroma"
+     ]
+    },
+    "hecho": 1,
+    "activo": 1,
+    "tMarca": 0.6,
+    "sticker": "¡UN POQUITO! 🤏",
+    "stickerY": 1150,
+    "stickerT": 2.0
+   }
+  },
+  {
+   "id": "k5",
+   "plantilla": "versus",
+   "text": "El antitranspirante tapa el sudor con aluminio. Este no lo tapa: cuida el olor.",
+   "p": {
+    "a": "aerosol",
+    "b": "frasco",
+    "etA": "Tapa el sudor",
+    "etB": "Sin aluminio",
+    "aromaB": "lavanda"
+   }
+  },
+  {
+   "id": "k6",
+   "plantilla": "cocina",
+   "paso": 3,
+   "text": "Paso tres, el secreto del chef: escoge tu aroma favorito, lavanda o citronela.",
+   "p": {
+    "persona": {
+     "tono": 1,
+     "peinado": "corto",
+     "barba": true,
+     "ropa": "#f4f1ea",
+     "pelo": "#2b1d16"
+    },
+    "item": "frasco2",
+    "escalaItem": 0.36,
+    "receta": {
+     "titulo": "RECETA: <span>OLER RICO</span> TODO EL DÍA",
+     "lineas": [
+      "Ducha y secar muy bien",
+      "Un poquito en cada axila",
+      "Escoge tu aroma"
+     ]
+    },
+    "hecho": 2,
+    "activo": 2,
+    "tMarca": 0.6
+   }
+  },
+  {
+   "id": "k7",
+   "plantilla": "ingredientes",
+   "text": "Lavanda con manzanilla, o citronela con árbol de té, en frasco de vidrio.",
+   "p": {
+    "aroma": "citronela",
+    "chips": [
+     "💜 Lavanda",
+     "🌿 Citronela"
+    ]
+   }
+  },
+  {
+   "id": "k8",
+   "plantilla": "cocina",
+   "text": "Ojo: esto no se come. Lo enviamos a toda Colombia, y pagas al recibir en la puerta.",
+   "p": {
+    "modo": "horno",
+    "persona": {
+     "tono": 1,
+     "peinado": "corto",
+     "barba": true,
+     "ropa": "#f4f1ea",
+     "pelo": "#2b1d16"
+    },
+    "aroma": "lavanda",
+    "abre": 0.28,
+    "sticker": "PAGAS AL RECIBIR 📦",
+    "stickerY": 1520
+   }
+  },
+  {
+   "id": "k9",
+   "plantilla": "comentario",
+   "text": "Comenta lavanda o citronela, y etiqueta a quien le cocinarías esta receta.",
+   "p": {
+    "heroe": "frasco",
+    "aroma": "lavanda",
+    "palabra": "LAVANDA",
+    "encima": "¿LAVANDA o CITRONELA?"
+   }
+  }
+ ],
+ "durations": [
+  4.0,
+  2.579,
+  3.356,
+  3.471,
+  3.692,
+  4.493,
+  3.763,
+  4.827,
+  3.462
+ ],
+ "words": [
+  [
+   {
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "s": 0.2,
+    "e": 0.46
+   },
+   {
+    "s": 0.46,
+    "e": 0.78
+   },
+   {
+    "s": 0.78,
+    "e": 0.88
+   },
+   {
+    "s": 0.88,
+    "e": 1.18
+   },
+   {
+    "s": 1.18,
+    "e": 1.36
+   },
+   {
+    "s": 1.36,
+    "e": 1.74
+   },
+   {
+    "s": 1.74,
+    "e": 2.1
+   },
+   {
+    "s": 2.1,
+    "e": 2.2
+   },
+   {
+    "s": 2.2,
+    "e": 2.52
+   },
+   {
+    "s": 2.52,
+    "e": 2.62
+   },
+   {
+    "s": 2.62,
+    "e": 2.78
+   },
+   {
+    "s": 2.78,
+    "e": 2.98
+   },
+   {
+    "s": 2.98,
+    "e": 3.16
+   },
+   {
+    "s": 3.16,
+    "e": 3.36
+   },
+   {
+    "s": 3.36,
+    "e": 3.58
+   },
+   {
+    "s": 3.58,
+    "e": 3.76
+   },
+   {
+    "s": 3.76,
+    "e": 3.88
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.42
+   },
+   {
+    "s": 0.42,
+    "e": 0.94
+   },
+   {
+    "s": 0.94,
+    "e": 1.02
+   },
+   {
+    "s": 1.02,
+    "e": 1.12
+   },
+   {
+    "s": 1.12,
+    "e": 1.48
+   },
+   {
+    "s": 1.48,
+    "e": 1.58
+   },
+   {
+    "s": 1.58,
+    "e": 1.74
+   },
+   {
+    "s": 1.74,
+    "e": 1.86
+   },
+   {
+    "s": 1.86,
+    "e": 1.9
+   },
+   {
+    "s": 1.9,
+    "e": 2.14
+   },
+   {
+    "s": 2.14,
+    "e": 2.22
+   },
+   {
+    "s": 2.22,
+    "e": 2.24
+   },
+   {
+    "s": 2.24,
+    "e": 2.4
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.34
+   },
+   {
+    "s": 0.34,
+    "e": 0.52
+   },
+   {
+    "s": 0.76,
+    "e": 0.94
+   },
+   {
+    "s": 0.94,
+    "e": 1.08
+   },
+   {
+    "s": 1.08,
+    "e": 1.18
+   },
+   {
+    "s": 1.18,
+    "e": 1.4
+   },
+   {
+    "s": 1.4,
+    "e": 1.48
+   },
+   {
+    "s": 1.48,
+    "e": 1.56
+   },
+   {
+    "s": 1.56,
+    "e": 1.84
+   },
+   {
+    "s": 1.84,
+    "e": 1.94
+   },
+   {
+    "s": 1.94,
+    "e": 2.16
+   },
+   {
+    "s": 2.36,
+    "e": 2.5
+   },
+   {
+    "s": 2.5,
+    "e": 2.68
+   },
+   {
+    "s": 2.68,
+    "e": 2.84
+   },
+   {
+    "s": 2.84,
+    "e": 3.24
+   }
+  ],
+  null,
+  [
+   {
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "s": 0.2,
+    "e": 0.92
+   },
+   {
+    "s": 0.92,
+    "e": 1.14
+   },
+   {
+    "s": 1.14,
+    "e": 1.26
+   },
+   {
+    "s": 1.26,
+    "e": 1.54
+   },
+   {
+    "s": 1.54,
+    "e": 1.64
+   },
+   {
+    "s": 1.64,
+    "e": 2.16
+   },
+   {
+    "s": 2.24,
+    "e": 2.44
+   },
+   {
+    "s": 2.44,
+    "e": 2.6
+   },
+   {
+    "s": 2.6,
+    "e": 2.68
+   },
+   {
+    "s": 2.68,
+    "e": 2.88
+   },
+   {
+    "s": 3.14,
+    "e": 3.32
+   },
+   {
+    "s": 3.32,
+    "e": 3.4
+   },
+   {
+    "s": 3.4,
+    "e": 3.56
+   }
+  ],
+  null,
+  null,
+  [
+   {
+    "s": 0.0,
+    "e": 0.34
+   },
+   {
+    "s": 0.6,
+    "e": 0.76
+   },
+   {
+    "s": 0.76,
+    "e": 0.88
+   },
+   {
+    "s": 0.88,
+    "e": 1.0
+   },
+   {
+    "s": 1.0,
+    "e": 1.2
+   },
+   {
+    "s": 1.52,
+    "e": 1.62
+   },
+   {
+    "s": 1.62,
+    "e": 1.92
+   },
+   {
+    "s": 1.92,
+    "e": 2.02
+   },
+   {
+    "s": 2.02,
+    "e": 2.12
+   },
+   {
+    "s": 2.12,
+    "e": 2.48
+   },
+   {
+    "s": 2.48,
+    "e": 2.72
+   },
+   {
+    "s": 2.72,
+    "e": 3.0
+   },
+   {
+    "s": 3.0,
+    "e": 3.1
+   },
+   {
+    "s": 3.1,
+    "e": 3.3
+   },
+   {
+    "s": 3.3,
+    "e": 3.44
+   },
+   {
+    "s": 3.44,
+    "e": 3.52
+   },
+   {
+    "s": 3.52,
+    "e": 3.66
+   }
+  ],
+  null
+ ]
+}

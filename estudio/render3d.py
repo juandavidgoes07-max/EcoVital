@@ -158,6 +158,15 @@ def efectos(ev, dur, sr=44100):
             for kk, L in ((0, .16), (.24, .42)):
                 m = (t >= st + kk) & (t < st + kk + L); tt = t[m] - st - kk; env = np.minimum(1, tt / .015) * np.minimum(1, (L - tt) / .04)
                 sig[m] += .09 * env * (np.tanh(3 * np.sin(2 * np.pi * 415 * tt)) + .8 * np.tanh(3 * np.sin(2 * np.pi * 523 * tt)))
+        elif e["tipo"] == "chisporroteo":  # (2026-12-15) sartén/olla chisporroteando: crujidos de ruido agudo al azar sobre un siseo suave
+            L = e.get("d", 2.0); m = (t >= st) & (t < st + L); tt = t[m] - st; n = rng.standard_normal(m.sum()); hp = np.diff(np.concatenate([[0], n]))
+            env = np.minimum(1, tt / .15) * np.minimum(1, (L - tt) / .3); cr = (rng.random(m.sum()) > .9985).astype(float); crk = np.convolve(cr, np.exp(-np.arange(300) / 40), "same")
+            sig[m] += (.05 * hp + .25 * hp * np.minimum(crk, 1)) * env
+        elif e["tipo"] == "tictac":  # (2026-12-15) temporizador de cocina: tic-tac mecánico que se acelera al final
+            L = e.get("d", 1.5); kk = st; j = 0
+            while kk < st + L:
+                m = (t >= kk) & (t < kk + .04); tt = t[m] - kk; f0 = 3200 if j % 2 else 2500
+                sig[m] += .3 * np.exp(-tt * 180) * np.sin(2 * np.pi * f0 * tt); j += 1; kk += max(.09, .22 - .13 * (kk - st) / max(L, .1))
         elif e["tipo"] == "tilin":  # (2026-12-04) campanita de servicio (de mesa): un golpe metálico agudo con cola larga
             m = (t >= st) & (t < st + 1.4); tt = t[m] - st
             sig[m] += .2 * np.exp(-tt * 3.2) * (np.sin(2 * np.pi * 2093 * tt) + .5 * np.sin(2 * np.pi * 2093 * 2.76 * tt) * np.exp(-tt * 6) + .25 * np.sin(2 * np.pi * 2093 * 5.4 * tt) * np.exp(-tt * 10))

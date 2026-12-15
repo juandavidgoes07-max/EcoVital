@@ -1,0 +1,576 @@
+{
+ "formato": "v2",
+ "tipo": "promo",
+ "paleta": "noche",
+ "marca": true,
+ "pasos": 3,
+ "resaltar": [
+  "participante",
+  "sudor",
+  "aluminio",
+  "seca",
+  "poquito",
+  "match",
+  "navidad",
+  "recibir"
+ ],
+ "scenes": [
+  {
+   "id": "c1",
+   "plantilla": "cita",
+   "text": "Le armé una cita a ciegas a mi novio: participante uno o participante dos.",
+   "p": {
+    "a": "aerosol",
+    "b": "frasco",
+    "aromaB": "citronela",
+    "etA": "PARTICIPANTE 1",
+    "etB": "PARTICIPANTE 2",
+    "persona": {
+     "tono": 4,
+     "peinado": "rizos",
+     "barba": true,
+     "ropa": "#1d4e89",
+     "pelo": "#120c08"
+    },
+    "letrero": false,
+    "titulo": "¿CON QUIÉN <b>SALE</b>?"
+   }
+  },
+  {
+   "id": "c2",
+   "plantilla": "quiz",
+   "text": "Adivina: ¿con cuál terminó saliendo? Tres preguntas, y él decide.",
+   "p": {
+    "pregunta": "¿Con cuál <b>sale</b>?",
+    "opciones": [
+     "Participante 1",
+     "Participante 2"
+    ],
+    "correcta": 1,
+    "heroe": "frasco",
+    "aroma": "citronela"
+   }
+  },
+  {
+   "id": "c3",
+   "plantilla": "paso",
+   "paso": 1,
+   "text": "Pregunta uno: ¿qué haces cuando sudo? El uno dice: yo te tapo el sudor con aluminio.",
+   "p": {
+    "n": 1,
+    "heroe": "aerosol",
+    "titulo": "¿Qué haces cuando sudo?"
+   }
+  },
+  {
+   "id": "c4",
+   "plantilla": "pedestal",
+   "paso": 1,
+   "text": "El dos dice: yo te dejo sudar, y cuido tu olor con aroma de plantas.",
+   "p": {
+    "heroe": "frasco",
+    "aroma": "citronela",
+    "chips": [
+     "💧 Te dejo sudar",
+     "🌿 Cuido tu olor"
+    ]
+   }
+  },
+  {
+   "id": "c5",
+   "plantilla": "respuesta",
+   "paso": 2,
+   "text": "Pregunta dos: ¿cómo te uso? Sobre la piel limpia y bien seca, y solo un poquito.",
+   "p": {
+    "pregunta": "¿Cómo te uso? 🤔",
+    "de": "Pregunta del novio",
+    "escenario": "baño",
+    "persona": {
+     "tono": 4,
+     "peinado": "rizos",
+     "barba": true,
+     "ropa": "#1d4e89",
+     "pelo": "#120c08"
+    },
+    "accion": "mostrar",
+    "frasco": true,
+    "aroma": "citronela",
+    "sticker": "¡UN POQUITO! 🤏",
+    "stickerY": 1500
+   }
+  },
+  {
+   "id": "c6",
+   "plantilla": "sello",
+   "paso": 3,
+   "text": "Pregunta tres: ¿qué escondes? El dos mostró su etiqueta: cero aluminio.",
+   "p": {
+    "heroe": "frasco2",
+    "texto": "SIN ALUMINIO",
+    "tipo": "realidad",
+    "frase": "¿Qué escondes?"
+   }
+  },
+  {
+   "id": "c7",
+   "plantilla": "cita",
+   "text": "¿Y a quién eligió? Al participante dos. Fue un match, y ahora no lo suelta.",
+   "p": {
+    "a": "aerosol",
+    "b": "frasco",
+    "aromaB": "citronela",
+    "etA": "PARTICIPANTE 1",
+    "etB": "PARTICIPANTE 2",
+    "elige": 1,
+    "revela": 1.1,
+    "persona": {
+     "tono": 4,
+     "peinado": "rizos",
+     "barba": true,
+     "ropa": "#1d4e89",
+     "pelo": "#120c08"
+    },
+    "letrero": false,
+    "sticker": "¡ES UN MATCH! 💘",
+    "stickerY": 1500
+   }
+  },
+  {
+   "id": "c8",
+   "plantilla": "navidad",
+   "text": "El regalo perfecto para Navidad. Lo enviamos a toda Colombia, y pagas cuando te llega a la puerta.",
+   "p": {
+    "aroma": "citronela",
+    "sticker": "PAGAS AL RECIBIR 🎁",
+    "stickerY": 1600
+   }
+  },
+  {
+   "id": "c9",
+   "plantilla": "comentario",
+   "text": "¿Y tú con cuál participante sales? Comenta lavanda o citronela.",
+   "p": {
+    "heroe": "frasco2",
+    "palabra": "CITRONELA",
+    "encima": "¿LAVANDA o CITRONELA?"
+   }
+  }
+ ],
+ "durations": [
+  4.133,
+  3.272,
+  3.997,
+  3.159,
+  3.888,
+  3.589,
+  3.639,
+  4.915,
+  3.235
+ ],
+ "words": [
+  [
+   {
+    "s": 0.0,
+    "e": 0.22
+   },
+   {
+    "s": 0.22,
+    "e": 0.44
+   },
+   {
+    "s": 0.44,
+    "e": 0.52
+   },
+   {
+    "s": 0.52,
+    "e": 0.86
+   },
+   {
+    "s": 0.86,
+    "e": 0.98
+   },
+   {
+    "s": 0.98,
+    "e": 1.38
+   },
+   {
+    "s": 1.38,
+    "e": 1.58
+   },
+   {
+    "s": 1.58,
+    "e": 1.68
+   },
+   {
+    "s": 1.68,
+    "e": 2.02
+   },
+   {
+    "s": 2.14,
+    "e": 2.7
+   },
+   {
+    "s": 2.7,
+    "e": 2.92
+   },
+   {
+    "s": 2.92,
+    "e": 3.16
+   },
+   {
+    "s": 3.16,
+    "e": 3.74
+   },
+   {
+    "s": 3.74,
+    "e": 3.92
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.52
+   },
+   {
+    "s": 0.52,
+    "e": 0.78
+   },
+   {
+    "s": 0.78,
+    "e": 0.92
+   },
+   {
+    "s": 0.92,
+    "e": 1.24
+   },
+   {
+    "s": 1.24,
+    "e": 1.6
+   },
+   {
+    "s": 1.6,
+    "e": 2.06
+   },
+   {
+    "s": 2.06,
+    "e": 2.4
+   },
+   {
+    "s": 2.4,
+    "e": 2.78
+   },
+   {
+    "s": 2.78,
+    "e": 2.86
+   },
+   {
+    "s": 2.86,
+    "e": 3.04
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.4
+   },
+   {
+    "s": 0.4,
+    "e": 0.6
+   },
+   {
+    "s": 0.84,
+    "e": 0.92
+   },
+   {
+    "s": 0.92,
+    "e": 1.06
+   },
+   {
+    "s": 1.06,
+    "e": 1.24
+   },
+   {
+    "s": 1.24,
+    "e": 1.6
+   },
+   {
+    "s": 1.98,
+    "e": 2.16
+   },
+   {
+    "s": 2.16,
+    "e": 2.28
+   },
+   {
+    "s": 2.28,
+    "e": 2.44
+   },
+   {
+    "s": 2.64,
+    "e": 2.74
+   },
+   {
+    "s": 2.74,
+    "e": 2.82
+   },
+   {
+    "s": 2.82,
+    "e": 3.08
+   },
+   {
+    "s": 3.08,
+    "e": 3.1
+   },
+   {
+    "s": 3.1,
+    "e": 3.34
+   },
+   {
+    "s": 3.34,
+    "e": 3.42
+   },
+   {
+    "s": 3.42,
+    "e": 3.86
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.22
+   },
+   {
+    "s": 0.22,
+    "e": 0.4
+   },
+   {
+    "s": 0.4,
+    "e": 0.72
+   },
+   {
+    "s": 0.92,
+    "e": 1.04
+   },
+   {
+    "s": 1.04,
+    "e": 1.14
+   },
+   {
+    "s": 1.14,
+    "e": 1.3
+   },
+   {
+    "s": 1.3,
+    "e": 1.66
+   },
+   {
+    "s": 1.66,
+    "e": 1.82
+   },
+   {
+    "s": 1.82,
+    "e": 1.98
+   },
+   {
+    "s": 1.98,
+    "e": 2.08
+   },
+   {
+    "s": 2.08,
+    "e": 2.26
+   },
+   {
+    "s": 2.26,
+    "e": 2.36
+   },
+   {
+    "s": 2.36,
+    "e": 2.52
+   },
+   {
+    "s": 2.52,
+    "e": 2.68
+   },
+   {
+    "s": 2.68,
+    "e": 3.04
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.38
+   },
+   {
+    "s": 0.38,
+    "e": 0.58
+   },
+   {
+    "s": 0.94,
+    "e": 1.1
+   },
+   {
+    "s": 1.1,
+    "e": 1.24
+   },
+   {
+    "s": 1.24,
+    "e": 1.44
+   },
+   {
+    "s": 1.62,
+    "e": 1.86
+   },
+   {
+    "s": 1.86,
+    "e": 1.94
+   },
+   {
+    "s": 1.94,
+    "e": 2.08
+   },
+   {
+    "s": 2.08,
+    "e": 2.52
+   },
+   {
+    "s": 2.52,
+    "e": 2.62
+   },
+   {
+    "s": 2.62,
+    "e": 2.72
+   },
+   {
+    "s": 2.72,
+    "e": 3.04
+   },
+   {
+    "s": 3.04,
+    "e": 3.22
+   },
+   {
+    "s": 3.22,
+    "e": 3.36
+   },
+   {
+    "s": 3.36,
+    "e": 3.46
+   },
+   {
+    "s": 3.46,
+    "e": 3.62
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.34
+   },
+   {
+    "s": 0.34,
+    "e": 0.56
+   },
+   {
+    "s": 0.8,
+    "e": 0.92
+   },
+   {
+    "s": 0.92,
+    "e": 1.42
+   },
+   {
+    "s": 1.78,
+    "e": 1.88
+   },
+   {
+    "s": 1.88,
+    "e": 1.98
+   },
+   {
+    "s": 1.98,
+    "e": 2.28
+   },
+   {
+    "s": 2.28,
+    "e": 2.36
+   },
+   {
+    "s": 2.36,
+    "e": 2.8
+   },
+   {
+    "s": 2.96,
+    "e": 3.14
+   },
+   {
+    "s": 3.14,
+    "e": 3.5
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "s": 0.2,
+    "e": 0.28
+   },
+   {
+    "s": 0.28,
+    "e": 0.36
+   },
+   {
+    "s": 0.36,
+    "e": 0.8
+   },
+   {
+    "s": 0.8,
+    "e": 1.04
+   },
+   {
+    "s": 1.04,
+    "e": 1.56
+   },
+   {
+    "s": 1.56,
+    "e": 1.78
+   },
+   {
+    "s": 2.02,
+    "e": 2.26
+   },
+   {
+    "s": 2.26,
+    "e": 2.34
+   },
+   {
+    "s": 2.34,
+    "e": 2.56
+   },
+   {
+    "s": 2.56,
+    "e": 2.82
+   },
+   {
+    "s": 2.82,
+    "e": 2.94
+   },
+   {
+    "s": 2.94,
+    "e": 3.1
+   },
+   {
+    "s": 3.1,
+    "e": 3.18
+   },
+   {
+    "s": 3.18,
+    "e": 3.52
+   }
+  ],
+  null,
+  null
+ ]
+}
