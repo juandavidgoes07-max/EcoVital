@@ -1,0 +1,566 @@
+{
+ "formato": "v2",
+ "tipo": "promo",
+ "paleta": "arena",
+ "marca": true,
+ "pasos": 3,
+ "resaltar": [
+  "confesión",
+  "desodorante",
+  "seca",
+  "poquito",
+  "aluminio",
+  "citronela",
+  "lavanda",
+  "recibir"
+ ],
+ "scenes": [
+  {
+   "id": "p1",
+   "plantilla": "podcast",
+   "text": "Invité a mi novio a mi pódcast y le hice una sola pregunta: ¿usas mi desodorante?",
+   "p": {
+    "persona": {
+     "tono": 1,
+     "peinado": "largo",
+     "ropa": "#2a6f97",
+     "pelo": "#3a2418"
+    },
+    "invitado": {
+     "tono": 3,
+     "peinado": "rizos",
+     "barba": true,
+     "ropa": "#1d4e89",
+     "pelo": "#1a120c"
+    },
+    "habla": 0,
+    "accionInv": "pensar",
+    "pregunta": "¿Usas mi <b>desodorante</b>? 🤨",
+    "episodio": "EP. 07 · EL DESODORANTE"
+   }
+  },
+  {
+   "id": "p2",
+   "plantilla": "quiz",
+   "text": "Pregunta: ¿qué crees que respondió? ¿Que sí, a escondidas, o que nunca?",
+   "p": {
+    "pregunta": "¿Qué <b>respondió</b>?",
+    "opciones": [
+     "Sí, a escondidas 🤫",
+     "Nunca"
+    ],
+    "correcta": 0,
+    "heroe": "frasco",
+    "aroma": "citronela"
+   }
+  },
+  {
+   "id": "p3",
+   "plantilla": "podcast",
+   "paso": 1,
+   "text": "Confesión uno: lo usa todos los días, después del baño y con la axila bien seca.",
+   "p": {
+    "persona": {
+     "tono": 1,
+     "peinado": "largo",
+     "ropa": "#2a6f97",
+     "pelo": "#3a2418"
+    },
+    "invitado": {
+     "tono": 3,
+     "peinado": "rizos",
+     "barba": true,
+     "ropa": "#1d4e89",
+     "pelo": "#1a120c"
+    },
+    "habla": 1,
+    "confesion": "CONFESIÓN #1",
+    "tConf": 0.18,
+    "item": "toalla",
+    "tItem": 0.45,
+    "episodio": "EP. 07 · EL DESODORANTE"
+   }
+  },
+  {
+   "id": "p4",
+   "plantilla": "persona",
+   "paso": 2,
+   "text": "Confesión dos: no se echa medio frasco. Un poquito en cada axila alcanza.",
+   "p": {
+    "escenario": "baño",
+    "accion": "mostrar",
+    "persona": {
+     "tono": 3,
+     "peinado": "rizos",
+     "barba": true,
+     "ropa": "#1d4e89",
+     "pelo": "#1a120c"
+    },
+    "frasco": true,
+    "aroma": "citronela",
+    "sticker": "¡UN POQUITO! 🤏",
+    "stickerY": 1500
+   }
+  },
+  {
+   "id": "p5",
+   "plantilla": "versus",
+   "text": "¿Y por qué el mío? El antitranspirante tapa el sudor con aluminio; este cuida el olor.",
+   "p": {
+    "a": "aerosol",
+    "b": "frasco",
+    "aromaB": "citronela",
+    "etA": "Tapa el sudor",
+    "etB": "Sin aluminio"
+   }
+  },
+  {
+   "id": "p6",
+   "plantilla": "podcast",
+   "paso": 3,
+   "text": "Confesión tres: le encanta la citronela con árbol de té. Yo me quedo con la lavanda.",
+   "p": {
+    "persona": {
+     "tono": 1,
+     "peinado": "largo",
+     "ropa": "#2a6f97",
+     "pelo": "#3a2418"
+    },
+    "invitado": {
+     "tono": 3,
+     "peinado": "rizos",
+     "barba": true,
+     "ropa": "#1d4e89",
+     "pelo": "#1a120c"
+    },
+    "habla": 1,
+    "confesion": "CONFESIÓN #3",
+    "tConf": 0.15,
+    "item": "frasco",
+    "aroma": "citronela",
+    "tItem": 0.3,
+    "zoom": "invitado",
+    "episodio": "EP. 07 · EL DESODORANTE"
+   }
+  },
+  {
+   "id": "p7",
+   "plantilla": "ingredientes",
+   "text": "Dos aromas de plantas, sin aluminio, en un frasco con tapa dorada.",
+   "p": {
+    "aroma": "lavanda",
+    "chips": [
+     "💜 Lavanda",
+     "🌼 Manzanilla",
+     "💚 Citronela",
+     "🌿 Árbol de té"
+    ]
+   }
+  },
+  {
+   "id": "p8",
+   "plantilla": "podcast",
+   "text": "Y en pleno episodio llegó el suyo. Lo enviamos a toda Colombia, y pagas cuando te llega a la puerta.",
+   "p": {
+    "modo": "cierre",
+    "persona": {
+     "tono": 1,
+     "peinado": "largo",
+     "ropa": "#2a6f97",
+     "pelo": "#3a2418"
+    },
+    "invitado": {
+     "tono": 3,
+     "peinado": "rizos",
+     "barba": true,
+     "ropa": "#1d4e89",
+     "pelo": "#1a120c"
+    },
+    "habla": 2,
+    "aroma": "citronela",
+    "tCaja": 0.12,
+    "sticker": "PAGAS AL RECIBIR 📦",
+    "stickerY": 1560,
+    "episodio": "EP. 07 · ¡LLEGÓ EN VIVO!"
+   }
+  },
+  {
+   "id": "p9",
+   "plantilla": "comentario",
+   "text": "¿Y tú qué confiesas? Comenta lavanda o citronela, y mándale esto a tu novio.",
+   "p": {
+    "heroe": "frasco2",
+    "palabra": "LAVANDA",
+    "encima": "¿LAVANDA o CITRONELA?"
+   }
+  }
+ ],
+ "durations": [
+  3.397,
+  3.816,
+  3.814,
+  3.603,
+  3.774,
+  4.189,
+  3.43,
+  4.662,
+  3.354
+ ],
+ "words": [
+  [
+   {
+    "s": 0.0,
+    "e": 0.4
+   },
+   {
+    "s": 0.4,
+    "e": 0.48
+   },
+   {
+    "s": 0.48,
+    "e": 0.52
+   },
+   {
+    "s": 0.52,
+    "e": 0.78
+   },
+   {
+    "s": 0.78,
+    "e": 0.84
+   },
+   {
+    "s": 0.84,
+    "e": 0.86
+   },
+   {
+    "s": 0.86,
+    "e": 1.16
+   },
+   {
+    "s": 1.16,
+    "e": 1.44
+   },
+   {
+    "s": 1.44,
+    "e": 1.54
+   },
+   {
+    "s": 1.54,
+    "e": 1.66
+   },
+   {
+    "s": 1.66,
+    "e": 1.78
+   },
+   {
+    "s": 1.78,
+    "e": 1.92
+   },
+   {
+    "s": 1.92,
+    "e": 2.22
+   },
+   {
+    "s": 2.5,
+    "e": 2.7
+   },
+   {
+    "s": 2.7,
+    "e": 2.82
+   },
+   {
+    "s": 2.82,
+    "e": 3.24
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.5
+   },
+   {
+    "s": 0.5,
+    "e": 0.78
+   },
+   {
+    "s": 0.78,
+    "e": 1.02
+   },
+   {
+    "s": 1.02,
+    "e": 1.1
+   },
+   {
+    "s": 1.1,
+    "e": 1.56
+   },
+   {
+    "s": 2.0,
+    "e": 2.1
+   },
+   {
+    "s": 2.1,
+    "e": 2.28
+   },
+   {
+    "s": 2.48,
+    "e": 2.52
+   },
+   {
+    "s": 2.52,
+    "e": 3.0
+   },
+   {
+    "s": 3.0,
+    "e": 3.22
+   },
+   {
+    "s": 3.22,
+    "e": 3.34
+   },
+   {
+    "s": 3.34,
+    "e": 3.52
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.5
+   },
+   {
+    "s": 0.5,
+    "e": 0.68
+   },
+   {
+    "s": 0.88,
+    "e": 1.0
+   },
+   {
+    "s": 1.0,
+    "e": 1.16
+   },
+   {
+    "s": 1.16,
+    "e": 1.36
+   },
+   {
+    "s": 1.36,
+    "e": 1.56
+   },
+   {
+    "s": 1.56,
+    "e": 1.76
+   },
+   {
+    "s": 1.94,
+    "e": 2.12
+   },
+   {
+    "s": 2.12,
+    "e": 2.3
+   },
+   {
+    "s": 2.3,
+    "e": 2.6
+   },
+   {
+    "s": 2.6,
+    "e": 2.72
+   },
+   {
+    "s": 2.72,
+    "e": 2.84
+   },
+   {
+    "s": 2.84,
+    "e": 2.96
+   },
+   {
+    "s": 2.96,
+    "e": 3.22
+   },
+   {
+    "s": 3.22,
+    "e": 3.38
+   },
+   {
+    "s": 3.38,
+    "e": 3.68
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.5
+   },
+   {
+    "s": 0.5,
+    "e": 0.7
+   },
+   {
+    "s": 1.12,
+    "e": 1.22
+   },
+   {
+    "s": 1.22,
+    "e": 1.34
+   },
+   {
+    "s": 1.34,
+    "e": 1.44
+   },
+   {
+    "s": 1.44,
+    "e": 1.58
+   },
+   {
+    "s": 1.58,
+    "e": 1.98
+   },
+   {
+    "s": 2.12,
+    "e": 2.22
+   },
+   {
+    "s": 2.22,
+    "e": 2.36
+   },
+   {
+    "s": 2.36,
+    "e": 2.54
+   },
+   {
+    "s": 2.54,
+    "e": 2.68
+   },
+   {
+    "s": 2.68,
+    "e": 2.98
+   },
+   {
+    "s": 2.98,
+    "e": 3.5
+   }
+  ],
+  null,
+  [
+   {
+    "s": 0.0,
+    "e": 0.52
+   },
+   {
+    "s": 0.52,
+    "e": 0.76
+   },
+   {
+    "s": 1.02,
+    "e": 1.3
+   },
+   {
+    "s": 1.3,
+    "e": 1.58
+   },
+   {
+    "s": 1.58,
+    "e": 1.76
+   },
+   {
+    "s": 1.76,
+    "e": 2.16
+   },
+   {
+    "s": 2.16,
+    "e": 2.32
+   },
+   {
+    "s": 2.32,
+    "e": 2.54
+   },
+   {
+    "s": 2.54,
+    "e": 2.64
+   },
+   {
+    "s": 2.64,
+    "e": 2.78
+   },
+   {
+    "s": 3.18,
+    "e": 3.26
+   },
+   {
+    "s": 3.26,
+    "e": 3.34
+   },
+   {
+    "s": 3.34,
+    "e": 3.56
+   },
+   {
+    "s": 3.56,
+    "e": 3.66
+   },
+   {
+    "s": 3.66,
+    "e": 3.74
+   },
+   {
+    "s": 3.74,
+    "e": 4.04
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.26
+   },
+   {
+    "s": 0.26,
+    "e": 0.56
+   },
+   {
+    "s": 0.56,
+    "e": 0.66
+   },
+   {
+    "s": 0.66,
+    "e": 1.14
+   },
+   {
+    "s": 1.24,
+    "e": 1.42
+   },
+   {
+    "s": 1.42,
+    "e": 1.94
+   },
+   {
+    "s": 2.1,
+    "e": 2.2
+   },
+   {
+    "s": 2.2,
+    "e": 2.3
+   },
+   {
+    "s": 2.3,
+    "e": 2.64
+   },
+   {
+    "s": 2.64,
+    "e": 2.82
+   },
+   {
+    "s": 2.82,
+    "e": 2.96
+   },
+   {
+    "s": 2.96,
+    "e": 3.3
+   }
+  ],
+  null,
+  null
+ ]
+}

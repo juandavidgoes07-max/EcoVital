@@ -1,0 +1,467 @@
+{
+ "formato": "v2",
+ "tipo": "promo",
+ "paleta": "lila",
+ "marca": true,
+ "pasos": 3,
+ "resaltar": [
+  "final",
+  "seca",
+  "poquito",
+  "aluminio",
+  "gol",
+  "citronela",
+  "lavanda",
+  "recibir"
+ ],
+ "scenes": [
+  {
+   "id": "f1",
+   "plantilla": "cancha",
+   "text": "Mi novio jugó la final de diciembre, y narró cada jugada contra el mal olor.",
+   "p": {
+    "local": "NOVIO",
+    "visita": "MAL OLOR",
+    "goles": [
+     0,
+     0
+    ],
+    "minuto": "1'",
+    "aroma": "citronela",
+    "titulo": "La final de <b>diciembre</b> ⚽"
+   }
+  },
+  {
+   "id": "f2",
+   "plantilla": "quiz",
+   "text": "Pregunta: ¿con qué jugada arrancó? ¿Axila sudada, o axila bien seca?",
+   "p": {
+    "pregunta": "¿Con qué <b>arrancó</b>?",
+    "opciones": [
+     "Axila sudada 💦",
+     "Axila bien seca ✅"
+    ],
+    "correcta": 1,
+    "heroe": "frasco",
+    "aroma": "citronela"
+   }
+  },
+  {
+   "id": "f3",
+   "plantilla": "paso",
+   "paso": 1,
+   "text": "Jugada uno: después del baño, se seca muy bien, sobre todo las axilas.",
+   "p": {
+    "n": 1,
+    "heroe": "toalla",
+    "titulo": "Sécate muy bien",
+    "giroHeroe": 0
+   }
+  },
+  {
+   "id": "f4",
+   "plantilla": "persona",
+   "paso": 2,
+   "text": "Jugada dos: un poquito en cada axila. Ni medio frasco, ni de afán.",
+   "p": {
+    "escenario": "cancha",
+    "accion": "mostrar",
+    "persona": {
+     "tono": 0,
+     "peinado": "corto",
+     "barba": true,
+     "ropa": "#2d6a4f",
+     "pelo": "#3a2a1e"
+    },
+    "frasco": true,
+    "aroma": "citronela",
+    "sticker": "¡UN POQUITO! ⚽",
+    "stickerY": 1380
+   }
+  },
+  {
+   "id": "f5",
+   "plantilla": "versus",
+   "text": "El antitranspirante tapa el sudor con aluminio. Este lo deja sudar, y cuida el olor.",
+   "p": {
+    "a": "frasco",
+    "b": "aerosol",
+    "aromaA": "citronela",
+    "etA": "Cuida el olor",
+    "etB": "Tapa el sudor"
+   }
+  },
+  {
+   "id": "f6",
+   "plantilla": "cancha",
+   "paso": 3,
+   "text": "Y la tres, minuto noventa: gol, abrazos, y él sigue oliendo a citronela.",
+   "p": {
+    "local": "NOVIO",
+    "visita": "MAL OLOR",
+    "goles": [
+     0,
+     0
+    ],
+    "minuto": "90'",
+    "gol": 0.3,
+    "aroma": "citronela",
+    "persona": {
+     "tono": 0,
+     "peinado": "corto",
+     "barba": true,
+     "ropa": "#2d6a4f",
+     "pelo": "#3a2a1e"
+    },
+    "sticker": "¡GOOOL! ⚽",
+    "stickerY": 1730
+   }
+  },
+  {
+   "id": "f7",
+   "plantilla": "ingredientes",
+   "text": "Hay dos aromas: citronela con árbol de té, o lavanda con manzanilla.",
+   "p": {
+    "aroma": "citronela",
+    "chips": [
+     "💚 Citronela",
+     "🌿 Árbol de té",
+     "💜 Lavanda",
+     "🌼 Manzanilla"
+    ]
+   }
+  },
+  {
+   "id": "f8",
+   "plantilla": "chiva",
+   "text": "Y el tuyo llega a tu barrio. Lo enviamos a toda Colombia, y pagas al recibir en la puerta.",
+   "p": {
+    "aroma": "lavanda",
+    "lugar": "TU BARRIO",
+    "sticker": "PAGAS AL RECIBIR 💵",
+    "stickerY": 1520
+   }
+  },
+  {
+   "id": "f9",
+   "plantilla": "comentario",
+   "text": "¿Y tú en qué equipo juegas? Comenta lavanda o citronela, y etiqueta a tu novio.",
+   "p": {
+    "heroe": "frasco2",
+    "palabra": "CITRONELA",
+    "encima": "¿LAVANDA o CITRONELA?"
+   }
+  }
+ ],
+ "durations": [
+  4.067,
+  4.458,
+  3.519,
+  3.059,
+  4.016,
+  3.609,
+  3.463,
+  4.205,
+  3.984
+ ],
+ "words": [
+  null,
+  [
+   {
+    "s": 0.0,
+    "e": 0.44
+   },
+   {
+    "s": 0.44,
+    "e": 0.82
+   },
+   {
+    "s": 0.82,
+    "e": 1.04
+   },
+   {
+    "s": 1.04,
+    "e": 1.4
+   },
+   {
+    "s": 1.4,
+    "e": 1.88
+   },
+   {
+    "s": 2.24,
+    "e": 2.54
+   },
+   {
+    "s": 2.54,
+    "e": 3.0
+   },
+   {
+    "s": 3.0,
+    "e": 3.38
+   },
+   {
+    "s": 3.38,
+    "e": 3.72
+   },
+   {
+    "s": 3.72,
+    "e": 3.86
+   },
+   {
+    "s": 3.86,
+    "e": 4.28
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.42
+   },
+   {
+    "s": 0.42,
+    "e": 0.64
+   },
+   {
+    "s": 0.64,
+    "e": 1.04
+   },
+   {
+    "s": 1.04,
+    "e": 1.26
+   },
+   {
+    "s": 1.26,
+    "e": 1.58
+   },
+   {
+    "s": 1.7,
+    "e": 1.78
+   },
+   {
+    "s": 1.78,
+    "e": 2.02
+   },
+   {
+    "s": 2.02,
+    "e": 2.12
+   },
+   {
+    "s": 2.12,
+    "e": 2.32
+   },
+   {
+    "s": 2.48,
+    "e": 2.64
+   },
+   {
+    "s": 2.64,
+    "e": 2.82
+   },
+   {
+    "s": 2.82,
+    "e": 2.98
+   },
+   {
+    "s": 2.98,
+    "e": 3.4
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.32
+   },
+   {
+    "s": 0.32,
+    "e": 0.54
+   },
+   {
+    "s": 0.68,
+    "e": 0.8
+   },
+   {
+    "s": 0.8,
+    "e": 0.96
+   },
+   {
+    "s": 0.96,
+    "e": 1.14
+   },
+   {
+    "s": 1.14,
+    "e": 1.26
+   },
+   {
+    "s": 1.26,
+    "e": 1.62
+   },
+   {
+    "s": 1.78,
+    "e": 1.88
+   },
+   {
+    "s": 1.88,
+    "e": 2.04
+   },
+   {
+    "s": 2.04,
+    "e": 2.42
+   },
+   {
+    "s": 2.56,
+    "e": 2.62
+   },
+   {
+    "s": 2.62,
+    "e": 2.72
+   },
+   {
+    "s": 2.72,
+    "e": 2.92
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "s": 0.2,
+    "e": 0.84
+   },
+   {
+    "s": 0.84,
+    "e": 1.1
+   },
+   {
+    "s": 1.1,
+    "e": 1.22
+   },
+   {
+    "s": 1.22,
+    "e": 1.48
+   },
+   {
+    "s": 1.48,
+    "e": 1.6
+   },
+   {
+    "s": 1.6,
+    "e": 2.04
+   },
+   {
+    "s": 2.36,
+    "e": 2.56
+   },
+   {
+    "s": 2.56,
+    "e": 2.68
+   },
+   {
+    "s": 2.68,
+    "e": 2.84
+   },
+   {
+    "s": 2.84,
+    "e": 3.26
+   },
+   {
+    "s": 3.26,
+    "e": 3.4
+   },
+   {
+    "s": 3.4,
+    "e": 3.64
+   },
+   {
+    "s": 3.64,
+    "e": 3.72
+   },
+   {
+    "s": 3.72,
+    "e": 3.9
+   }
+  ],
+  null,
+  null,
+  [
+   {
+    "s": 0.0,
+    "e": 0.18
+   },
+   {
+    "s": 0.18,
+    "e": 0.26
+   },
+   {
+    "s": 0.26,
+    "e": 0.48
+   },
+   {
+    "s": 0.48,
+    "e": 0.74
+   },
+   {
+    "s": 0.74,
+    "e": 0.98
+   },
+   {
+    "s": 0.98,
+    "e": 1.1
+   },
+   {
+    "s": 1.1,
+    "e": 1.42
+   },
+   {
+    "s": 1.56,
+    "e": 1.62
+   },
+   {
+    "s": 1.62,
+    "e": 1.88
+   },
+   {
+    "s": 1.88,
+    "e": 2.02
+   },
+   {
+    "s": 2.02,
+    "e": 2.12
+   },
+   {
+    "s": 2.12,
+    "e": 2.54
+   },
+   {
+    "s": 2.54,
+    "e": 2.9
+   },
+   {
+    "s": 2.9,
+    "e": 3.18
+   },
+   {
+    "s": 3.18,
+    "e": 3.28
+   },
+   {
+    "s": 3.28,
+    "e": 3.5
+   },
+   {
+    "s": 3.5,
+    "e": 3.66
+   },
+   {
+    "s": 3.66,
+    "e": 3.74
+   },
+   {
+    "s": 3.74,
+    "e": 3.88
+   }
+  ],
+  null
+ ]
+}

@@ -5477,3 +5477,120 @@ export function medusaInmortal(p = {}) { const { w, tk } = _medW(p, true); const
 export function medusas(p = {}) { const { w, tk } = _medW(p, true); const cs = ['#ff8fd1', '#b98cff', '#7fd8ff', '#ffb36b', '#9dffb0', '#ff6f91']; const L = cs.map((c, i) => { const m = medusaModel({ color: c, tentaculos: 12, largo: 1.6 }); const s = .45 + (i % 3) * .15; m.scale.setScalar(s); w.add(m); return { m, x: -2.2 + (i % 3) * 2.2 + (i > 2 ? 1.1 : 0), y: i > 2 ? -.6 : 1.4, z: i > 2 ? .4 : -1.2, f: i * .7 }; });
   w.userData.tick = t => { tk?.(t); L.forEach(q => { q.m.userData.pose(t + q.f, { pulso: 1.1 + q.f * .1 }); q.m.position.set(q.x + Math.sin(t * .4 + q.f) * .3, q.y + Math.sin(t * 1.2 + q.f) * .15 + t * .05, q.z); }); }; return w; }
 Object.assign(OBJETOS, { medusa: p => medusaSola(p), medusaSola: p => medusaSola(p), medusaNervios: p => medusaNervios(p), medusaNada: p => medusaNada(p), medusaInmortal: p => medusaInmortal(p), medusas: p => medusas(p) });
+
+// ======================= PÓDCAST (2026-12-16, formato CLIP DE PÓDCAST "mi novio vino a mi pódcast" + cierre "llegó en vivo al pódcast") =======================
+// p = {modo:'charla'|'cierre', persona {host, izquierda}, invitado {persona derecha}, habla (0 = host, 1 = invitado, 2 = los dos: su micrófono se enciende y salen las ondas de voz),
+//      episodio ('EP. 07 · EL DESODORANTE'), letrero ('EL PÓDCAST DE LOS DOS': neón en la pared), nombres:['YO','MI NOVIO'] (placas bajo cada uno), pregunta (html: tarjeta "PREGUNTA DEL EPISODIO" abajo),
+//      confesion ('CONFESIÓN #1': sello rojo que cae a mitad de escena) + tConf (fracción, .5), item (frasco, toalla, aerosol o cualquier OBJETOS: aparece sobre la mesa con rebote y chispas) + tItem (.25) + escalaItem,
+//      aroma, accionHost, accionInv, tCaja (cierre: fracción en que cae la caja, .18), sticker, stickerY, stickerT, zoom:'invitado'|'host' (la cámara hace el corte de "clip" hacia ese lado)}
+// Set: estudio de pódcast de noche: pared con paneles de espuma acústica (cuñas instanciadas en 2 tonos), tira LED del color de acento, letrero de neón, repisa con matica, lámpara y discos,
+// caja "ON AIR" que se enciende en rojo, mesa redonda de madera con 2 tazas con vapor, 2 MICRÓFONOS de pódcast en brazo articulado (base, brazo de 2 tramos, araña antivibración,
+// cápsula con rejilla y anillo LED que se enciende cuando esa persona habla) y AUDÍFONOS en las 2 personas. Capa: píldora del episodio con ● REC, ondas de voz (barras) bajo quien habla,
+// placas con nombre, tarjeta de pregunta y sello de confesión. Cierre: la caja de envío cae en la mesa entre los dos, la cinta se despega, se abre y el frasco salta frente a los micrófonos, los dos celebran y ON AIR parpadea.
+function _cssPodcast() { if (document.getElementById('cssPodcast')) return; const s = el('style', '', document.head); s.id = 'cssPodcast'; s.textContent = `
+.pdEp{position:absolute;left:50%;top:480px;transform:translateX(-50%);display:flex;gap:14px;align-items:center;font-family:P;font-weight:900;white-space:nowrap}
+.pdEp .rec{background:#e63946;color:#fff;font-size:28px;padding:9px 18px;border-radius:30px;display:flex;align-items:center;gap:10px}
+.pdEp .rec i{width:16px;height:16px;border-radius:50%;background:#fff;display:inline-block}
+.pdEp .ep{background:rgba(12,12,18,.82);color:#fff;font-size:30px;padding:10px 24px;border-radius:30px;border:3px solid var(--acento)}
+.pdOnda{position:absolute;top:1095px;width:300px;height:90px;display:flex;align-items:center;justify-content:center;gap:7px;transform:translateX(-50%)}
+.pdOnda b{display:block;width:12px;border-radius:8px;background:var(--acento);box-shadow:0 0 14px var(--acento)}
+.pdNom{position:absolute;top:1200px;transform:translateX(-50%);font-family:P;font-weight:900;font-size:34px;color:#111;background:#fff;padding:8px 22px;border-radius:14px;box-shadow:0 10px 26px rgba(0,0,0,.4);white-space:nowrap}
+.pdNom.on{background:var(--acento);color:#fff}
+.pdPreg{position:absolute;left:540px;top:1290px;width:860px;transform:translate(-50%,0);background:#fffdf6;border-radius:28px;padding:20px 36px 24px;box-sizing:border-box;box-shadow:0 24px 60px rgba(0,0,0,.45);font-family:P;color:#14121a;border-left:16px solid var(--acento)}
+.pdPreg .h{font-weight:800;font-size:26px;letter-spacing:3px;color:#777;margin-bottom:6px}
+.pdPreg .q{font-weight:900;font-size:48px;line-height:1.15}
+.pdPreg .q b{color:var(--acento);filter:brightness(.85)}
+.pdConf{position:absolute;left:540px;top:650px;transform:translate(-50%,0) rotate(-7deg);font-family:P;font-weight:900;font-size:62px;color:#e63946;border:9px solid #e63946;border-radius:18px;padding:6px 30px;background:rgba(255,255,255,.92);letter-spacing:3px;white-space:nowrap;box-shadow:0 14px 40px rgba(0,0,0,.35)}`; }
+function audifonosPod(pe, color) { const cab = pe.userData.cab; const g = new THREE.Group(); cab.add(g); const neg = M.std('#18181e', .35, .4), ac = M.std(color || PAL.acento, .4, .2);
+  const banda = mesh(new THREE.TorusGeometry(.66, .055, 10, 40, Math.PI), neg, 0, .08, -.04); g.add(banda); const acol = mesh(new THREE.TorusGeometry(.62, .03, 8, 40, Math.PI * .7), M.std('#3a3a44', .6), 0, .09, -.04); acol.rotation.z = Math.PI * .15; g.add(acol);
+  [-1, 1].forEach(s => { const c = mesh(new THREE.CylinderGeometry(.24, .24, .16, 24), neg, s * .64, .02, -.02); c.rotation.z = Math.PI / 2; g.add(c); const a = mesh(new THREE.CylinderGeometry(.18, .18, .03, 24), ac, s * .73, .02, -.02); a.rotation.z = Math.PI / 2; g.add(a); }); return g; }
+function micPodcast() { const g = new THREE.Group(); const neg = M.std('#16161b', .3, .6), met = new THREE.MeshStandardMaterial({ color: col('#9aa0a8'), roughness: .25, metalness: 1, envMap: ENV, envMapIntensity: 1.2 });
+  g.add(mesh(new THREE.CylinderGeometry(.08, .1, .14, 12), neg, 0, .07, 0)); // abrazadera a la mesa
+  const t1 = mesh(new THREE.CylinderGeometry(.025, .025, .9, 8), met, 0, .55, 0); t1.rotation.z = -.25; t1.position.x = .11; g.add(t1);
+  const cod = mesh(new THREE.SphereGeometry(.05, 10, 8), neg, .22, .98, 0); g.add(cod); const t2 = mesh(new THREE.CylinderGeometry(.022, .022, .8, 8), met, .55, 1.12, 0); t2.rotation.z = -1.2; g.add(t2);
+  const mic = new THREE.Group(); mic.position.set(.9, 1.2, 0); g.add(mic); // araña + cápsula
+  const ara = mesh(new THREE.TorusGeometry(.17, .015, 6, 24), met); ara.rotation.y = Math.PI / 2; mic.add(ara);
+  const cap = mesh(new THREE.CapsuleGeometry(.11, .34, 6, 16), neg); mic.add(cap);
+  const rej = mesh(new THREE.CylinderGeometry(.118, .118, .26, 20, 6, true), new THREE.MeshStandardMaterial({ color: col('#5d6168'), roughness: .5, metalness: .8, wireframe: true }), 0, .12, 0); mic.add(rej);
+  const led = mesh(new THREE.TorusGeometry(.12, .02, 6, 24), new THREE.MeshBasicMaterial({ color: col(PAL.acento), transparent: true, opacity: .15 }), 0, -.1, 0); led.rotation.x = Math.PI / 2; mic.add(led);
+  const ledG = glow(PAL.acento, .7, 0); ledG.position.set(0, -.08, .05); mic.add(ledG);
+  g.userData = { mic, led, ledG }; return g; }
+def('podcast', (p) => { _cssPodcast();
+  const cierre = p.modo === 'cierre'; const E = estudio({ bg: '#0d0b12', fogNear: 16, fogFar: 40, halo: PAL.acento }); const sc = E.sc, cam = E.cam; const cp = capa(); cam.userData.off = 0; E.piso.visible = false; E.motas.visible = false; E.halo.visible = false;
+  const piso = mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshStandardMaterial({ color: col('#2a2220'), roughness: .6, envMap: ENV, envMapIntensity: .2 })); piso.rotation.x = -Math.PI / 2; sc.add(piso);
+  const alfombra = mesh(new THREE.CircleGeometry(3.6, 48), M.std('#3a2f4a', .95), 0, .01, .2); alfombra.rotation.x = -Math.PI / 2; sc.add(alfombra);
+  // pared con espuma acústica (cuñas instanciadas en 2 tonos) por paneles
+  sc.add(mesh(new THREE.PlaneGeometry(30, 14), M.std('#1b1822', .9), 0, 6, -4.6));
+  const cuna = new THREE.ConeGeometry(.2, .26, 4); cuna.rotateX(Math.PI / 2); cuna.rotateZ(Math.PI / 4); const N = 2 * 7 * 7; const imA = new THREE.InstancedMesh(cuna, M.std('#2c2638', .95), N), imB = new THREE.InstancedMesh(cuna, M.std(PAL.acento, .9), N); const o = new THREE.Object3D(); let ia = 0, ib = 0;
+  [[-3.6, 4.6], [3.6, 4.6]].forEach(([cx, cy], pi) => { for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) { o.position.set(cx - 1.5 + c * .5, cy - 1.5 + r * .5, -4.45); o.rotation.set(0, 0, ((r + c) % 2) * Math.PI / 2); o.updateMatrix(); const b = (pi === 1 && (r + c) % 5 === 0) || (pi === 0 && (r * 3 + c) % 7 === 0); if (b) imB.setMatrixAt(ib++, o.matrix); else imA.setMatrixAt(ia++, o.matrix); } });
+  imA.count = ia; imB.count = ib; imB.material = new THREE.MeshStandardMaterial({ color: col(PAL.acento), roughness: .8, emissive: col(PAL.acento), emissiveIntensity: .12 }); sc.add(imA); sc.add(imB);
+  [-3.6, 3.6].forEach(x => sc.add(mesh(rbox(3.7, 3.7, .08, .04), M.std('#121018', .8), x, 4.6, -4.52)));
+  const led = mesh(new THREE.BoxGeometry(14, .05, .05), M.neon(PAL.acento), 0, 2.2, -4.4); sc.add(led); const ledG = glow(PAL.acento, 7, .2); ledG.position.set(0, 2.3, -4.3); ledG.scale.set(4, .6, 1); sc.add(ledG);
+  let neon = null; try { neon = letreroNeon(p.letrero || 'EL PÓDCAST DE LOS DOS', PAL.acento); neon.position.set(0, 4.75, -4.35); neon.scale.setScalar(.5); sc.add(neon); } catch (e) { neon = null; }
+  // ON AIR
+  const onTex = canvasTex(512, 160, (c, w, h) => { c.fillStyle = '#2a0a0e'; rr(c, 0, 0, w, h, 26); c.fill(); c.strokeStyle = '#ff3b4e'; c.lineWidth = 10; rr(c, 8, 8, w - 16, h - 16, 20); c.stroke(); c.fillStyle = '#ffdfe2'; c.font = '900 92px P'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('ON AIR', w / 2, h / 2 + 4); });
+  const onAir = new THREE.Mesh(new THREE.PlaneGeometry(1.5, .47), new THREE.MeshBasicMaterial({ map: onTex, transparent: true, toneMapped: false })); onAir.position.set(-1.95, 3.65, -4.3); sc.add(onAir); const onG = glow('#ff3b4e', 2.2, .3); onG.position.set(-1.95, 3.65, -4.2); sc.add(onG);
+  // repisa con matica, discos y lámpara
+  const madera = M.std('#7a4f33', .55); sc.add(mesh(rbox(3, .1, .5, .03), madera, 3.4, 6.35, -4.25));
+  const mat = new THREE.Group(); mat.position.set(4.3, 6.4, -4.2); sc.add(mat); mat.add(mesh(new THREE.CylinderGeometry(.24, .19, .4, 16), M.std('#e9e4da', .7), 0, .2, 0)); for (let i = 0; i < 7; i++) { const h = hoja(['#3f8f46', '#5fae4f'][i % 2], .5); h.position.set(Math.sin(i * 2.4) * .16, .6 + (i % 3) * .15, Math.cos(i * 2.4) * .16); h.rotation.set(Math.sin(i) * .5, i * 2.4, Math.cos(i * 1.3) * .6); mat.add(h); }
+  ['#e9c46a', '#2a9d8f', '#e76f51'].forEach((c, i) => { const d = mesh(new THREE.CylinderGeometry(.32, .32, .03, 28), M.std('#111', .3), 2.6 + i * .12, 6.75, -4.3 + i * .01); d.rotation.x = Math.PI / 2; d.rotation.z = -.15 + i * .12; sc.add(d); const l = mesh(new THREE.CylinderGeometry(.1, .1, .035, 20), M.std(c, .5), 0, 0, 0); d.add(l); });
+  const lamp = new THREE.Group(); lamp.position.set(3.4, 6.4, -4.1); sc.add(lamp); lamp.add(mesh(new THREE.CylinderGeometry(.12, .15, .5, 12), M.oro(), 0, .25, 0)); lamp.add(mesh(new THREE.CylinderGeometry(.18, .34, .36, 20, 1, true), M.std('#f6e7c8', .8, 0, '#f2c46d'), 0, .65, 0)); const lG = glow('#ffd28a', 1.6, .45); lG.position.set(3.4, 7.0, -4.0); sc.add(lG);
+  const luzC = new THREE.PointLight(col('#ffe3c4'), 16, 16, 1.4); luzC.position.set(0, 5.5, 3.5); sc.add(luzC); const luzA = new THREE.PointLight(col(PAL.acento), 10, 12, 1.6); luzA.position.set(0, 3, -3); sc.add(luzA);
+  // mesa redonda
+  const HM = 1.22; sc.add(mesh(new THREE.CylinderGeometry(1.95, 1.95, .1, 48), M.std('#8a5a3a', .45), 0, HM, .55)); sc.add(mesh(new THREE.CylinderGeometry(.16, .22, HM, 16), M.std('#1a1a1f', .4, .5), 0, HM / 2, .55));
+  const top = HM + .05;
+  const tazas = [-1, 1].map(s => { const tz = new THREE.Group(); tz.position.set(s * 1.25, top, 1.25); sc.add(tz); tz.add(mesh(new THREE.CylinderGeometry(.15, .12, .3, 18), M.std(s < 0 ? '#f4f1ea' : PAL.acento, .4), 0, .15, 0)); const as = mesh(new THREE.TorusGeometry(.08, .025, 8, 16), M.std(s < 0 ? '#f4f1ea' : PAL.acento, .4), s * .17, .16, 0); tz.add(as);
+    const v = []; for (let i = 0; i < 4; i++) { const g2 = glow('#ffffff', .35, 0); g2.material.blending = THREE.NormalBlending; tz.add(g2); v.push(g2); } return v; });
+  // personas con audífonos
+  const host = persona({ tono: 1, peinado: 'largo', ropa: '#2a6f97', ...(p.persona || {}) }); host.position.set(-1.35, 0, -.35); host.rotation.y = .38; sc.add(host); audifonosPod(host);
+  const inv = persona({ tono: 3, peinado: 'rizos', barba: true, ropa: '#1d4e89', ...(p.invitado || {}) }); inv.position.set(1.35, 0, -.35); inv.rotation.y = -.38; sc.add(inv); audifonosPod(inv);
+  const mics = [-1, 1].map(s => { const m = micPodcast(); m.scale.setScalar(.72); m.position.set(s * .6, top, 1.0); m.rotation.y = s < 0 ? Math.PI : 0; sc.add(m); m.userData.mic.rotation.set(0, 0, .35); return m; });
+  // item o caja
+  let it = null; if (p.item && !cierre) { const H = p.item === 'frasco' ? { obj: frasco({ aroma: p.aroma }), anim: (t) => animFrasco(H.obj, t, { expr: 'feliz', hablar: .2 }) } : crearHeroe(p.item, { ...p, giroHeroe: 0 }); const w = new THREE.Group(); w.add(H.obj); if (p.item !== 'frasco') H.obj.position.y = 0; sc.add(w); it = { w, H, esc: p.escalaItem || (p.item === 'frasco' ? .42 : .5) }; }
+  let cj = null, fr = null; if (cierre) { cj = cajaEnvio({}); cj.userData.abrir(0); cj.userData.cinta.scale.x = 1; cj.userData.cinta2.scale.y = 1; cj.scale.setScalar(.36); sc.add(cj); fr = frasco({ aroma: p.aroma }); fr.scale.setScalar(.001); sc.add(fr); }
+  const chis = chispasN(sc, 18);
+  // capa
+  const ep = el('div', 'pdEp', cp); const rec = el('div', 'rec', ep, '<i></i>REC'); el('div', 'ep', ep, '🎙️ ' + (p.episodio || 'EP. 07 · EL DESODORANTE'));
+  const xs = [330, 750]; const nombres = p.nombres || ['YO', 'MI NOVIO']; const noms = nombres.map((n, i) => { const e = el('div', 'pdNom', cp, n); e.style.left = xs[i] + 'px'; return e; });
+  const ondas = [0, 1].map(i => { const e = el('div', 'pdOnda', cp); e.style.left = xs[i] + 'px'; const bs = []; for (let k = 0; k < 13; k++) bs.push(el('b', '', e)); return { e, bs }; });
+  const preg = p.pregunta ? el('div', 'pdPreg', cp, `<div class="h">PREGUNTA DEL EPISODIO</div><div class="q">${p.pregunta}</div>`) : null;
+  const conf = p.confesion ? el('div', 'pdConf', cp, p.confesion) : null;
+  const st = p.sticker ? sticker(cp, p.sticker, { y: p.stickerY || (preg ? 1150 : 1500), cls: 'grande', rot: -5 }) : null;
+  const habla = p.habla ?? 1;
+  return { sc, cam, cp, upd(t, d) { E.tick(t);
+    const tC = d * (p.tCaja ?? .18); const kAbre = cierre ? eout(win(t, tC + .9, tC + 1.3)) : 0; const tJ = tC + 1.25; const fiesta = cierre && t > tJ + .3;
+    // quién habla: boca, LED del micrófono, ondas y placas
+    [host, inv].forEach((pe, i) => { const on = !fiesta && (habla === 2 || habla === i); const acc = fiesta ? 'celebrar' : (i === 0 ? (p.accionHost || (on ? 'hablar' : 'idle')) : (p.accionInv || (on ? 'hablar' : 'idle')));
+      animPersona(pe, t, { accion: acc, k: 1, hablar: on ? .8 : 0, fase: i * 1.7 }); if (!on && !fiesta) pe.userData.cab.rotation.y += (i === 0 ? .25 : -.25);
+      const u = mics[i].userData; u.led.material.opacity = on ? .7 + .3 * Math.sin(t * 12) : .12; u.ledG.material.opacity = on ? .55 : 0;
+      noms[i].classList.toggle('on', on); noms[i].style.opacity = win(t, .1, .35);
+      ondas[i].e.style.opacity = on ? win(t, .1, .3) : 0; ondas[i].bs.forEach((b, k) => { const h = on ? 14 + 70 * Math.abs(Math.sin(t * (9 + k * 1.3) + k * .9)) * (1 - Math.abs(k - 6) / 9) : 10; b.style.height = h + 'px'; }); });
+    // tazas con vapor, ON AIR, LED
+    tazas.forEach(v => v.forEach((s, i) => { const ph = (t * .5 + i / 4) % 1; s.position.set(Math.sin(i * 2 + t) * .05, .35 + ph * .9, 0); s.scale.setScalar(.3 + ph * .6); s.material.opacity = .25 * Math.sin(ph * Math.PI); }));
+    const parp = fiesta ? (Math.sin(t * 16) > 0 ? 1 : .25) : .85 + .15 * Math.sin(t * 3); onAir.material.opacity = parp; onG.material.opacity = .25 * parp;
+    if (neon) neon.traverse(q => { if (q.isSprite && q.material) q.material.opacity = .3 + .1 * Math.sin(t * 7); });
+    ledG.material.opacity = .16 + .05 * Math.sin(t * 2);
+    rec.querySelector('i').style.opacity = Math.sin(t * 6) > 0 ? 1 : .2; ep.style.opacity = win(t, 0, .2);
+    // item
+    if (it) { const tI = d * (p.tItem ?? .25); const k = win(t, tI, tI + .45); it.w.visible = t > tI; const y0 = top + .05; it.w.position.set(0, lerp(y0 + 3.2, y0, k * k) + (k >= 1 ? Math.abs(Math.sin((t - tI - .45) * 9)) * .16 * Math.exp(-(t - tI - .45) * 4) : 0), .95); it.w.rotation.y = (k < 1 ? k * 4 : Math.sin(t * 1.5) * .15); it.w.scale.setScalar(it.esc); it.H.anim?.(t, d); animChispas(chis, tI + .45, t, 0, y0 + .5, 1.5); }
+    // cierre: caja que cae a la mesa, se abre y sale el frasco
+    if (cierre) { const kc = win(t, tC, tC + .5); cj.visible = t > tC; cj.position.set(0, lerp(top + 4, top, kc * kc) + (kc >= 1 ? Math.abs(Math.sin((t - tC - .5) * 10)) * .14 * Math.exp(-(t - tC - .5) * 5) : 0), .85); cj.rotation.y = .35 + (1 - kc) * 1.5;
+      const u = cj.userData; const kT = win(t, tC + .55, tC + .9); u.cinta.scale.x = Math.max(.001, 1 - kT); u.cinta.position.x = -u.w / 2 - .08 + (u.w + .16) * kT; u.cinta2.scale.y = Math.max(.001, 1 - kT); u.abrir(kAbre);
+      const kJ = win(t, tJ, tJ + .7); fr.visible = t > tJ - .05; if (fr.visible) { const kk = eout(kJ); fr.position.set(0, lerp(top + .3, top + .02, kk) + Math.sin(kJ * Math.PI) * 1.4, lerp(.85, 1.45, kk)); fr.scale.setScalar(lerp(.15, .46, kk)); fr.rotation.y = kJ < 1 ? kJ * Math.PI * 2 : Math.sin(t * 2) * .15; animFrasco(fr, t, { expr: 'feliz', saluda: t > tJ + 1, brazosArriba: t > tJ + .6 && t < tJ + 1, hablar: .1 }); }
+      animChispas(chis, tJ + .7, t, 0, top + .9, 1.7); }
+    // cámara: plano general con empuje lento; 'zoom' = corte tipo clip hacia un lado a la mitad
+    const z = p.zoom === 'invitado' ? 1 : p.zoom === 'host' ? -1 : 0; const kz = z ? eout(win(t, d * .45, d * .45 + .12)) : 0;
+    camara(cam, t, 0, d, [.3, 4.1, 13.6], [0, 3.9, 12.4], [0, 2.75, 0], [0, 2.75, 0]);
+    if (kz) { cam.position.x += z * 1.35 * kz; cam.position.z -= 1.9 * kz; cam.position.y -= .1 * kz; cam.lookAt(z * 1.25 * kz, 2.75 - .3 * kz, 0); }
+    if (cierre && t > tC + .5 && t < tC + .7) cam.position.y += Math.sin(t * 70) * .03;
+    if (preg) { const k0 = win(t, .15, .45); preg.style.opacity = k0; preg.style.transform = `translate(-50%,${(1 - eout(k0)) * 140}px)`; }
+    if (conf) { const tc = d * (p.tConf ?? .5); const kk = win(t, tc, tc + .22); conf.style.opacity = kk > 0 ? 1 : 0; conf.style.transform = `translate(-50%,0) rotate(-7deg) scale(${lerp(2.4, 1, eout(kk))})`; }
+    if (st) st.set(win(t, p.stickerT ?? d * .62, (p.stickerT ?? d * .62) + .3)); } };
+});
+SFX.podcast = (st, d, p) => { const e = [{ t: st + .03, tipo: 'clic' }];
+  if (p.item && p.modo !== 'cierre') e.push({ t: st + d * (p.tItem ?? .25) + .45, tipo: 'golpe' });
+  if (p.confesion) e.push({ t: st + d * (p.tConf ?? .5), tipo: 'sello' });
+  if (p.zoom) e.push({ t: st + d * .45, tipo: 'whoosh' });
+  if (p.modo === 'cierre') { const tC = d * (p.tCaja ?? .18); e.push({ t: st + tC - .2, tipo: 'whoosh' }, { t: st + tC + .5, tipo: 'golpe' }, { t: st + tC + .55, tipo: 'cinta' }, { t: st + tC + 1.25, tipo: 'pop' }, { t: st + tC + 1.6, tipo: 'aplausos', d: Math.max(1, d - tC - 1.8) }); }
+  if (p.sticker) e.push({ t: st + (p.stickerT ?? d * .62), tipo: 'pop' }); return e; };
+Object.assign(API, { audifonosPod, micPodcast }); // (2026-12-16)
