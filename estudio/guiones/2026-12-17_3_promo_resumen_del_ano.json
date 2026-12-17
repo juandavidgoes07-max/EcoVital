@@ -1,0 +1,564 @@
+{
+ "formato": "v2",
+ "tipo": "promo",
+ "paleta": "menta",
+ "pasos": 3,
+ "marca": true,
+ "resaltar": [
+  "resumen",
+  "novio",
+  "citronela",
+  "secarse",
+  "poquito",
+  "aluminio",
+  "hueles",
+  "colombia"
+ ],
+ "scenes": [
+  {
+   "id": "r1",
+   "plantilla": "resumen",
+   "text": "Le hice a mi novio su resumen del año, pero de su desodorante. Espera el dato tres.",
+   "paso": 0,
+   "p": {
+    "modo": "intro",
+    "tarjeta": 1,
+    "persona": {
+     "tono": 0,
+     "peinado": "corto",
+     "barba": true,
+     "ropa": "#2d6a4f",
+     "pelo": "#3a2a1a"
+    },
+    "colores": [
+     "#3ee6b3",
+     "#1b4dd6"
+    ],
+    "titulo": "SU RESUMEN|DEL AÑO",
+    "escalaPersona": 0.9
+   }
+  },
+  {
+   "id": "r2",
+   "plantilla": "quiz",
+   "text": "Primero adivina: ¿qué aroma usó más este año?",
+   "paso": 0,
+   "p": {
+    "pregunta": "¿Qué aroma usó<br><b>más</b> este año?",
+    "opciones": [
+     "Lavanda",
+     "Citronela"
+    ],
+    "correcta": 1,
+    "heroe": "frasco",
+    "aroma": "citronela"
+   }
+  },
+  {
+   "id": "r3",
+   "plantilla": "resumen",
+   "text": "Dato uno: su aroma más usado fue citronela con árbol de té, fresquito todo el día.",
+   "paso": 1,
+   "p": {
+    "modo": "dato",
+    "tarjeta": 2,
+    "kicker": "SU AROMA DEL AÑO",
+    "valor": "CITRONELA",
+    "tamValor": 118,
+    "sub": "con árbol de té 🌿",
+    "heroe": "frasco2",
+    "aroma": "citronela",
+    "colores": [
+     "#3ee6b3",
+     "#0f7a5a"
+    ]
+   }
+  },
+  {
+   "id": "r4",
+   "plantilla": "resumen",
+   "text": "Dato dos: su rutina top. Bañarse, secarse muy bien, y un poquito en cada axila.",
+   "paso": 2,
+   "p": {
+    "modo": "top",
+    "tarjeta": 3,
+    "kicker": "SU RUTINA TOP",
+    "lista": [
+     [
+      "Bañarse",
+      1
+     ],
+     [
+      "Secarse muy bien",
+      0.88
+     ],
+     [
+      "Un poquito por axila",
+      0.76
+     ]
+    ],
+    "heroe": "toalla",
+    "escalaHeroe": 0.8,
+    "heroeY": 0.9,
+    "colores": [
+     "#ffb21e",
+     "#d6451b"
+    ]
+   }
+  },
+  {
+   "id": "r5",
+   "plantilla": "sello",
+   "text": "Y su sello del año: cero aluminio. No te tapa el sudor, cuida tu olor.",
+   "paso": 2,
+   "p": {
+    "heroe": "frasco",
+    "aroma": "citronela",
+    "texto": "SIN ALUMINIO",
+    "tipo": "realidad"
+   }
+  },
+  {
+   "id": "r6",
+   "plantilla": "resumen",
+   "text": "Dato tres: la frase que más le dijeron este año. ¿A qué hueles?",
+   "paso": 3,
+   "p": {
+    "modo": "dato",
+    "tarjeta": 4,
+    "kicker": "LA FRASE DEL AÑO",
+    "valor": "¿A QUÉ<br>HUELES?",
+    "tamValor": 110,
+    "persona": {
+     "tono": 0,
+     "peinado": "corto",
+     "barba": true,
+     "ropa": "#2d6a4f",
+     "pelo": "#3a2a1a"
+    },
+    "accion": "celebrar",
+    "colores": [
+     "#ff6f91",
+     "#6a2bd6"
+    ],
+    "escalaPersona": 0.82
+   }
+  },
+  {
+   "id": "r7",
+   "plantilla": "persona",
+   "text": "Por eso ya pidió otro de lavanda, para regalarlo en Navidad.",
+   "paso": 3,
+   "p": {
+    "escenario": "calle",
+    "accion": "celebrar",
+    "persona": {
+     "tono": 0,
+     "peinado": "corto",
+     "barba": true,
+     "ropa": "#2d6a4f",
+     "pelo": "#3a2a1a"
+    },
+    "frasco": true,
+    "aroma": "lavanda",
+    "sticker": "¡PARA REGALAR! 🎁",
+    "stickerY": 1640
+   }
+  },
+  {
+   "id": "r8",
+   "plantilla": "resumen",
+   "text": "Que tu próximo año huela así de rico. Lo enviamos a toda Colombia, y pagas cuando te llega a la puerta.",
+   "paso": 3,
+   "p": {
+    "modo": "cierre",
+    "tarjeta": 5,
+    "kicker": "TU 2027 HUELE A…",
+    "aroma": "lavanda",
+    "tCaja": 0.18,
+    "colores": [
+     "#b98cff",
+     "#1b4dd6"
+    ],
+    "sticker": "PAGAS AL RECIBIR 📦",
+    "stickerY": 1700,
+    "stickerT": 3.2
+   }
+  },
+  {
+   "id": "r9",
+   "plantilla": "comentario",
+   "text": "¿Y cuál sería tu resumen? Comenta lavanda o citronela, y mándale esto a tu novio.",
+   "paso": 3,
+   "p": {
+    "heroe": "frasco",
+    "aroma": "citronela",
+    "palabra": "CITRONELA"
+   }
+  }
+ ],
+ "durations": [
+  4.125,
+  2.864,
+  3.741,
+  4.524,
+  3.414,
+  3.407,
+  2.586,
+  5.095,
+  3.853
+ ],
+ "words": [
+  [
+   {
+    "s": 0.0,
+    "e": 0.24
+   },
+   {
+    "s": 0.24,
+    "e": 0.42
+   },
+   {
+    "s": 0.42,
+    "e": 0.52
+   },
+   {
+    "s": 0.52,
+    "e": 0.6
+   },
+   {
+    "s": 0.6,
+    "e": 0.86
+   },
+   {
+    "s": 0.86,
+    "e": 0.96
+   },
+   {
+    "s": 0.96,
+    "e": 1.26
+   },
+   {
+    "s": 1.26,
+    "e": 1.42
+   },
+   {
+    "s": 1.42,
+    "e": 1.6
+   },
+   {
+    "s": 1.9,
+    "e": 2.14
+   },
+   {
+    "s": 2.14,
+    "e": 2.26
+   },
+   {
+    "s": 2.26,
+    "e": 2.36
+   },
+   {
+    "s": 2.36,
+    "e": 2.88
+   },
+   {
+    "s": 3.14,
+    "e": 3.46
+   },
+   {
+    "s": 3.46,
+    "e": 3.54
+   },
+   {
+    "s": 3.54,
+    "e": 3.66
+   },
+   {
+    "s": 3.66,
+    "e": 3.9
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.42
+   },
+   {
+    "s": 0.42,
+    "e": 0.8
+   },
+   {
+    "s": 1.0,
+    "e": 1.06
+   },
+   {
+    "s": 1.06,
+    "e": 1.26
+   },
+   {
+    "s": 1.26,
+    "e": 1.6
+   },
+   {
+    "s": 1.6,
+    "e": 1.74
+   },
+   {
+    "s": 1.74,
+    "e": 1.98
+   },
+   {
+    "s": 1.98,
+    "e": 2.22
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.34
+   },
+   {
+    "s": 0.34,
+    "e": 0.56
+   },
+   {
+    "s": 0.84,
+    "e": 0.92
+   },
+   {
+    "s": 0.92,
+    "e": 1.06
+   },
+   {
+    "s": 1.06,
+    "e": 1.22
+   },
+   {
+    "s": 1.22,
+    "e": 1.54
+   },
+   {
+    "s": 1.54,
+    "e": 1.66
+   },
+   {
+    "s": 1.66,
+    "e": 2.06
+   },
+   {
+    "s": 2.06,
+    "e": 2.22
+   },
+   {
+    "s": 2.22,
+    "e": 2.42
+   },
+   {
+    "s": 2.42,
+    "e": 2.52
+   },
+   {
+    "s": 2.52,
+    "e": 2.66
+   },
+   {
+    "s": 2.78,
+    "e": 3.14
+   },
+   {
+    "s": 3.14,
+    "e": 3.34
+   },
+   {
+    "s": 3.34,
+    "e": 3.48
+   },
+   {
+    "s": 3.48,
+    "e": 3.62
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.38
+   },
+   {
+    "s": 0.38,
+    "e": 0.66
+   },
+   {
+    "s": 0.88,
+    "e": 0.98
+   },
+   {
+    "s": 0.98,
+    "e": 1.34
+   },
+   {
+    "s": 1.34,
+    "e": 1.54
+   },
+   {
+    "s": 1.76,
+    "e": 2.36
+   },
+   {
+    "s": 2.54,
+    "e": 2.84
+   },
+   {
+    "s": 2.84,
+    "e": 2.98
+   },
+   {
+    "s": 2.98,
+    "e": 3.2
+   },
+   {
+    "s": 3.2,
+    "e": 3.42
+   },
+   {
+    "s": 3.42,
+    "e": 3.5
+   },
+   {
+    "s": 3.5,
+    "e": 3.7
+   },
+   {
+    "s": 3.7,
+    "e": 3.9
+   },
+   {
+    "s": 3.9,
+    "e": 4.04
+   },
+   {
+    "s": 4.04,
+    "e": 4.38
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.18
+   },
+   {
+    "s": 0.18,
+    "e": 0.26
+   },
+   {
+    "s": 0.26,
+    "e": 0.5
+   },
+   {
+    "s": 0.5,
+    "e": 0.62
+   },
+   {
+    "s": 0.62,
+    "e": 0.82
+   },
+   {
+    "s": 1.0,
+    "e": 1.24
+   },
+   {
+    "s": 1.24,
+    "e": 1.68
+   },
+   {
+    "s": 1.8,
+    "e": 1.98
+   },
+   {
+    "s": 1.98,
+    "e": 2.08
+   },
+   {
+    "s": 2.08,
+    "e": 2.28
+   },
+   {
+    "s": 2.28,
+    "e": 2.38
+   },
+   {
+    "s": 2.38,
+    "e": 2.66
+   },
+   {
+    "s": 2.76,
+    "e": 2.92
+   },
+   {
+    "s": 2.92,
+    "e": 3.06
+   },
+   {
+    "s": 3.06,
+    "e": 3.3
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.34
+   },
+   {
+    "s": 0.34,
+    "e": 0.52
+   },
+   {
+    "s": 0.9,
+    "e": 1.02
+   },
+   {
+    "s": 1.02,
+    "e": 1.26
+   },
+   {
+    "s": 1.26,
+    "e": 1.42
+   },
+   {
+    "s": 1.42,
+    "e": 1.58
+   },
+   {
+    "s": 1.58,
+    "e": 1.66
+   },
+   {
+    "s": 1.66,
+    "e": 1.98
+   },
+   {
+    "s": 1.98,
+    "e": 2.12
+   },
+   {
+    "s": 2.12,
+    "e": 2.34
+   },
+   {
+    "s": 2.64,
+    "e": 2.78
+   },
+   {
+    "s": 2.78,
+    "e": 2.92
+   },
+   {
+    "s": 2.92,
+    "e": 3.18
+   }
+  ],
+  null,
+  null,
+  null
+ ]
+}

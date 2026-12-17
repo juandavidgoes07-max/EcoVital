@@ -294,6 +294,10 @@ def efectos(ev, dur, sr=44100):
                 m = (t >= kk) & (t < kk + .07); tt = t[m] - kk; n = rng.standard_normal(m.sum()); y = np.zeros_like(n); acc = 0
                 for j in range(len(n)): acc += .25 * (n[j] - acc); y[j] = n[j] - acc
                 sig[m] += .18 * y * np.sin(np.pi * tt / .07); kk += .13 + (.25 if rng.random() < .3 else 0)
+        elif e["tipo"] == "hipo":  # (2026-12-17) hipopótamo: "huh-huh-HUUU" (bufidos graves con armónicos que suben y bajan, como su llamado)
+            for j, (dl, L, f0, a) in enumerate(((0, .16, 95, .16), (.22, .16, 100, .16), (.44, .16, 105, .17), (.68, .55, 120, .22))):
+                kk = st + dl; m = (t >= kk) & (t < kk + L); tt = t[m] - kk; f = f0 + 40 * np.sin(np.pi * tt / L) - (30 * tt / L if j == 3 else 0); ph = 2 * np.pi * np.cumsum(f) / sr
+                env = np.sin(np.pi * tt / L) ** .7; sig[m] += a * env * (np.sin(ph) + .6 * np.sin(2 * ph) + .35 * np.sin(3 * ph) + .2 * np.sign(np.sin(ph))) * (1 + .3 * np.sin(2 * np.pi * 28 * tt)) + .04 * env * rng.standard_normal(m.sum())
         elif e["tipo"] == "teclas":
             for kk in np.arange(st, st + e.get("d", 1), .11):
                 m = (t >= kk) & (t < kk + .03); sig[m] += .35 * rng.standard_normal(m.sum()) * np.exp(-(t[m] - kk) * 200)
