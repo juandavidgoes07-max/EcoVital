@@ -1,0 +1,406 @@
+{
+ "formato": "v2",
+ "tipo": "promo",
+ "paleta": "noche",
+ "pasos": 3,
+ "marca": true,
+ "resaltar": [
+  "novio",
+  "rico",
+  "novena",
+  "pruebas",
+  "citronela",
+  "seca",
+  "poquito",
+  "aluminio",
+  "colombia"
+ ],
+ "scenes": [
+  {
+   "id": "n1",
+   "plantilla": "juicio",
+   "text": "Demandaron a mi novio por oler demasiado rico en la novena. Señoría, tengo pruebas.",
+   "paso": 0,
+   "p": {
+    "modo": "acusado",
+    "persona": {
+     "tono": 2,
+     "peinado": "rizos",
+     "barba": true,
+     "ropa": "#1d4e89",
+     "pelo": "#1a120d"
+    },
+    "golpe": 0.55,
+    "sticker": "¿OLER RICO? 🔨",
+    "stickerY": 1620,
+    "stickerT": 2.2
+   }
+  },
+  {
+   "id": "n2",
+   "plantilla": "quiz",
+   "text": "Antes de las pruebas: ¿tú qué crees que usa mi novio?",
+   "paso": 0,
+   "p": {
+    "pregunta": "¿Qué usa<br><b>mi novio</b>?",
+    "opciones": [
+     "Perfume",
+     "Desodorante natural",
+     "Nada"
+    ],
+    "correcta": 1,
+    "heroe": "frasco",
+    "aroma": "citronela"
+   }
+  },
+  {
+   "id": "n3",
+   "plantilla": "juicio",
+   "text": "Prueba uno: bailó toda la novena, y su camiseta sigue oliendo a citronela.",
+   "paso": 1,
+   "p": {
+    "modo": "prueba",
+    "persona": {
+     "tono": 2,
+     "peinado": "rizos",
+     "barba": true,
+     "ropa": "#1d4e89",
+     "pelo": "#1a120d"
+    },
+    "prueba": {
+     "heroe": "camiseta",
+     "n": 1,
+     "mancha": false,
+     "escala": 0.42
+    },
+    "golpe": 0.8
+   }
+  },
+  {
+   "id": "n4",
+   "plantilla": "juicio",
+   "text": "Prueba dos: la toalla. Antes de aplicarlo, se seca muy bien la axila.",
+   "paso": 2,
+   "p": {
+    "modo": "prueba",
+    "persona": {
+     "tono": 2,
+     "peinado": "rizos",
+     "barba": true,
+     "ropa": "#1d4e89",
+     "pelo": "#1a120d"
+    },
+    "prueba": {
+     "heroe": "toalla",
+     "n": 2,
+     "escala": 0.5
+    },
+    "golpe": 0.8
+   }
+  },
+  {
+   "id": "n5",
+   "plantilla": "persona",
+   "text": "Prueba tres: confesó que se pone solo un poquito en cada axila.",
+   "paso": 3,
+   "p": {
+    "escenario": "habitacion",
+    "accion": "aplicar",
+    "persona": {
+     "tono": 2,
+     "peinado": "rizos",
+     "barba": true,
+     "ropa": "#1d4e89",
+     "pelo": "#1a120d"
+    },
+    "frasco": true,
+    "aroma": "citronela",
+    "sticker": "¡UN POQUITO! 🤏",
+    "stickerY": 1640
+   }
+  },
+  {
+   "id": "n6",
+   "plantilla": "versus",
+   "text": "Y no lleva aluminio: no te tapa el sudor, cuida tu olor.",
+   "paso": 3,
+   "p": {
+    "a": "frasco",
+    "b": "aerosol",
+    "aromaA": "citronela",
+    "etA": "Cuida el olor",
+    "etB": "Tapa el sudor"
+   }
+  },
+  {
+   "id": "n7",
+   "plantilla": "ingredientes",
+   "text": "Hay dos aromas: lavanda con manzanilla, o citronela con árbol de té.",
+   "paso": 3,
+   "p": {
+    "aroma": "citronela"
+   }
+  },
+  {
+   "id": "n8",
+   "plantilla": "juicio",
+   "text": "Sentencia: oler rico todo diciembre. Enviamos a toda Colombia, y pagas cuando te llega a la puerta.",
+   "paso": 3,
+   "p": {
+    "modo": "sentencia",
+    "persona": {
+     "tono": 2,
+     "peinado": "rizos",
+     "barba": true,
+     "ropa": "#1d4e89",
+     "pelo": "#1a120d"
+    },
+    "sentencia": "OLER RICO|TODO DICIEMBRE",
+    "golpe": 0.12,
+    "caja": true,
+    "tCaja": 0.55,
+    "aroma": "lavanda",
+    "sticker": "PAGAS AL RECIBIR 📦",
+    "stickerY": 1700,
+    "stickerT": 3.6
+   }
+  },
+  {
+   "id": "n9",
+   "plantilla": "comentario",
+   "text": "¿Culpable o inocente? Comenta lavanda o citronela, y etiqueta al que huele rico en la novena.",
+   "paso": 3,
+   "p": {
+    "heroe": "frasco",
+    "aroma": "lavanda",
+    "palabra": "LAVANDA"
+   }
+  }
+ ],
+ "durations": [
+  4.033,
+  2.722,
+  3.265,
+  3.479,
+  2.759,
+  2.534,
+  3.2,
+  5.197,
+  4.564
+ ],
+ "words": [
+  [
+   {
+    "s": 0.0,
+    "e": 0.6
+   },
+   {
+    "s": 0.6,
+    "e": 0.68
+   },
+   {
+    "s": 0.68,
+    "e": 0.78
+   },
+   {
+    "s": 0.78,
+    "e": 1.08
+   },
+   {
+    "s": 1.08,
+    "e": 1.28
+   },
+   {
+    "s": 1.28,
+    "e": 1.44
+   },
+   {
+    "s": 1.44,
+    "e": 1.82
+   },
+   {
+    "s": 1.82,
+    "e": 2.06
+   },
+   {
+    "s": 2.06,
+    "e": 2.2
+   },
+   {
+    "s": 2.2,
+    "e": 2.26
+   },
+   {
+    "s": 2.26,
+    "e": 2.62
+   },
+   {
+    "s": 2.74,
+    "e": 3.12
+   },
+   {
+    "s": 3.34,
+    "e": 3.52
+   },
+   {
+    "s": 3.52,
+    "e": 3.9
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.32
+   },
+   {
+    "s": 0.32,
+    "e": 0.44
+   },
+   {
+    "s": 0.44,
+    "e": 0.54
+   },
+   {
+    "s": 0.54,
+    "e": 0.92
+   },
+   {
+    "s": 1.04,
+    "e": 1.14
+   },
+   {
+    "s": 1.14,
+    "e": 1.22
+   },
+   {
+    "s": 1.22,
+    "e": 1.44
+   },
+   {
+    "s": 1.44,
+    "e": 1.5
+   },
+   {
+    "s": 1.5,
+    "e": 1.62
+   },
+   {
+    "s": 1.62,
+    "e": 1.76
+   },
+   {
+    "s": 1.76,
+    "e": 2.0
+   }
+  ],
+  null,
+  [
+   {
+    "s": 0.0,
+    "e": 0.34
+   },
+   {
+    "s": 0.34,
+    "e": 0.46
+   },
+   {
+    "s": 0.76,
+    "e": 0.86
+   },
+   {
+    "s": 0.86,
+    "e": 1.2
+   },
+   {
+    "s": 1.54,
+    "e": 1.8
+   },
+   {
+    "s": 1.8,
+    "e": 1.88
+   },
+   {
+    "s": 1.88,
+    "e": 2.28
+   },
+   {
+    "s": 2.28,
+    "e": 2.42
+   },
+   {
+    "s": 2.42,
+    "e": 2.7
+   },
+   {
+    "s": 2.7,
+    "e": 2.82
+   },
+   {
+    "s": 2.82,
+    "e": 2.98
+   },
+   {
+    "s": 2.98,
+    "e": 3.1
+   },
+   {
+    "s": 3.1,
+    "e": 3.36
+   }
+  ],
+  null,
+  [
+   {
+    "s": 0.0,
+    "e": 0.18
+   },
+   {
+    "s": 0.18,
+    "e": 0.28
+   },
+   {
+    "s": 0.28,
+    "e": 0.44
+   },
+   {
+    "s": 0.44,
+    "e": 0.9
+   },
+   {
+    "s": 1.02,
+    "e": 1.1
+   },
+   {
+    "s": 1.1,
+    "e": 1.18
+   },
+   {
+    "s": 1.18,
+    "e": 1.34
+   },
+   {
+    "s": 1.34,
+    "e": 1.46
+   },
+   {
+    "s": 1.46,
+    "e": 1.76
+   },
+   {
+    "s": 1.88,
+    "e": 2.1
+   },
+   {
+    "s": 2.1,
+    "e": 2.22
+   },
+   {
+    "s": 2.22,
+    "e": 2.44
+   }
+  ],
+  null,
+  null,
+  null
+ ]
+}
