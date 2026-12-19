@@ -5772,3 +5772,206 @@ def('resumen', (p) => { _cssResumen();
 SFX.resumen = (st, d, p) => { const e = [{ t: st + .05, tipo: 'whoosh' }, { t: st + .4, tipo: 'pop' }]; if (p.modo === 'intro') e.push({ t: st + .2, tipo: 'teclas', d: .9 }, { t: st + 1.2, tipo: 'ding' }); if (p.hasta != null) e.push({ t: st + .4, tipo: 'teclas', d: 1.3 }, { t: st + 1.8, tipo: 'ding' }); if (p.modo === 'top') (p.lista || []).forEach((q, i) => e.push({ t: st + .5 + i * .45, tipo: 'pop' }));
   if (p.modo === 'cierre') { const tC = d * (p.tCaja ?? .2); e.push({ t: st + tC - .2, tipo: 'whoosh' }, { t: st + tC + .5, tipo: 'golpe' }, { t: st + tC + .55, tipo: 'cinta' }, { t: st + tC + 1.25, tipo: 'pop' }, { t: st + tC + 1.5, tipo: 'nivel' }); }
   if (p.sticker) e.push({ t: st + (p.stickerT ?? d * .62), tipo: 'pop' }); return e; };
+
+// ===================== TELENOVELA (2026-12-19, formato "MI NOVIO EN VERSIÓN TELENOVELA") =====================
+// def('telenovela', p) — {modo:'drama'|'zoom'|'final', persona {protagonista}, accion ('drama' = mano en la frente y cabeza atrás, o cualquier acción de persona),
+//   heroe (aerosol, frasco, frasco2 o cualquier OBJETOS: va sobre la mesita con mantel de encaje) + aroma + escalaH, capitulo ('CAPÍTULO FINAL': cartel dorado arriba que entra y se va),
+//   titulo (html abajo en serif cursiva dorada, p. ej. 'Amor <b>sin aluminio</b>'), relampago (fracción: relámpago en la ventana + trueno), zooms:[fracciones] (modo zoom: 3 "crash zooms"
+//   al héroe o a la cara, con golpe orquestal "dun-dun-DUUN" y tinte rojo), zoomA:'heroe'|'cara', rotulo (texto dramático gigante que golpea en el último zoom),
+//   tCaja (final: la caja cae a la mesita, se abre y el frasco salta y hace la reverencia), telon (final: fracción en que se cierra el telón rojo DETRÁS del frasco),
+//   creditos:[líneas] (suben al final), fin ('FIN'), sticker, stickerY, stickerT}
+// Set: salón de mansión de noche (papel de colgadura vinotinto con damasco dorado, zócalo de madera, ventanal con LLUVIA que corre y relámpagos, cortinas de terciopelo rojo con pliegues
+// y amarres dorados, araña de cristal con velas que titilan, candelabros de pie, cuadro con marco dorado, piso de mármol ajedrezado brillante) + capa de telenovela (viñeta, grano cálido,
+// cartel de capítulo con filigrana, título en serif, tinte rojo en los zooms, destello del relámpago, telón y créditos).
+function _cssTele() { if (document.getElementById('cssTele')) return; const s = el('style', '', document.head); s.id = 'cssTele'; s.textContent = `
+.tlCap{position:absolute;left:540px;top:520px;transform:translateX(-50%);text-align:center;font-family:PF,serif;color:#f3d48a;white-space:nowrap}
+.tlCap .l{font-family:CG,serif;font-style:italic;font-weight:700;font-size:40px;color:#f6e3b4;letter-spacing:6px}
+.tlCap .c{font-weight:900;font-size:92px;letter-spacing:2px;text-shadow:0 0 22px rgba(255,190,90,.55),0 6px 0 #6b1020}
+.tlCap .r{height:4px;margin:10px auto 0;width:520px;background:linear-gradient(90deg,transparent,#f3d48a,transparent)}
+.tlTit{position:absolute;left:540px;top:1470px;transform:translateX(-50%);font-family:PF,serif;font-style:italic;font-weight:700;font-size:70px;color:#fff3d6;white-space:nowrap;text-shadow:0 0 26px rgba(255,80,90,.6),0 5px 0 rgba(60,0,10,.8)}
+.tlTit b{color:#f3d48a;font-weight:900}
+.tlRot{position:absolute;left:540px;top:1380px;transform:translate(-50%,0);font-family:PF,serif;font-weight:900;font-size:96px;color:#fff;white-space:nowrap;text-shadow:0 0 30px #ff2140,0 8px 0 #4a0010;letter-spacing:1px}
+.tlTinte{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(255,0,40,0) 30%,rgba(150,0,25,.75) 100%);pointer-events:none}
+.tlFlash{position:absolute;inset:0;background:#eef4ff;pointer-events:none}
+.tlVin{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 50%,rgba(20,0,5,.55) 100%);pointer-events:none}
+.tlCred{position:absolute;left:540px;top:520px;width:900px;transform:translateX(-50%);text-align:center;font-family:CG,serif;font-style:italic;font-weight:700;color:#f6e3b4}
+.tlCred .fin{font-family:PF,serif;font-style:normal;font-weight:900;font-size:150px;color:#f3d48a;text-shadow:0 0 30px rgba(255,190,90,.6),0 8px 0 #5a0a18;letter-spacing:6px}
+.tlCred .ln{font-size:46px;margin-top:10px}
+.tlCred .ln b{font-family:P;font-style:normal;font-weight:900;color:#fff;font-size:40px;letter-spacing:2px}`; }
+function texDamasco() { return canvasTex(256, 256, (c, w, h) => { c.fillStyle = '#5a1020'; c.fillRect(0, 0, w, h); c.strokeStyle = 'rgba(232,184,90,.33)'; c.fillStyle = 'rgba(232,184,90,.16)'; c.lineWidth = 3;
+  [[w / 2, h / 2], [0, 0], [w, 0], [0, h], [w, h]].forEach(([x, y]) => { c.save(); c.translate(x, y); for (let k = 0; k < 4; k++) { c.rotate(Math.PI / 2); c.beginPath(); c.moveTo(0, 0); c.bezierCurveTo(30, -10, 40, -50, 0, -70); c.bezierCurveTo(-40, -50, -30, -10, 0, 0); c.fill(); c.stroke(); c.beginPath(); c.arc(0, -82, 8, 0, 7); c.fill(); } c.restore(); }); }); }
+function texLluvia() { return canvasTex(256, 384, (c, w, h, k = 0, fl = 0) => { const gr = c.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, fl > 0 ? '#c9d8ff' : '#16233f'); gr.addColorStop(1, fl > 0 ? '#7f93c9' : '#070c18'); c.fillStyle = gr; c.fillRect(0, 0, w, h);
+  c.fillStyle = 'rgba(10,14,24,.9)'; c.beginPath(); c.moveTo(0, h); for (let x = 0; x <= w; x += 16) c.lineTo(x, h * .78 - Math.abs(Math.sin(x * .05)) * 40 - (x % 48 ? 0 : 20)); c.lineTo(w, h); c.fill();
+  c.strokeStyle = 'rgba(190,210,255,.5)'; c.lineWidth = 1.5; for (let i = 0; i < 70; i++) { const x = (i * 37.3) % w, y = ((i * 91.7) + k * 900) % (h + 40) - 40; c.beginPath(); c.moveTo(x, y); c.lineTo(x - 4, y + 22); c.stroke(); }
+  if (fl > .5) { c.strokeStyle = '#ffffff'; c.lineWidth = 3; c.beginPath(); let x = w * .62, y = 0; c.moveTo(x, y); while (y < h * .7) { x += (Math.sin(y * .7) * 18); y += 26; c.lineTo(x, y); } c.stroke(); } }); }
+function cortinaVelvet(ancho = 1.4, alto = 4.8, color = '#8e0f22') { const geo = new THREE.PlaneGeometry(ancho, alto, 40, 6); const pa = geo.attributes.position; for (let i = 0; i < pa.count; i++) { const x = pa.getX(i), y = pa.getY(i); const recoge = 1 - .45 * Math.exp(-Math.pow((y + alto * .12) / .5, 2)); pa.setX(i, x * recoge); pa.setZ(i, Math.sin((x / ancho) * Math.PI * 9) * .09 * (1 + .4 * recoge)); } geo.computeVertexNormals();
+  const m = new THREE.MeshPhysicalMaterial({ color: col(color), roughness: .7, sheen: 1, sheenColor: col('#ff6a7a'), sheenRoughness: .45, envMap: ENV, envMapIntensity: .35, side: THREE.DoubleSide }); const c = mesh(geo, m); const g = new THREE.Group(); g.add(c);
+  const amarre = mesh(new THREE.TorusGeometry(ancho * .3, .045, 8, 24), M.oro(), 0, -alto * .12, .1); amarre.scale.set(1, .35, 1); g.add(amarre); const borla = mesh(new THREE.ConeGeometry(.08, .3, 10), M.oro(), ancho * .28, -alto * .12 - .25, .15); g.add(borla); return g; }
+function aranaCristal() { const g = new THREE.Group(); const oro = M.oro(); g.add(mesh(new THREE.CylinderGeometry(.02, .02, 1.6, 6), oro, 0, .8, 0)); const aro = mesh(new THREE.TorusGeometry(.75, .04, 8, 40), oro); aro.rotation.x = Math.PI / 2; g.add(aro); const aro2 = mesh(new THREE.TorusGeometry(.4, .03, 8, 30), oro, 0, .35, 0); aro2.rotation.x = Math.PI / 2; g.add(aro2);
+  g.add(mesh(new THREE.SphereGeometry(.14, 16, 12), oro, 0, .1, 0)); const cris = M.vidrio(); const llamas = [];
+  for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; const x = Math.cos(a) * .75, z = Math.sin(a) * .75; g.add(mesh(new THREE.CylinderGeometry(.05, .05, .22, 10), M.std('#f6efe0', .5), x, .12, z)); const fl = glow('#ffbe5c', .35, .9); fl.position.set(x, .3, z); g.add(fl); llamas.push(fl);
+    for (let k = 0; k < 3; k++) g.add(mesh(new THREE.OctahedronGeometry(.045, 0), cris, Math.cos(a + .4) * .7, -.15 - k * .13, Math.sin(a + .4) * .7)); }
+  const h = glow('#ffcf7a', 3.2, .35); g.add(h); g.userData = { llamas, h }; return g; }
+function candelabroPie() { const g = new THREE.Group(); const oro = M.oro(); g.add(mesh(new THREE.CylinderGeometry(.22, .3, .1, 16), oro, 0, .05, 0)); g.add(mesh(new THREE.CylinderGeometry(.04, .05, 2.2, 10), oro, 0, 1.15, 0)); const br = mesh(new THREE.TorusGeometry(.32, .03, 8, 20, Math.PI), oro, 0, 2.25, 0); br.rotation.z = Math.PI; g.add(br); const ll = [];
+  [-.32, 0, .32].forEach(x => { g.add(mesh(new THREE.CylinderGeometry(.045, .045, .3, 10), M.std('#f6efe0', .5), x, 2.42 + (x ? 0 : .12), 0)); const f = glow('#ffbe5c', .32, .9); f.position.set(x, 2.66 + (x ? 0 : .12), 0); g.add(f); ll.push(f); }); g.userData.llamas = ll; return g; }
+def('telenovela', (p) => { _cssTele();
+  const modo = p.modo || 'drama', fin = modo === 'final'; const E = estudio({ bg: '#120408', fogNear: 18, fogFar: 40, halo: '#ff3050' }); const sc = E.sc, cam = E.cam; const cp = capa(); cam.userData.off = 0; E.piso.visible = false; E.motas.visible = false; E.halo.visible = false;
+  // piso de mármol ajedrezado
+  const pisoT = canvasTex(512, 512, (c, w, h) => { for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { c.fillStyle = (i + j) % 2 ? '#e8e0d6' : '#2a1a1e'; c.fillRect(i * 64, j * 64, 64, 64); } c.strokeStyle = 'rgba(120,100,100,.25)'; for (let k = 0; k < 30; k++) { c.beginPath(); c.moveTo(k * 17 % 512, 0); c.bezierCurveTo(k * 31 % 512, 200, k * 7 % 512, 300, k * 23 % 512, 512); c.stroke(); } });
+  pisoT.wrapS = pisoT.wrapT = THREE.RepeatWrapping; pisoT.repeat.set(3, 3); const piso = mesh(new THREE.PlaneGeometry(24, 24), new THREE.MeshPhysicalMaterial({ map: pisoT, roughness: .18, clearcoat: 1, clearcoatRoughness: .08, envMap: ENV, envMapIntensity: .6 })); piso.rotation.x = -Math.PI / 2; sc.add(piso);
+  // pared con damasco + zócalo
+  const dam = texDamasco(); dam.wrapS = dam.wrapT = THREE.RepeatWrapping; dam.repeat.set(9, 6); { const pared = mesh(new THREE.PlaneGeometry(26, 16), new THREE.MeshStandardMaterial({ map: dam, roughness: .8, envMap: ENV, envMapIntensity: .3 }), 0, 7, -4.6); sc.add(pared); }
+  sc.add(mesh(new THREE.BoxGeometry(26, 1.3, .2), M.std('#3a1a12', .45), 0, .65, -4.45)); sc.add(mesh(new THREE.BoxGeometry(26, .08, .26), M.oro(), 0, 1.32, -4.42));
+  // ventanal con lluvia y relámpagos
+  const llT = texLluvia(); const ven = new THREE.Group(); ven.position.set(0, 3.95, -4.42); sc.add(ven); const vid = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 3.2), new THREE.MeshBasicMaterial({ map: llT, toneMapped: false })); ven.add(vid);
+  const marco = M.std('#e9dcc6', .5); [[0, 1.62, 2.5, .12], [0, -1.62, 2.5, .12], [-1.2, 0, .12, 3.35], [1.2, 0, .12, 3.35], [0, 0, .06, 3.2], [0, .3, 2.3, .06]].forEach(([x, y, w_, h_]) => ven.add(mesh(new THREE.BoxGeometry(w_, h_, .12), marco, x, y, .05)));
+  const arco = mesh(new THREE.TorusGeometry(1.2, .07, 8, 30, Math.PI), marco, 0, 1.62, .05); ven.add(arco);
+  const cortinas = [-1, 1].map(s => { const c_ = cortinaVelvet(1.5, 5.2); c_.position.set(s * 1.75, 3.6, -4.2); if (s > 0) c_.scale.x = -1; sc.add(c_); return c_; }); const cenefa = mesh(new THREE.BoxGeometry(5.4, .45, .3), new THREE.MeshPhysicalMaterial({ color: col('#7a0c1d'), roughness: .7, sheen: 1, sheenColor: col('#ff6a7a') }), 0, 6.05, -4.15); sc.add(cenefa); sc.add(mesh(new THREE.BoxGeometry(5.4, .06, .34), M.oro(), 0, 5.82, -4.12));
+  // cuadro con marco dorado
+  const cuadro = new THREE.Group(); cuadro.position.set(-3.3, 3.7, -4.4); sc.add(cuadro); cuadro.add(mesh(new THREE.BoxGeometry(1.5, 1.9, .1), M.oro())); cuadro.add(mesh(new THREE.PlaneGeometry(1.2, 1.6), new THREE.MeshBasicMaterial({ map: canvasTex(128, 170, (c, w, h) => { const gr = c.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#3a2a20'); gr.addColorStop(1, '#120a08'); c.fillStyle = gr; c.fillRect(0, 0, w, h); c.fillStyle = '#7a5a40'; c.beginPath(); c.ellipse(w / 2, h * .38, 26, 32, 0, 0, 7); c.fill(); c.fillStyle = '#4a2030'; c.beginPath(); c.ellipse(w / 2, h * .95, 52, 60, 0, 0, 7); c.fill(); }) }), 0, 0, .06));
+  const cuadro2 = cuadro.clone(); cuadro2.position.x = 3.3; sc.add(cuadro2);
+  const arana = aranaCristal(); arana.position.set(0, 5.4, -1.4); arana.scale.setScalar(.85); sc.add(arana); const cands = [-1, 1].map(s => { const c_ = candelabroPie(); c_.position.set(s * 2.9, 0, -2.6); sc.add(c_); return c_; });
+  // luces: cálida de velas + rim rojo + relámpago
+  const luzV = new THREE.PointLight(col('#ffb56b'), 22, 14, 1.4); luzV.position.set(0, 4.6, 1.5); sc.add(luzV); const luzR = new THREE.PointLight(col('#ff2a4a'), 16, 12, 1.5); luzR.position.set(-3, 3, -2); sc.add(luzR);
+  const luzF = new THREE.PointLight(col('#cfe0ff'), 0, 22, 1.2); luzF.position.set(0, 4, -3); sc.add(luzF);
+  // mesita con mantel de encaje
+  const mx = fin ? 0 : 1.15, mz = fin ? 1.0 : .7, MH = 1.05; const mesa = new THREE.Group(); mesa.position.set(mx, 0, mz); sc.add(mesa); mesa.add(mesh(new THREE.CylinderGeometry(.08, .12, MH, 12), M.std('#3a1a12', .4), 0, MH / 2, 0)); mesa.add(mesh(new THREE.CylinderGeometry(.35, .4, .06, 20), M.std('#3a1a12', .4), 0, .03, 0));
+  mesa.add(mesh(new THREE.CylinderGeometry(.62, .62, .05, 36), M.std('#3a1a12', .35), 0, MH, 0)); const mantel = mesh(new THREE.CylinderGeometry(.66, .74, .26, 36, 1, true), new THREE.MeshStandardMaterial({ color: col('#f7f1e6'), roughness: .8, side: THREE.DoubleSide, map: canvasTex(256, 64, (c, w, h) => { c.fillStyle = '#f7f1e6'; c.fillRect(0, 0, w, h); c.fillStyle = 'rgba(160,140,120,.35)'; for (let x = 0; x < w; x += 16) { c.beginPath(); c.arc(x + 8, h - 6, 7, 0, 7); c.fill(); c.beginPath(); c.arc(x + 8, h * .45, 3, 0, 7); c.fill(); } }) }), 0, MH - .1, 0); mesa.add(mantel);
+  // protagonista
+  let pe = null; if (!fin) { pe = persona({ tono: 1, peinado: 'corto', barba: true, ropa: '#7a1f2b', ...(p.persona || {}) }); pe.position.set(-.85, 0, -.1); pe.rotation.y = .28; sc.add(pe); }
+  let H = null, hw = null; if (p.heroe && !fin) { const h = p.heroe; H = h === 'frasco' ? { obj: frasco({ aroma: p.aroma }), anim: (t) => animFrasco(H.obj, t, { expr: 'feliz', hablar: .1 }) } : crearHeroe(h, { ...p, giroHeroe: 0 }); hw = new THREE.Group(); hw.add(H.obj); if (h !== 'frasco') H.obj.position.y = 0; mesa.add(hw); hw.position.y = MH + .04; hw.scale.setScalar(p.escalaH || (h === 'aerosol' ? .42 : .45)); }
+  // final: caja, frasco, telón y pétalos
+  let cj = null, fr = null, telon = [], petalos = []; if (fin) { cj = cajaEnvio({}); cj.userData.abrir(0); cj.userData.cinta.scale.x = 1; cj.userData.cinta2.scale.y = 1; cj.scale.setScalar(.34); sc.add(cj); fr = frasco({ aroma: p.aroma }); fr.scale.setScalar(.001); sc.add(fr);
+    telon = [-1, 1].map(s => { const c_ = cortinaVelvet(3.6, 8.5, '#9a0f24'); c_.children[1].visible = false; c_.children[2].visible = false; c_.position.set(s * 6, 4.0, .25); if (s > 0) c_.scale.x = -1; sc.add(c_); return c_; });
+    const pm = M.std('#d81b3b', .5); for (let i = 0; i < 26; i++) { const pt = mesh(new THREE.SphereGeometry(.07, 8, 6), pm); pt.scale.set(1, .35, .8); pt.castShadow = false; pt.userData = { x: Math.sin(i * 7.3) * 2.2, v: .9 + (i % 5) * .2, f: i * .37 }; sc.add(pt); petalos.push(pt); } }
+  const chis = chispasN(sc, 18);
+  // capa
+  const vin = el('div', 'tlVin', cp); const tinte = el('div', 'tlTinte', cp); tinte.style.opacity = 0; const flash = el('div', 'tlFlash', cp); flash.style.opacity = 0;
+  const capi = p.capitulo ? el('div', 'tlCap', cp, `<div class="l">— la telenovela —</div><div class="c">${p.capitulo}</div><div class="r"></div>`) : null;
+  const tit = p.titulo ? el('div', 'tlTit', cp, p.titulo) : null; const rot = p.rotulo ? el('div', 'tlRot', cp, p.rotulo) : null;
+  const cred = fin ? el('div', 'tlCred', cp, `<div class="fin">${p.fin || 'FIN'}</div>` + (p.creditos || []).map(l => `<div class="ln">${l}</div>`).join('')) : null;
+  const st = p.sticker ? sticker(cp, p.sticker, { y: p.stickerY || 1560, cls: 'grande', rot: -5 }) : null;
+  return { sc, cam, cp, upd(t, d) { E.tick(t);
+    // lluvia + relámpago
+    const tR = p.relampago != null ? d * p.relampago : -9; const fl = t > tR && t < tR + .5 ? (Math.sin((t - tR) * 40) > 0 ? 1 : .3) * (1 - (t - tR) / .5) : 0; redraw(llT, t, fl); luzF.intensity = fl * 70; flash.style.opacity = fl * .5;
+    arana.userData.llamas.forEach((f, i) => f.material.opacity = .75 + .25 * Math.sin(t * 13 + i * 2)); arana.userData.h.material.opacity = .3 + .05 * Math.sin(t * 9); arana.rotation.y = Math.sin(t * .4) * .1;
+    cands.forEach(c_ => c_.userData.llamas.forEach((f, i) => f.material.opacity = .7 + .3 * Math.sin(t * 11 + i))); luzV.intensity = 22 + 2.5 * Math.sin(t * 13);
+    cortinas.forEach((c_, i) => c_.rotation.y = Math.sin(t * .8 + i) * .03);
+    // persona
+    if (pe) { const acc = p.accion || 'drama'; animPersona(pe, t, { accion: acc === 'drama' ? 'idle' : acc, k: 1, hablar: acc === 'drama' ? .35 : .3 });
+      if (acc === 'drama') { const u = pe.userData; const [L, R] = u.brazos; const kd = eout(win(t, .1, .6)); R.piv.rotation.set(-.2 * kd, 0, 2.55 * kd); R.codo.rotation.set(0, 0, 1.75 * kd); L.piv.rotation.set(0, 0, -.12 - .9 * kd); L.codo.rotation.set(0, 0, -.4 * kd); u.cab.rotation.x = -.28 * kd; u.cab.rotation.z = .12 * kd + Math.sin(t * 2.2) * .04; u.cuerpo.rotation.z = Math.sin(t * 1.6) * .03; u.cejas.forEach((c_, i) => c_.rotation.z = (i ? -.3 : .3) * kd); } }
+    if (hw) { H.anim?.(t, d); hw.rotation.y = Math.sin(t * 1.1) * .25; }
+    // cámara
+    const zs = p.zooms || (modo === 'zoom' ? [.2, .38, .56] : []); let kz = 0; zs.forEach((z0, i) => { const tz = d * z0; kz = Math.max(kz, (i + 1) / zs.length * (t > tz ? 1 : 0) * eout(win(t, tz, tz + .08))); });
+    const obj = p.zoomA === 'cara' && pe ? new THREE.Vector3(-.85, 2.55, -.1) : new THREE.Vector3(mx, MH + .55, mz);
+    if (fin) camara(cam, t, 0, d, [0, 3.1, 11.8], [0, 2.9, 10.4], [0, 2.4, 0], [0, 2.3, 0]);
+    else { camara(cam, t, 0, d, [.6, 3.2, 11.6], [.3, 3.0, 10.6], [0, 2.5, 0], [0, 2.45, 0]); if (kz > 0) { cam.position.lerp(new THREE.Vector3(obj.x * .6, obj.y + .4, obj.z + 3.2), kz * .82); cam.lookAt(obj.x * (.3 + .7 * kz), lerp(2.45, obj.y, kz), obj.z * kz); } }
+    zs.forEach(z0 => { const tz = d * z0; if (t > tz && t < tz + .12) cam.position.x += Math.sin(t * 90) * .04; });
+    const tl = zs.length ? d * zs[zs.length - 1] : -9; tinte.style.opacity = zs.length ? Math.max(0, ...zs.map(z0 => { const a = t - d * z0; return a > 0 ? Math.exp(-a * 2.2) * .9 : 0; })) * .9 + (t > tl ? .25 : 0) : 0;
+    if (capi) { const k = win(t, .05, .4) * (1 - win(t, 2.0, 2.4)); capi.style.opacity = k; capi.style.transform = `translateX(-50%) scale(${lerp(1.25, 1, eout(win(t, .05, .4)))})`; }
+    if (tit) { const k = win(t, .35, .8); tit.style.opacity = k; tit.style.letterSpacing = lerp(14, 0, eout(k)) + 'px'; }
+    if (rot) { const k = win(t, tl, tl + .18); rot.style.opacity = k; rot.style.transform = `translate(-50%,0) scale(${lerp(2.6, 1, eout(k))})`; }
+    // final
+    if (fin) { const tC = d * (p.tCaja ?? .1); const top = MH + .02; const kc = win(t, tC, tC + .5); cj.visible = t > tC; cj.position.set(0, lerp(top + 4.5, top, kc * kc) + (kc >= 1 ? Math.abs(Math.sin((t - tC - .5) * 10)) * .14 * Math.exp(-(t - tC - .5) * 5) : 0), mz); cj.rotation.y = .4 + (1 - kc) * 1.6;
+      const u = cj.userData; const kT = win(t, tC + .55, tC + .9); u.cinta.scale.x = Math.max(.001, 1 - kT); u.cinta.position.x = -u.w / 2 - .08 + (u.w + .16) * kT; u.cinta2.scale.y = Math.max(.001, 1 - kT); u.abrir(eout(win(t, tC + .9, tC + 1.3)));
+      const tJ = tC + 1.25, kJ = win(t, tJ, tJ + .7); fr.visible = t > tJ - .05; if (fr.visible) { const kk = eout(kJ); fr.position.set(0, lerp(top + .3, top + .05, kk) + Math.sin(kJ * Math.PI) * 1.5, lerp(mz, mz + .75, kk)); fr.scale.setScalar(lerp(.15, .5, kk)); fr.rotation.y = kJ < 1 ? kJ * Math.PI * 2 : Math.sin(t * 2) * .12;
+        const kRev = win(t, tJ + 1.0, tJ + 1.5) * (1 - win(t, tJ + 2.0, tJ + 2.4)); fr.rotation.x = .5 * Math.sin(kRev * Math.PI / 2); animFrasco(fr, t, { expr: 'feliz', saluda: t > tJ + 2.3, brazosArriba: t > tJ + .6 && t < tJ + 1, hablar: .1 }); }
+      animChispas(chis, tJ + .7, t, 0, top + .9, mz + .9);
+      const tT = d * (p.telon ?? .55); telon.forEach((c_, i) => { const k = eout(win(t, tT, tT + 1.1)); c_.position.x = (i ? 1 : -1) * lerp(6, 1.3, k); c_.rotation.y = Math.sin(t * 1.3 + i) * .02; });
+      petalos.forEach(pt => { const a = t - tJ - .9; pt.visible = a > 0; if (a <= 0) return; const u2 = pt.userData; pt.position.set(u2.x + Math.sin(a * 2 + u2.f) * .3, 6 - ((a * u2.v + u2.f * .4) % 6.5), mz + .4 + Math.sin(u2.f) * .5); pt.rotation.set(a * 3 + u2.f, a * 2, 0); });
+      const kcr = win(t, tT + .7, tT + 1.2); cred.style.opacity = kcr; cred.style.transform = `translateX(-50%) translateY(${(1 - eout(kcr)) * 120}px)`; vin.style.opacity = 1 + .3 * kcr; }
+    if (st) st.set(win(t, p.stickerT ?? d * .62, (p.stickerT ?? d * .62) + .3)); } };
+});
+SFX.telenovela = (st, d, p) => { const e = [{ t: st + .02, tipo: 'lluvia', d: d - .05 }]; if (p.capitulo) e.push({ t: st + .05, tipo: 'drama', notas: 1 });
+  if (p.relampago != null) e.push({ t: st + d * p.relampago, tipo: 'trueno' });
+  const zs = p.zooms || (p.modo === 'zoom' ? [.2, .38, .56] : []); zs.forEach((z0, i) => e.push({ t: st + d * z0, tipo: 'drama', notas: 1, nivel: i }));
+  if (p.modo === 'final') { const tC = d * (p.tCaja ?? .1); e.push({ t: st + tC - .2, tipo: 'whoosh' }, { t: st + tC + .5, tipo: 'golpe' }, { t: st + tC + .55, tipo: 'cinta' }, { t: st + tC + 1.25, tipo: 'pop' }, { t: st + tC + 2.2, tipo: 'aplausos', d: 2.2 }, { t: st + d * (p.telon ?? .55), tipo: 'whoosh' }, { t: st + d * (p.telon ?? .55) + .8, tipo: 'drama', notas: 3 }); }
+  if (p.sticker) e.push({ t: st + (p.stickerT ?? d * .62), tipo: 'pop' }); return e; };
+Object.assign(API, { cortinaVelvet, aranaCristal, candelabroPie, texDamasco, texLluvia });
+
+// ===================== CABALLITO DE MAR 3D (2026-12-19, vigesimosegundo animal) =====================
+// caballitoModel(o): {color ('#f2b134' amarillo, '#e8742a' naranja…), macho:true (bolsa incubadora en la barriga)} — cuerpo hecho con un TUBO que sigue una curva en S
+// (cabeza, pecho, barriga y COLA EN ESPIRAL que se enrolla) con radio variable por anillo y textura de anillos de placas; hocico en tubo, corona, ojos que se mueven CADA UNO POR SU LADO,
+// aleta dorsal translúcida que vibra rapidísimo, aletas pectorales. pose(t, {curl 0–1 (la cola se enrolla), aleta (vibración), ojoA, ojoB (giro de cada ojo), panza 0–1 (bolsa), brillo})
+function texCaballito(c0) { return canvasTex(512, 64, (c, w, h) => { const base = col(c0); const hx = '#' + base.getHexString(); c.fillStyle = hx; c.fillRect(0, 0, w, h); const gr = c.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(255,255,255,.18)'); gr.addColorStop(.5, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(255,255,255,.18)'); c.fillStyle = gr; c.fillRect(0, 0, w, h);
+  c.strokeStyle = 'rgba(70,30,10,.55)'; c.lineWidth = 3; for (let x = 6; x < w; x += 12.5) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke(); } c.fillStyle = 'rgba(255,245,220,.55)'; for (let i = 0; i < 90; i++) { c.beginPath(); c.arc((i * 53.7) % w, (i * 23.3) % h, 1.6, 0, 7); c.fill(); } c.strokeStyle = 'rgba(70,30,10,.35)'; c.lineWidth = 2; [h * .25, h * .75].forEach(y => { c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); }); }); }
+const _PROF_CAB = [[0, .15], [.06, .22], [.2, .32], [.32, .33], [.44, .24], [.56, .14], [.75, .08], [1, .025]];
+function _profCab(f) { for (let i = 1; i < _PROF_CAB.length; i++) if (f <= _PROF_CAB[i][0]) { const [a, ra] = _PROF_CAB[i - 1], [b, rb] = _PROF_CAB[i]; return lerp(ra, rb, (f - a) / (b - a)); } return .025; }
+function _curvaCab(curl) { const pts = [[.12, 1.95], [-.02, 1.7], [.04, 1.32], [.16, .94], [.1, .56], [-.04, .22], [-.1, -.12]].map(([x, y]) => new THREE.Vector3(x, y, 0)); const cx = .2, cy = -.5, R0 = .3, vu = .9 + 1.1 * curl;
+  for (let k = 1; k <= 12; k++) { const f = k / 12; const a = Math.PI + f * vu * Math.PI; const r = R0 * (1 - .72 * f); pts.push(new THREE.Vector3(cx + Math.cos(a) * r, cy + Math.sin(a) * r - (1 - curl) * f * .5, 0)); } return new THREE.CatmullRomCurve3(pts); }
+export function caballitoModel(o = {}) { const g = new THREE.Group(); const u = g.userData; const c0 = o.color || '#f2b134';
+  const mat = new THREE.MeshPhysicalMaterial({ map: texCaballito(c0), color: col('#ffffff'), roughness: .45, clearcoat: .6, clearcoatRoughness: .3, envMap: ENV, envMapIntensity: .7, emissive: col(c0), emissiveIntensity: .05 });
+  const TS = 90, RS = 14; let cuerpo = null; let curlAct = -1;
+  const armar = curl => { const cu = _curvaCab(curl); const geo = new THREE.TubeGeometry(cu, TS, 1, RS, false); const pa = geo.attributes.position; const c = new THREE.Vector3();
+    for (let i = 0; i <= TS; i++) { cu.getPointAt(i / TS, c); const r = _profCab(i / TS); for (let j = 0; j <= RS; j++) { const idx = i * (RS + 1) + j; pa.setXYZ(idx, c.x + (pa.getX(idx) - c.x) * r, c.y + (pa.getY(idx) - c.y) * r, (pa.getZ(idx) - c.z) * r * .85); } } geo.computeVertexNormals();
+    if (cuerpo) { cuerpo.geometry.dispose(); cuerpo.geometry = geo; } else { cuerpo = mesh(geo, mat); g.add(cuerpo); } curlAct = curl; u.curva = cu; };
+  armar(1);
+  // cabeza
+  const cab = new THREE.Group(); cab.position.set(.16, 2.02, 0); g.add(cab); u.cab = cab; const cr = mesh(new THREE.SphereGeometry(.24, 24, 18), mat); cr.scale.set(1.15, .95, .82); cab.add(cr);
+  const hoc = mesh(new THREE.CylinderGeometry(.06, .075, .55, 14), mat, .36, -.1, 0); hoc.rotation.z = Math.PI / 2 + .32; cab.add(hoc); const boca = mesh(new THREE.CylinderGeometry(.07, .06, .06, 14), M.std('#6b2a14', .5), .62, -.19, 0); boca.rotation.z = Math.PI / 2 + .32; cab.add(boca); u.boca = boca;
+  [[-.05, .25, 0], [.06, .24, .05], [.06, .24, -.05], [-.14, .2, 0]].forEach(([x, y, z], i) => { const co = mesh(new THREE.ConeGeometry(.04, .14, 8), mat, x, y, z); co.rotation.z = -.2 + i * .1; cab.add(co); });
+  const ojos = [-1, 1].map(s => { const pv = new THREE.Group(); pv.position.set(.06, .05, s * .17); cab.add(pv); pv.add(mesh(new THREE.SphereGeometry(.085, 16, 12), M.std('#ffe9b0', .3))); const pu = mesh(new THREE.SphereGeometry(.045, 12, 10), M.std('#0d0d12', .2), .045, 0, s * .045); pv.add(pu); pu.add(mesh(new THREE.SphereGeometry(.015, 8, 6), M.neon('#ffffff'), .03, .02, 0)); return pv; }); u.ojos = ojos;
+  // aleta dorsal (abanico translúcido con radios) en la espalda
+  const fm = new THREE.MeshPhysicalMaterial({ color: col('#fff3d0'), transparent: true, opacity: .55, roughness: .2, side: THREE.DoubleSide, emissive: col(c0), emissiveIntensity: .2, depthWrite: false, map: canvasTex(128, 64, (c, w, h) => { c.fillStyle = '#ffffff'; c.fillRect(0, 0, w, h); c.strokeStyle = 'rgba(160,90,20,.8)'; c.lineWidth = 3; for (let i = 0; i < 9; i++) { c.beginPath(); c.moveTo(w / 2, h); c.lineTo(i / 8 * w, 0); c.stroke(); } }) });
+  const aleta = new THREE.Group(); g.add(aleta); const fan = mesh(new THREE.CircleGeometry(.32, 20, 0, Math.PI), fm); fan.castShadow = false; aleta.add(fan); const blur = mesh(new THREE.CircleGeometry(.36, 20, 0, Math.PI), new THREE.MeshBasicMaterial({ color: col('#fff6dc'), transparent: true, opacity: .18, side: THREE.DoubleSide, depthWrite: false })); blur.castShadow = false; aleta.add(blur); u.aleta = aleta; u.blur = blur;
+  const pect = [-1, 1].map(s => { const pf = mesh(new THREE.CircleGeometry(.12, 12, 0, Math.PI), fm); pf.position.set(-.06, 1.8, s * .2); pf.rotation.y = s * .6; pf.castShadow = false; g.add(pf); return pf; });
+  // bolsa incubadora
+  const bolsa = mesh(new THREE.SphereGeometry(.3, 22, 16), new THREE.MeshPhysicalMaterial({ map: texCaballito(c0), color: col('#fff2d8'), roughness: .4, clearcoat: .7, envMap: ENV, envMapIntensity: .6 }), .3, .78, 0); bolsa.scale.set(.6, 1, .8); bolsa.visible = o.macho !== false; g.add(bolsa); u.bolsa = bolsa;
+  u.pose = (t, q = {}) => { const curl = q.curl ?? 1; if (Math.abs(curl - curlAct) > .02) armar(curl);
+    const cp_ = u.curva.getPointAt(.4); aleta.position.set(cp_.x - .3, cp_.y, 0); aleta.rotation.z = Math.PI / 2 + .3; const vib = q.aleta ?? 1; aleta.rotation.y = Math.sin(t * 47) * .55 * vib; blur.material.opacity = .12 + .14 * vib;
+    pect.forEach((pf, i) => pf.rotation.x = Math.sin(t * 31 + i) * .5);
+    ojos[0].rotation.y = q.ojoA ?? Math.sin(t * 1.3) * .7; ojos[1].rotation.y = q.ojoB ?? Math.sin(t * .8 + 2.1) * .7; ojos[0].rotation.z = Math.sin(t * .9) * .3; ojos[1].rotation.z = Math.sin(t * 1.1 + 1) * .3;
+    const pz = q.panza ?? (o.macho === false ? 0 : .55); bolsa.visible = pz > .02; bolsa.scale.set(.45 + .4 * pz, .6 + .55 * pz, .5 + .5 * pz); bolsa.position.x = .22 + .12 * pz;
+    cab.rotation.z = Math.sin(t * 1.1) * .05; mat.emissiveIntensity = .05 + (q.brillo || 0) * .5; };
+  u.pose(0); return g; }
+function _cabW(p, fondo) { const w = new THREE.Group(); const tk = fondo ? _fondoMar(w) : null; return { w, tk }; }
+function pastoMarino(n = 9, alto = 2.4) { const g = new THREE.Group(); const hs = []; for (let i = 0; i < n; i++) { const L = alto * (.7 + (i % 3) * .2); const geo = new THREE.PlaneGeometry(.12, L, 1, 10); geo.translate(0, L / 2, 0); const m = mesh(geo, new THREE.MeshStandardMaterial({ color: col(['#3f8f46', '#5fae4f', '#2f7a3c'][i % 3]), roughness: .7, side: THREE.DoubleSide })); m.position.set((i - n / 2) * .16, 0, Math.sin(i * 2.1) * .2); m.rotation.y = i * .7; g.add(m); hs.push(m); }
+  g.userData.tick = t => hs.forEach((m, i) => { const pa = m.geometry.attributes.position; for (let k = 0; k < pa.count; k++) { const y = pa.getY(k); pa.setZ(k, Math.sin(t * 1.4 + i + y * 1.2) * .12 * y); } pa.needsUpdate = true; }); return g; }
+// caballitoSolo {fondo:false, colorCab, escalaCab, alzar, panza, mira}: nada derechito en el sitio, la cola se enrolla y desenrolla, la aleta vibra, los ojos miran cada uno por su lado
+export function caballitoSolo(p = {}) { const { w, tk } = _cabW(p, p.fondo); const c = caballitoModel({ color: p.colorCab, macho: p.panza !== 0 }); const S = p.escalaCab || .9; c.scale.setScalar(S); c.rotation.y = p.mira ?? -.35; w.add(c); const y0 = (p.alzar || 0) - .2;
+  w.userData.tick = t => { tk?.(t); c.userData.pose(t, { curl: .75 + .25 * Math.sin(t * .9), panza: p.panza }); c.position.y = y0 + Math.sin(t * 1.5) * .1; c.rotation.z = Math.sin(t * 1.2) * .05; }; return w; }
+// caballitoParto {suelta: s}: el PAPÁ con la bolsa llena se dobla en pulsos y de la bolsa salen disparados decenas de bebés caballito que se van flotando
+function bebeCab(c0) { const g = new THREE.Group(); const m = M.std(c0 || '#5a3a22', .5); const b = mesh(new THREE.CapsuleGeometry(.035, .1, 4, 8), m); g.add(b); g.add(mesh(new THREE.SphereGeometry(.045, 10, 8), m, .02, .09, 0)); const sn = mesh(new THREE.CylinderGeometry(.012, .014, .07, 6), m, .07, .08, 0); sn.rotation.z = Math.PI / 2 + .3; g.add(sn); const tl = mesh(new THREE.TorusGeometry(.035, .012, 6, 12, Math.PI * 1.4), m, .02, -.1, 0); g.add(tl); return g; }
+export function caballitoParto(p = {}) { const { w, tk } = _cabW(p, true); const pa = pastoMarino(9, 2.6); pa.position.set(-1.1, -2.4, -1.2); w.add(pa); const c = caballitoModel({ color: p.colorCab || '#f2b134' }); const S = p.escalaCab || 1.05; c.scale.setScalar(S); c.rotation.y = -.25; c.position.set(-.35, -.3, 0); w.add(c);
+  const t0 = p.suelta ?? .8; const N = 46; const bebes = []; for (let i = 0; i < N; i++) { const b = bebeCab(['#5a3a22', '#7a4a26', '#3e2a1a'][i % 3]); b.visible = false; w.add(b); bebes.push({ b, te: t0 + Math.floor(i / 9) * .55 + (i % 9) * .035, a: -.9 + ((i * 37) % 100) / 100 * 1.6, v: .9 + (i % 5) * .25, s: .8 + (i % 4) * .15 }); }
+  const v = new THREE.Vector3();
+  w.userData.tick = t => { tk?.(t); pa.userData.tick(t); const k0 = t > t0 ? (t - t0) : 0; const pulso = t > t0 ? Math.max(0, Math.sin((t - t0) / .55 * Math.PI * 2)) : 0; const vacia = clamp((t - t0) / 3.2);
+    c.userData.pose(t, { curl: .85, panza: (1 - .55 * vacia) * (1 - .12 * pulso) }); c.rotation.z = -.12 * pulso + Math.sin(t * 1.2) * .04; c.position.y = -.3 + Math.sin(t * 1.4) * .06;
+    c.userData.bolsa.getWorldPosition(v); w.worldToLocal(v);
+    bebes.forEach(q => { const a = t - q.te; q.b.visible = a > 0; if (a <= 0) return; const dd = 1 - Math.exp(-a * 1.6); q.b.position.set(v.x + .15 + (.35 + Math.cos(q.a) * .5) * dd * 1.3 * q.v, v.y + Math.sin(q.a) * dd * 1.2 * q.v + a * .22, v.z + .3 + Math.sin(q.a * 3) * .5); q.b.rotation.z = Math.sin(a * 6 + q.a) * .4; q.b.scale.setScalar(q.s * (p.escalaBebe || 1.6) * Math.min(1, a * 5)); }); }; return w; }
+// caballitoHuevos {pasa: s}: la hembra (naranja) frente al macho: se enlazan por la cola, ella le pasa los HUEVOS (bolitas naranjas que brillan) a la bolsa de él, que se va inflando
+export function caballitoHuevos(p = {}) { const { w, tk } = _cabW(p, true); const m = caballitoModel({ color: p.colorCab || '#f2b134' }), h = caballitoModel({ color: '#e8742a', macho: false }); const S = p.escalaCab || .82; [m, h].forEach(c => { c.scale.setScalar(S); w.add(c); });
+  m.position.set(-.75, -.25, 0); m.rotation.y = 0; h.position.set(.95, -.25, 0); h.rotation.y = Math.PI; const t0 = p.pasa ?? .7;
+  const hm = new THREE.MeshBasicMaterial({ color: col('#ffb03a') }); const huevos = []; for (let i = 0; i < 22; i++) { const e = mesh(new THREE.SphereGeometry(.045, 10, 8), hm); e.castShadow = false; e.visible = false; w.add(e); const gl = glow('#ffb03a', .22, .7); e.add(gl); huevos.push({ e, te: t0 + i * .1 }); }
+  const a = new THREE.Vector3(), b = new THREE.Vector3(); const ch = chispasN(w, 12);
+  w.userData.tick = t => { tk?.(t); const kp = clamp((t - t0) / 2.4); m.userData.pose(t, { curl: .9, panza: .15 + .85 * eout(kp), brillo: .4 }); h.userData.pose(t, { curl: .9, panza: 0, brillo: .4 }); const acerca = eout(win(t, 0, .6)) * .15; m.position.x = -.75 + acerca; h.position.x = .95 - acerca; m.position.y = h.position.y = -.25 + Math.sin(t * 1.3) * .06;
+    h.userData.bolsa.getWorldPosition(a); w.worldToLocal(a); a.set(h.position.x - .25 * S, -.25 + .8 * S, 0); m.userData.bolsa.getWorldPosition(b); w.worldToLocal(b);
+    huevos.forEach(q => { const k = win(t, q.te, q.te + .45); q.e.visible = k > 0 && k < 1; q.e.position.lerpVectors(a, b, k); q.e.position.y += Math.sin(k * Math.PI) * .25; }); animChispas(ch, t0 + 2.4, t, b.x, b.y, .4); }; return w; }
+// caballitoAleta: de lado avanzando MUY despacio: la aleta de la espalda vibra (con desenfoque y ondas) — "hasta 70 veces por segundo"
+export function caballitoAleta(p = {}) { const { w, tk } = _cabW(p, true); const c = caballitoModel({ color: p.colorCab || '#f2b134' }); const S = p.escalaCab || 1.25; c.scale.setScalar(S); w.add(c); const ondas = [];
+  for (let i = 0; i < 4; i++) { const o_ = mesh(new THREE.TorusGeometry(.35, .015, 6, 30, Math.PI), new THREE.MeshBasicMaterial({ color: col('#e8fbff'), transparent: true, opacity: 0, depthWrite: false })); o_.castShadow = false; w.add(o_); ondas.push(o_); }
+  w.userData.tick = t => { tk?.(t); c.userData.pose(t, { curl: .95, aleta: 1.4 }); c.position.set(-.5 + t * .07, -.55 + Math.sin(t * 1.4) * .05, 0); c.rotation.y = -.05;
+    const ap = c.userData.aleta.getWorldPosition(new THREE.Vector3()); w.worldToLocal(ap); ondas.forEach((o_, i) => { const ph = (t * 1.8 + i / 4) % 1; o_.position.set(ap.x - .15 - ph * .9, ap.y, 0); o_.rotation.z = Math.PI / 2; o_.scale.setScalar(.6 + ph * 1.1); o_.material.opacity = .6 * (1 - ph); }); }; return w; }
+// caballitoOjos: la cabeza de cerca y DOS conos de visión (uno de cada color) que se mueven cada uno por su lado: uno mira adelante y el otro atrás
+export function caballitoOjos(p = {}) { const { w, tk } = _cabW(p, true); const c = caballitoModel({ color: p.colorCab || '#f2b134' }); const S = p.escalaCab || 1.7; c.scale.setScalar(S); c.position.set(-.3, -2.6, 0); c.rotation.y = -.5; w.add(c);
+  const conos = ['#ffd34d', '#5bd1ff'].map((cc, i) => { const co = mesh(new THREE.ConeGeometry(.55, 2.4, 24, 1, true), new THREE.MeshBasicMaterial({ color: col(cc), transparent: true, opacity: .22, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending })); co.castShadow = false; co.geometry.translate(0, -1.2, 0); const pv = new THREE.Group(); pv.add(co); w.add(pv); return pv; });
+  const v = new THREE.Vector3();
+  w.userData.tick = t => { tk?.(t); const a = Math.sin(t * 1.1) * .8, b = Math.sin(t * .75 + 2.4) * .9; c.userData.pose(t, { curl: .9, ojoA: a, ojoB: b });
+    conos.forEach((pv, i) => { c.userData.ojos[i].getWorldPosition(v); w.worldToLocal(v); pv.position.copy(v); pv.rotation.set(0, 0, 0); pv.rotateZ(Math.PI / 2); pv.rotation.x = (i ? -1 : 1) * (.2 + .25 * (i ? b : a)); pv.rotation.y = (i ? b * 1.4 + Math.PI : a * 1.4); pv.children[0].material.opacity = .18 + .06 * Math.sin(t * 3 + i); }); }; return w; }
+// caballitoPareja: un macho y una hembra BAILAN juntos alrededor de un pasto marino, con las colas enlazadas, girando despacio y cambiando a colores más brillantes; corazones que suben
+export function caballitoPareja(p = {}) { const { w, tk } = _cabW(p, true); const pa = pastoMarino(5, 3.2); pa.position.set(0, -2.4, -.3); w.add(pa); const m = caballitoModel({ color: '#f2b134' }), h = caballitoModel({ color: '#e8742a', macho: false }); const S = p.escalaCab || .78; [m, h].forEach(c => { c.scale.setScalar(S); w.add(c); });
+  const hs = corazonesSube(w, 10, '#ff6f91');
+  w.userData.tick = t => { tk?.(t); pa.userData.tick(t); const a = t * .55; const br = .4 + .4 * Math.sin(t * 2.2);
+    [m, h].forEach((c, i) => { const ang = a + i * Math.PI; c.position.set(Math.sin(ang) * .75, -.45 + Math.sin(t * 1.5 + i) * .12, Math.cos(ang) * .45); c.rotation.y = ang + (i ? -Math.PI / 2 : Math.PI / 2) * -1 + Math.PI; c.userData.pose(t + i, { curl: .65 + .3 * Math.sin(t * 1.3 + i), panza: i ? 0 : .35, brillo: br }); });
+    animCorazones(hs, .6, t, 0, .9, .2); }; return w; }
+Object.assign(OBJETOS, { caballito: p => caballitoSolo(p), caballitoSolo: p => caballitoSolo(p), caballitoParto: p => caballitoParto(p), caballitoHuevos: p => caballitoHuevos(p), caballitoAleta: p => caballitoAleta(p), caballitoOjos: p => caballitoOjos(p), caballitoPareja: p => caballitoPareja(p) });
+const _sfxCab = (st, d, p) => { const o = p.objeto || p.heroe || p.a || p.b; const e = []; if (typeof o !== 'string' || !o.startsWith('caballito')) return e; e.push({ t: st + .1, tipo: 'burbujas', d: d - .2 });
+  if (o === 'caballitoParto') { const t0 = p.suelta ?? .8; for (let i = 0; i < 5; i++) e.push({ t: st + t0 + i * .55, tipo: 'pop' }); } if (o === 'caballitoHuevos') e.push({ t: st + (p.pasa ?? .7), tipo: 'teclas', d: 2.2 }, { t: st + (p.pasa ?? .7) + 2.4, tipo: 'ding' }); if (o === 'caballitoPareja') e.push({ t: st + .6, tipo: 'cascabel' }); if (o === 'caballitoAleta') e.push({ t: st + .2, tipo: 'zumbido', d: d - .4 }); return e; };
+['dato', 'gancho', 'comentario', 'sello', 'quiz', 'persona', 'pedestal', 'versus', 'contador', 'botones'].forEach(n => { const prev = SFX[n]; SFX[n] = (st, d, p) => [...(prev ? prev(st, d, p) : []), ..._sfxCab(st, d, p)]; });
+// UVAS (fin de año, 12 uvas a medianoche): `uvas` (racimo morado brillante con tallo y hoja), `uvas12` (12 uvas en un platico, la de adelante con brillo)
+function uvaM(c) { return new THREE.MeshPhysicalMaterial({ color: col(c), roughness: .25, clearcoat: 1, clearcoatRoughness: .15, envMap: ENV, envMapIntensity: 1, sheen: .4, sheenColor: col('#c9b6ff') }); }
+export function uvas(p = {}) { const g = new THREE.Group(); const ms = ['#5b2a86', '#6d3399', '#4a2170'].map(uvaM); let i = 0; for (let f = 0; f < 6; f++) { const n = 6 - f; const R = .1 + n * .07; for (let k = 0; k < n; k++) { const a = k / n * Math.PI * 2 + f; g.add(mesh(new THREE.SphereGeometry(.16, 18, 14), ms[i++ % 3], Math.cos(a) * R, .9 - f * .22, Math.sin(a) * R)); } }
+  const tallo = mesh(new THREE.CylinderGeometry(.025, .035, .35, 8), M.std('#6b4a2a', .7), 0, 1.15, 0); tallo.rotation.z = .3; g.add(tallo); const hj = hoja('#4f9a3f', .55); hj.position.set(.22, 1.2, 0); hj.rotation.z = -1.1; g.add(hj); g.position.y = -.4; const w = new THREE.Group(); w.add(g); return w; }
+export function uvas12(p = {}) { const w = new THREE.Group(); w.add(mesh(new THREE.CylinderGeometry(.85, .6, .1, 40), M.std('#f4f1ea', .3), 0, -.2, 0)); const ms = ['#7fae3a', '#5b2a86'].map(uvaM); for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; w.add(mesh(new THREE.SphereGeometry(.13, 16, 12), ms[(p.verdes ? 0 : 1)], Math.cos(a) * .55, -.05, Math.sin(a) * .55)); } return w; }
+Object.assign(OBJETOS, { uvas: p => uvas(p), uvas12: p => uvas12(p) });
+Object.assign(API, { caballitoModel, pastoMarino, bebeCab, uvas, uvas12 }); // (2026-12-19)

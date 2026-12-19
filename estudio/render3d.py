@@ -298,6 +298,24 @@ def efectos(ev, dur, sr=44100):
             for j, (dl, L, f0, a) in enumerate(((0, .16, 95, .16), (.22, .16, 100, .16), (.44, .16, 105, .17), (.68, .55, 120, .22))):
                 kk = st + dl; m = (t >= kk) & (t < kk + L); tt = t[m] - kk; f = f0 + 40 * np.sin(np.pi * tt / L) - (30 * tt / L if j == 3 else 0); ph = 2 * np.pi * np.cumsum(f) / sr
                 env = np.sin(np.pi * tt / L) ** .7; sig[m] += a * env * (np.sin(ph) + .6 * np.sin(2 * ph) + .35 * np.sin(3 * ph) + .2 * np.sign(np.sin(ph))) * (1 + .3 * np.sin(2 * np.pi * 28 * tt)) + .04 * env * rng.standard_normal(m.sum())
+        elif e["tipo"] == "drama":  # (2026-12-19) golpe orquestal de telenovela: acorde menor de metales graves + timbal; notas=3 → "dun-dun-DUUUN"
+            nivel = e.get("nivel", 2); golpes = ((0, .22), (.3, .22), (.6, .9)) if e.get("notas", 1) == 3 else ((0, .55 + .25 * nivel),)
+            for j, (dl, L) in enumerate(golpes):
+                kk = st + dl; m = (t >= kk) & (t < kk + L); tt = t[m] - kk; env = np.minimum(1, tt / .012) * np.exp(-tt * (2.2 if L > .5 else 5))
+                base = (110.0, 103.83, 98.0)[min(j, 2)] * (1 + .06 * nivel)
+                ac = sum(a * (np.sign(np.sin(2 * np.pi * f * tt)) * .35 + np.sin(2 * np.pi * f * tt)) for f, a in ((base, .5), (base * 1.189, .35), (base * 1.498, .35), (base * 2, .25)))
+                tim = np.sin(2 * np.pi * (55 + 40 * np.exp(-tt * 18)) * tt) * np.exp(-tt * 6)
+                sig[m] += (.16 + .05 * nivel) * env * ac + .5 * tim
+        elif e["tipo"] == "trueno":  # (2026-12-19) trueno: crujido seco + retumbo grave largo
+            L = 2.2; m = (t >= st) & (t < st + L); tt = t[m] - st; n = rng.standard_normal(m.sum()); y = np.zeros_like(n); acc = 0
+            for j in range(len(n)): acc += .02 * (n[j] - acc); y[j] = acc
+            sig[m] += 9 * y * np.exp(-tt * 1.6) * (1 + .6 * np.sin(2 * np.pi * 3 * tt)) + .35 * n * np.exp(-tt * 25)
+        elif e["tipo"] == "lluvia":  # (2026-12-19) lluvia contra la ventana: ruido suave filtrado + gotas sueltas
+            L = e.get("d", 3); m = (t >= st) & (t < st + L); tt = t[m] - st; n = rng.standard_normal(m.sum()); y = np.zeros_like(n); acc = 0
+            for j in range(len(n)): acc += .35 * (n[j] - acc); y[j] = n[j] - acc
+            sig[m] += .045 * y * np.minimum(1, tt / .3) * np.minimum(1, (L - tt) / .3)
+            for kk in np.arange(st, st + L, .09):
+                kk2 = kk + rng.random() * .08; m2 = (t >= kk2) & (t < kk2 + .015); sig[m2] += .05 * rng.standard_normal(m2.sum()) * np.exp(-(t[m2] - kk2) * 300)
         elif e["tipo"] == "teclas":
             for kk in np.arange(st, st + e.get("d", 1), .11):
                 m = (t >= kk) & (t < kk + .03); sig[m] += .35 * rng.standard_normal(m.sum()) * np.exp(-(t[m] - kk) * 200)
