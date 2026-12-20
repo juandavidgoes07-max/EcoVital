@@ -1,0 +1,542 @@
+{
+ "formato": "v2",
+ "tipo": "tip",
+ "paleta": "menta",
+ "marca": false,
+ "resaltar": [
+  "pata",
+  "crecer",
+  "salamandra",
+  "branquias",
+  "corazón",
+  "cerebro",
+  "cicatriz",
+  "chupa",
+  "piel",
+  "peligro"
+ ],
+ "scenes": [
+  {
+   "id": "a1",
+   "plantilla": "dato",
+   "text": "Este animal puede perder una pata, y le vuelve a crecer completa.",
+   "p": {
+    "objeto": "ajolotePata",
+    "crece": 0.9,
+    "durCrece": 1.5,
+    "escala": 1.0,
+    "y": 0,
+    "giro": 0,
+    "etiqueta": "¡LE VUELVE A CRECER! 🦎"
+   }
+  },
+  {
+   "id": "a2",
+   "plantilla": "quiz",
+   "text": "Adivina qué es: ¿un pez, una salamandra, o un renacuajo?",
+   "p": {
+    "pregunta": "¿Qué <b>animal</b> es?",
+    "opciones": [
+     "Un pez 🐟",
+     "Una salamandra 🦎",
+     "Un renacuajo"
+    ],
+    "correcta": 1,
+    "heroe": "ajolote",
+    "alzar": 0.9,
+    "escalaAjo": 0.62,
+    "giroHeroe": 0
+   }
+  },
+  {
+   "id": "a3",
+   "plantilla": "dato",
+   "text": "Es el ajolote: una salamandra que se queda con cara de bebé toda la vida.",
+   "p": {
+    "objeto": "ajoloteBranquias",
+    "escala": 1.0,
+    "y": 0,
+    "giro": 0,
+    "etiqueta": "Branquias por fuera"
+   }
+  },
+  {
+   "id": "a4",
+   "plantilla": "persona",
+   "text": "Y no solo patas: también regenera partes del corazón, y partes del cerebro.",
+   "p": {
+    "escenario": "calle",
+    "accion": "sorpresa",
+    "persona": {
+     "tono": 2,
+     "peinado": "moño",
+     "barba": false,
+     "ropa": "#7b2cbf",
+     "pelo": "#2b1d16"
+    },
+    "objeto": "ajolote",
+    "objetoPos": [
+     1.0,
+     1.55,
+     1.2
+    ],
+    "objetoEscala": 0.42,
+    "sticker": "¿Y EL CEREBRO? 🧠",
+    "stickerY": 1560,
+    "stickerT": 0.4
+   }
+  },
+  {
+   "id": "a5",
+   "plantilla": "sello",
+   "text": "Y lo hace sin dejar cicatriz. Por eso lo estudian científicos de todo el mundo.",
+   "p": {
+    "heroe": "ajolote",
+    "escalaAjo": 0.75,
+    "giroHeroe": 0,
+    "texto": "SIN CICATRIZ",
+    "tipo": "realidad",
+    "frase": "Se regenera"
+   }
+  },
+  {
+   "id": "a6",
+   "plantilla": "dato",
+   "text": "Para comer no mastica: abre la boca de golpe, y chupa a su presa.",
+   "p": {
+    "objeto": "ajoloteCome",
+    "chupa": 1.6,
+    "escala": 1.0,
+    "y": 0,
+    "giro": 0,
+    "etiqueta": "¡La chupa! 🌀"
+   }
+  },
+  {
+   "id": "a7",
+   "plantilla": "contador",
+   "text": "Y respira de tres formas: con las branquias, con pulmones, y por la piel.",
+   "p": {
+    "numero": "3",
+    "palabra": "FORMAS",
+    "etiqueta": "Branquias · pulmones · piel"
+   }
+  },
+  {
+   "id": "a8",
+   "plantilla": "dato",
+   "text": "En libertad solo vive en lagos y canales de Ciudad de México, y está en peligro crítico.",
+   "p": {
+    "objeto": "ajoloteCanal",
+    "escala": 1.0,
+    "y": 0,
+    "giro": 0,
+    "etiqueta": "Xochimilco, México 📍"
+   }
+  },
+  {
+   "id": "a9",
+   "plantilla": "comentario",
+   "text": "¿Sabías que le vuelve a crecer una pata entera? Comenta no sabía.",
+   "p": {
+    "heroe": "ajolote",
+    "escalaAjo": 0.62,
+    "giroHeroe": 0,
+    "palabra": "NO SABÍA"
+   }
+  }
+ ],
+ "durations": [
+  2.825,
+  3.056,
+  3.317,
+  3.418,
+  3.397,
+  3.158,
+  3.342,
+  5.869,
+  3.271
+ ],
+ "words": [
+  [
+   {
+    "s": 0.0,
+    "e": 0.26
+   },
+   {
+    "s": 0.26,
+    "e": 0.5
+   },
+   {
+    "s": 0.5,
+    "e": 0.74
+   },
+   {
+    "s": 0.74,
+    "e": 1.02
+   },
+   {
+    "s": 1.02,
+    "e": 1.18
+   },
+   {
+    "s": 1.18,
+    "e": 1.56
+   },
+   {
+    "s": 1.56,
+    "e": 1.72
+   },
+   {
+    "s": 1.72,
+    "e": 1.8
+   },
+   {
+    "s": 1.8,
+    "e": 2.0
+   },
+   {
+    "s": 2.0,
+    "e": 2.04
+   },
+   {
+    "s": 2.04,
+    "e": 2.26
+   },
+   {
+    "s": 2.26,
+    "e": 2.58
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.5
+   },
+   {
+    "s": 0.5,
+    "e": 0.64
+   },
+   {
+    "s": 0.64,
+    "e": 0.84
+   },
+   {
+    "s": 1.0,
+    "e": 1.14
+   },
+   {
+    "s": 1.14,
+    "e": 1.46
+   },
+   {
+    "s": 1.58,
+    "e": 1.68
+   },
+   {
+    "s": 1.68,
+    "e": 2.14
+   },
+   {
+    "s": 2.14,
+    "e": 2.38
+   },
+   {
+    "s": 2.38,
+    "e": 2.48
+   },
+   {
+    "s": 2.48,
+    "e": 2.9
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.22
+   },
+   {
+    "s": 0.22,
+    "e": 0.32
+   },
+   {
+    "s": 0.32,
+    "e": 0.68
+   },
+   {
+    "s": 1.12,
+    "e": 1.26
+   },
+   {
+    "s": 1.26,
+    "e": 1.7
+   },
+   {
+    "s": 1.7,
+    "e": 1.82
+   },
+   {
+    "s": 1.82,
+    "e": 1.92
+   },
+   {
+    "s": 1.92,
+    "e": 2.1
+   },
+   {
+    "s": 2.1,
+    "e": 2.24
+   },
+   {
+    "s": 2.24,
+    "e": 2.4
+   },
+   {
+    "s": 2.4,
+    "e": 2.54
+   },
+   {
+    "s": 2.54,
+    "e": 2.74
+   },
+   {
+    "s": 2.74,
+    "e": 2.86
+   },
+   {
+    "s": 2.86,
+    "e": 3.02
+   },
+   {
+    "s": 3.02,
+    "e": 3.16
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.18
+   },
+   {
+    "s": 0.18,
+    "e": 0.28
+   },
+   {
+    "s": 0.28,
+    "e": 0.42
+   },
+   {
+    "s": 0.42,
+    "e": 0.86
+   },
+   {
+    "s": 1.1,
+    "e": 1.18
+   },
+   {
+    "s": 1.18,
+    "e": 1.6
+   },
+   {
+    "s": 1.6,
+    "e": 1.8
+   },
+   {
+    "s": 1.8,
+    "e": 1.98
+   },
+   {
+    "s": 1.98,
+    "e": 2.3
+   },
+   {
+    "s": 2.3,
+    "e": 2.56
+   },
+   {
+    "s": 2.56,
+    "e": 2.8
+   },
+   {
+    "s": 2.8,
+    "e": 2.96
+   },
+   {
+    "s": 2.96,
+    "e": 3.32
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.16
+   },
+   {
+    "s": 0.16,
+    "e": 0.26
+   },
+   {
+    "s": 0.26,
+    "e": 0.4
+   },
+   {
+    "s": 0.4,
+    "e": 0.56
+   },
+   {
+    "s": 0.56,
+    "e": 0.74
+   },
+   {
+    "s": 0.74,
+    "e": 1.18
+   },
+   {
+    "s": 1.48,
+    "e": 1.64
+   },
+   {
+    "s": 1.64,
+    "e": 1.78
+   },
+   {
+    "s": 1.78,
+    "e": 1.88
+   },
+   {
+    "s": 1.88,
+    "e": 2.16
+   },
+   {
+    "s": 2.16,
+    "e": 2.7
+   },
+   {
+    "s": 2.7,
+    "e": 2.76
+   },
+   {
+    "s": 2.76,
+    "e": 2.92
+   },
+   {
+    "s": 2.92,
+    "e": 3.04
+   },
+   {
+    "s": 3.04,
+    "e": 3.2
+   }
+  ],
+  null,
+  [
+   {
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "s": 0.2,
+    "e": 0.58
+   },
+   {
+    "s": 0.58,
+    "e": 0.66
+   },
+   {
+    "s": 0.66,
+    "e": 0.82
+   },
+   {
+    "s": 0.82,
+    "e": 1.18
+   },
+   {
+    "s": 1.38,
+    "e": 1.46
+   },
+   {
+    "s": 1.46,
+    "e": 1.58
+   },
+   {
+    "s": 1.58,
+    "e": 1.96
+   },
+   {
+    "s": 2.04,
+    "e": 2.1
+   },
+   {
+    "s": 2.1,
+    "e": 2.54
+   },
+   {
+    "s": 2.54,
+    "e": 2.72
+   },
+   {
+    "s": 2.72,
+    "e": 2.88
+   },
+   {
+    "s": 2.88,
+    "e": 3.0
+   },
+   {
+    "s": 3.0,
+    "e": 3.14
+   }
+  ],
+  null,
+  [
+   {
+    "s": 0.0,
+    "e": 0.42
+   },
+   {
+    "s": 0.42,
+    "e": 0.54
+   },
+   {
+    "s": 0.54,
+    "e": 0.62
+   },
+   {
+    "s": 0.62,
+    "e": 0.82
+   },
+   {
+    "s": 0.82,
+    "e": 0.84
+   },
+   {
+    "s": 0.84,
+    "e": 1.06
+   },
+   {
+    "s": 1.06,
+    "e": 1.18
+   },
+   {
+    "s": 1.18,
+    "e": 1.44
+   },
+   {
+    "s": 1.44,
+    "e": 1.68
+   },
+   {
+    "s": 1.84,
+    "e": 2.16
+   },
+   {
+    "s": 2.16,
+    "e": 2.28
+   },
+   {
+    "s": 2.28,
+    "e": 2.56
+   }
+  ]
+ ]
+}

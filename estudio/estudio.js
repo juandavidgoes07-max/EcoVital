@@ -5975,3 +5975,115 @@ export function uvas(p = {}) { const g = new THREE.Group(); const ms = ['#5b2a86
 export function uvas12(p = {}) { const w = new THREE.Group(); w.add(mesh(new THREE.CylinderGeometry(.85, .6, .1, 40), M.std('#f4f1ea', .3), 0, -.2, 0)); const ms = ['#7fae3a', '#5b2a86'].map(uvaM); for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; w.add(mesh(new THREE.SphereGeometry(.13, 16, 12), ms[(p.verdes ? 0 : 1)], Math.cos(a) * .55, -.05, Math.sin(a) * .55)); } return w; }
 Object.assign(OBJETOS, { uvas: p => uvas(p), uvas12: p => uvas12(p) });
 Object.assign(API, { caballitoModel, pastoMarino, bebeCab, uvas, uvas12 }); // (2026-12-19)
+
+// ===================== AJOLOTE 3D (2026-12-20, vigesimotercer animal) =====================
+// ajoloteModel(o) de perfil (mira a +x): cuerpo rosado (leucístico) con clearcoat y sheen, cabeza ancha y plana con SONRISA, ojitos negros con brillo,
+// 6 BRANQUIAS EXTERNAS (3 por lado) con 14 filamentos cada una (InstancedMesh) que ondulan, aleta dorsal translúcida desde la nuca hasta la cola,
+// cola en 3 segmentos que ondula al nadar, 4 patitas con dedos (u.pata(i, k): escala de una pata para REGENERARLA), boca que se abre (succión).
+// pose(t, {nada 0–1, camina 0–1, boca 0–1, branquias (amplitud), mira})
+export function ajoloteModel(o = {}) { const g = new THREE.Group(); const u = g.userData; const cP = o.colorAjo || '#f7b9c6', cB = o.colorBranq || '#e0436c';
+  const piel = new THREE.MeshPhysicalMaterial({ color: col(cP), roughness: .42, clearcoat: .7, clearcoatRoughness: .25, sheen: 1, sheenColor: col('#ffe3ea'), envMap: ENV, envMapIntensity: .7 });
+  const branq = new THREE.MeshPhysicalMaterial({ color: col(cB), roughness: .5, clearcoat: .4, emissive: col(cB), emissiveIntensity: .18, envMap: ENV, envMapIntensity: .5 });
+  const aleta = new THREE.MeshPhysicalMaterial({ color: col('#ffa3b8'), roughness: .3, transparent: true, opacity: .5, side: THREE.DoubleSide, clearcoat: .5, envMap: ENV, envMapIntensity: .6, depthWrite: false });
+  const osc = M.std('#140c10', .2);
+  // cuerpo (torno a lo largo de x)
+  const cuerpo = mesh(latheX([[-1.1, .05], [-1.0, .24], [-.6, .36], [-.1, .4], [.4, .39], [.75, .33], [.95, .2], [1.0, .05]], 36), piel); cuerpo.scale.set(1, .92, 1.05); g.add(cuerpo);
+  const panza = mesh(new THREE.SphereGeometry(1, 28, 16), M.std('#ffd3dc', .5), -.05, -.16, 0); panza.scale.set(.95, .26, .36); g.add(panza);
+  // cabeza ancha y plana
+  const cab = new THREE.Group(); cab.position.set(1.15, .06, 0); g.add(cab); u.cab = cab;
+  const cr = mesh(new THREE.SphereGeometry(.56, 36, 26), piel); cr.scale.set(1.0, .7, 1.18); cab.add(cr);
+  const hoc = mesh(new THREE.SphereGeometry(.45, 30, 20), piel, .26, -.06, 0); hoc.scale.set(.9, .58, 1.12); cab.add(hoc);
+  // sonrisa (arco) + boca que se abre
+  const son = mesh(new THREE.TorusGeometry(.42, .022, 8, 40, Math.PI * .62), M.std('#b23a5c', .4), .38, -.03, 0); son.rotation.set(Math.PI / 2, 0, Math.PI * .69 + Math.PI); son.scale.set(1, 1.18, 1); cab.add(son);
+  const hueco = mesh(new THREE.SphereGeometry(.16, 20, 14), M.std('#5a1029', .6), .68, -.1, 0); hueco.scale.set(.25, .01, .8); cab.add(hueco); u.hueco = hueco;
+  const ojos = []; [-1, 1].forEach(s => { const e = mesh(new THREE.SphereGeometry(.075, 16, 12), osc, .32, .14, s * .52); cab.add(e); e.add(mesh(new THREE.SphereGeometry(.024, 8, 8), M.neon('#ffffff'), .04, .03, s * .045)); ojos.push(e); }); u.ojos = ojos;
+  [-1, 1].forEach(s => cab.add(mesh(new THREE.SphereGeometry(.07, 12, 10), new THREE.MeshBasicMaterial({ color: col('#ff8aa5'), transparent: true, opacity: .5 }), .42, -.06, s * .5)));
+  // branquias: 3 por lado, cada una un tallo con filamentos instanciados hacia atrás
+  const gills = []; const dm = new THREE.Object3D();
+  [-1, 1].forEach(s => { [0, 1, 2].forEach(k => { const pv = new THREE.Group(); pv.position.set(-.22, .2 - k * .18, s * .5); cab.add(pv);
+      const L = [.78, .88, .7][k]; const tallo = new THREE.Group(); tallo.rotation.set(s * (-.5 + k * .35), s * (.9 - k * .1), (.75 - k * .55)); pv.add(tallo);
+      const tb = mesh(new THREE.CylinderGeometry(.03, .055, L, 8), branq, 0, L / 2, 0); tallo.add(tb);
+      const nF = 18; const fil = new THREE.InstancedMesh(new THREE.CylinderGeometry(.014, .024, .28, 5), branq, nF); fil.castShadow = false;
+      for (let i = 0; i < nF; i++) { const y = .1 + (i / nF) * (L - .08); dm.position.set(-.07, y, (i % 2 ? 1 : -1) * .03); dm.rotation.set((i % 2 ? 1 : -1) * .5, 0, .95); dm.scale.setScalar(1 - i / nF * .45); dm.updateMatrix(); fil.setMatrixAt(i, dm.matrix); }
+      tallo.add(fil); gills.push({ pv, tallo, s, k, r0: tallo.rotation.clone() }); }); }); u.gills = gills;
+  // aleta dorsal (de la nuca hasta el inicio de la cola)
+  const sh = new THREE.Shape(); sh.moveTo(.75, .3); sh.quadraticCurveTo(.2, .62, -1.15, .55); sh.lineTo(-1.15, .2); sh.quadraticCurveTo(-.2, .38, .75, .3);
+  g.add(mesh(new THREE.ShapeGeometry(sh, 20), aleta));
+  // cola en 3 segmentos con su aleta arriba y abajo
+  const cola = []; let padre = g; let x0 = -1.05;
+  [[.52, .27, .19], [.48, .19, .11], [.44, .11, .02]].forEach(([L, r1, r2], i) => { const pv = new THREE.Group(); pv.position.set(i === 0 ? x0 : -cola[i - 1].L, 0, 0); padre.add(pv);
+    const seg = mesh(latheX([[-L, r2], [-L * .5, (r1 + r2) / 2], [0, r1]], 24), piel); seg.scale.z = .55; pv.add(seg);
+    const hT = [.5, .4, .27, .1][i], hB = [.5, .4, .27, .1][i + 1]; const fs = new THREE.Shape(); fs.moveTo(.02, hT); fs.quadraticCurveTo(-L * .5, (hT + hB) / 2 + .03, -L, hB); if (i === 2) fs.quadraticCurveTo(-L - .28, 0, -L, -hB * .8); else fs.lineTo(-L, -hB * .8); fs.quadraticCurveTo(-L * .5, -(hT + hB) / 2 * .8, .02, -hT * .8); fs.lineTo(.02, hT);
+    pv.add(mesh(new THREE.ShapeGeometry(fs, 12), aleta)); cola.push({ pv, L }); padre = pv; }); u.cola = cola;
+  // patas con 4 dedos (0 = adelante cerca de la cámara)
+  const patas = []; [[.62, 1], [.62, -1], [-.72, 1], [-.72, -1]].forEach(([x, s], i) => { const pv = new THREE.Group(); pv.position.set(x, -.18, s * .3); g.add(pv); const pata = new THREE.Group(); pv.add(pata);
+    const a1 = mesh(new THREE.CylinderGeometry(.07, .085, .32, 10), piel, 0, -.12, s * .1); a1.rotation.x = s * .6; pata.add(a1);
+    const a2 = mesh(new THREE.CylinderGeometry(.055, .07, .26, 10), piel, .06, -.33, s * .2); a2.rotation.z = -.4; pata.add(a2);
+    for (let k = 0; k < 4; k++) { const d = mesh(new THREE.CylinderGeometry(.018, .028, .14, 6), piel, .14 + Math.cos(-.7 + k * .45) * .08, -.45, s * .2 + Math.sin(-.7 + k * .45) * .08); d.rotation.set(Math.sin(-.7 + k * .45) * .9, 0, -1.2 + k * .12); pata.add(d); d.add(mesh(new THREE.SphereGeometry(.022, 6, 6), piel, 0, .07, 0)); }
+    patas.push({ pv, pata, s, x }); }); u.patas = patas;
+  u.pata = (i, k) => { patas[i].pata.scale.setScalar(Math.max(.001, k)); };
+  u.pose = (t, q = {}) => { const na = q.nada || 0, ca = q.camina || 0, bo = q.boca || 0, br = q.branquias ?? 1;
+    const ond = .18 + .3 * na; cola.forEach((c, i) => c.pv.rotation.y = Math.sin(t * (3 + 4 * na) - i * .9) * ond * (i + 1) * .45);
+    cuerpo.rotation.y = Math.sin(t * (3 + 4 * na)) * .04 * (1 + na); cab.rotation.y = -Math.sin(t * (3 + 4 * na)) * .05 * (1 + na) + (q.mira || 0); cab.rotation.z = Math.sin(t * .8) * .03 + bo * .08;
+    gills.forEach(({ tallo, r0, s, k }) => { tallo.rotation.x = r0.x + Math.sin(t * 2.2 + k * 1.1) * .12 * br; tallo.rotation.z = r0.z + Math.sin(t * 1.7 + k + s) * .1 * br - na * .35; });
+    patas.forEach((p_, i) => { const ph = (i === 0 || i === 3) ? 0 : Math.PI; p_.pv.rotation.z = lerp(Math.sin(t * 4 + ph) * .55 * ca, 1.25, na * (1 - ca)); p_.pv.rotation.x = Math.sin(t * 1.3 + i) * .05; });
+    hueco.scale.set(.25 + bo * .55, .01 + bo * .7, .8); son.visible = bo < .5;
+    const bl = Math.sin(t * 1.1 + 1) > .985 ? .15 : 1; ojos.forEach(e => e.scale.y = bl); };
+  return g; }
+const _AJO = (p, S0) => { const a = ajoloteModel(p); const S = p.escalaAjo || S0; a.scale.setScalar(S); return a; };
+// ajoloteSolo {fondo:false (agua de canal), escalaAjo (.7), alzar, mira, boca: s (abre la boca y chupa), nada}: flota en el sitio, la cola y las branquias ondulan
+export function ajoloteSolo(p = {}) { const w = new THREE.Group(); let tk = null; if (p.fondo) tk = fondoRio(w, { c0: '#a6d6c8', c1: '#4c8c80', c2: '#1d3d38' });
+  const a = _AJO(p, .7); a.position.set(p.dx ?? -.1, .55 + (p.alzar || 0), 0); a.rotation.y = p.mira ?? -.5; w.add(a); const bg = new THREE.Group(); w.add(bg); const bub = p.fondo ? burbujas(bg, 10, 1.6) : null;
+  w.userData.tick = t => { if (tk) { tk(t); _ocultaPiso(w); } const tb = p.boca; const kb = tb == null ? 0 : eout(win(t, tb, tb + .25)) * (1 - ease(win(t, tb + .7, tb + 1.1)));
+    a.position.y = .55 + (p.alzar || 0) + Math.sin(t * 1.4) * .08; a.userData.pose(t, { boca: kb, nada: p.nada || 0 }); if (bub) bub(t); }; return w; }
+// ajoloteBranquias: la cabeza de frente y de cerca: las 6 branquias con sus filamentos ondulan y burbujas de O₂ entran a ellas y se encienden; letrero BRANQUIAS
+export function ajoloteBranquias(p = {}) { const w = new THREE.Group(); const tk = fondoRio(w, { c0: '#b8e4d6', c1: '#5c9c8e', c2: '#22443e' });
+  const a = _AJO(p, 1.35); a.rotation.y = -Math.PI / 2 + .25; a.position.set(.1, .3 + (p.alzar || 0), -.6); w.add(a);
+  const om = new THREE.MeshPhysicalMaterial({ color: col('#bfe9ff'), transparent: true, opacity: .55, roughness: 0, clearcoat: 1, envMap: ENV, envMapIntensity: 1.4, depthWrite: false });
+  const ox = []; for (let i = 0; i < 16; i++) { const b = mesh(new THREE.SphereGeometry(.07 + (i % 3) * .02, 12, 10), om); b.castShadow = false; w.add(b); const gl = glow('#ff5f8a', .5, 0); w.add(gl); ox.push({ b, gl, s: i % 2 ? 1 : -1, f: i / 16, y: (i % 3) }); }
+  const et = textoPlano('BRANQUIAS', { alto: .32 }); et.position.set(0, 3.05, .3); w.add(et); const v = new THREE.Vector3();
+  w.userData.tick = t => { tk(t); _ocultaPiso(w); a.userData.pose(t, { branquias: 1.8 }); a.position.y = .3 + (p.alzar || 0) + Math.sin(t * 1.2) * .05; et.scale.setScalar(back(win(t, .5, .9)) + .0001);
+    ox.forEach(q => { const ph = (t * .45 + q.f) % 1; const tx = q.s * (1.05 + q.y * .12) * a.scale.x / 1.35, ty = a.position.y + (.62 - q.y * .22) * a.scale.x / 1.35 + .35;
+      v.set(q.s * 2.6, ty - .9 + q.y * .5, .9).lerp(new THREE.Vector3(tx, ty, .1), ease(Math.min(1, ph * 1.4))); q.b.position.copy(v); q.b.visible = ph < .72 && t > .2; const kg = ph > .7 ? 1 - (ph - .7) / .3 : 0; q.gl.position.set(tx, ty, .2); q.gl.material.opacity = kg * .9; }); }; return w; }
+// ajolotePata {crece: s, durCrece (1.6)}: de lado, le falta la pata de adelante; en `crece` le vuelve a crecer COMPLETA con dedos, anillo de luz y chispas
+export function ajolotePata(p = {}) { const w = new THREE.Group(); const tk = fondoRio(w, { c0: '#c2e6da', c1: '#679f92', c2: '#244640' });
+  const a = _AJO(p, .74); a.position.set(.35, .75 + (p.alzar || 0), 0); a.rotation.y = p.mira ?? -.3; w.add(a);
+  const t0 = p.crece ?? 1.0, dur = p.durCrece ?? 1.6; const anillo = mesh(new THREE.TorusGeometry(.22, .025, 8, 40), M.neon(PAL.acento)); w.add(anillo); const halo = glow(PAL.acento, 1.2, 0); w.add(halo); const ch = chispasN(w, 18); const v = new THREE.Vector3();
+  w.userData.tick = t => { tk(t); _ocultaPiso(w); const k = ease(win(t, t0, t0 + dur)); a.position.y = .75 + (p.alzar || 0) + Math.sin(t * 1.3) * .05; a.userData.pose(t, {}); a.userData.pata(0, .12 + .88 * k);
+    a.updateMatrixWorld(true); a.userData.patas[0].pv.getWorldPosition(v); w.worldToLocal(v); anillo.position.set(v.x, v.y - .05, v.z + .15); anillo.rotation.y = .3; anillo.scale.setScalar(1 + .15 * Math.sin(t * 6)); anillo.visible = t > .3 && t < t0 + dur + .5;
+    halo.position.set(v.x, v.y - .15, v.z + .2); halo.material.opacity = (win(t, t0, t0 + .3) - win(t, t0 + dur, t0 + dur + .5)) * .9; animChispas(ch, t0 + dur - .1, t, v.x, v.y - .2, v.z + .3); }; return w; }
+// ajoloteCome {chupa: s}: un camaroncito flota frente a la boca; en `chupa` abre la boca de golpe, anillos de agua que se contraen y la presa entra chupada
+export function ajoloteCome(p = {}) { const w = new THREE.Group(); const tk = fondoRio(w, { c0: '#a9dbc9', c1: '#4f8e7f', c2: '#1d3b35' });
+  const a = _AJO(p, .74); a.position.set(-.35, .85, 0); a.rotation.y = -.2; w.add(a);
+  const presa = new THREE.Group(); w.add(presa); for (let i = 0; i < 6; i++) { const s_ = mesh(new THREE.SphereGeometry(.09 - i * .008, 12, 10), M.std('#ff9c6b', .4, 0, '#c24a1a'), -i * .1, Math.sin(i * .6) * .03, 0); s_.scale.set(1.1, .9, .9); presa.add(s_); }
+  [0, 1].forEach(s => presa.add(mesh(new THREE.CylinderGeometry(.006, .006, .3, 4), M.std('#ff9c6b', .4), .14, .08, (s ? 1 : -1) * .04)));
+  const anillos = [0, 1, 2].map(() => { const r_ = mesh(new THREE.TorusGeometry(.5, .018, 6, 40), new THREE.MeshBasicMaterial({ color: col('#e8fff8'), transparent: true, opacity: 0 })); r_.rotation.y = Math.PI / 2; w.add(r_); return r_; });
+  const t0 = p.chupa ?? 1.4; const v = new THREE.Vector3();
+  w.userData.tick = t => { tk(t); _ocultaPiso(w); const kb = eout(win(t, t0 - .1, t0 + .15)) * (1 - ease(win(t, t0 + .6, t0 + 1.0))); a.userData.pose(t, { boca: kb }); a.updateMatrixWorld(true); a.userData.hueco.getWorldPosition(v); w.worldToLocal(v);
+    const kp = Math.pow(win(t, t0, t0 + .28), 2); const px = lerp(1.6, v.x, kp), py = lerp(1.05 + Math.sin(t * 2) * .12, v.y, kp); presa.position.set(px, py, lerp(.2, v.z, kp)); presa.rotation.z = Math.sin(t * 8) * .25 * (1 - kp); presa.scale.setScalar(Math.max(.001, 1 - kp * .9)); presa.visible = t < t0 + .3;
+    anillos.forEach((r_, i) => { const tt = t - t0 - i * .07; const k = clamp(tt / .45); r_.position.set(v.x + .55 - k * .45, v.y, v.z); r_.scale.setScalar(1.4 - k * 1.1); r_.material.opacity = tt > 0 && tt < .45 ? .8 * (1 - k) : 0; }); }; return w; }
+// ajoloteCanal: corte del canal de Xochimilco: cielo, chinampas con árboles a los lados, trajinera de colores que se mece en la superficie y, bajo el agua (vidrio de corte), el ajolote nadando entre plantas
+export function ajoloteCanal(p = {}) { const w = new THREE.Group(); _ocultaPiso;
+  const cielo = mesh(new THREE.PlaneGeometry(22, 12), new THREE.MeshBasicMaterial({ map: canvasTex(64, 256, (c, W_, H_) => { const gr = c.createLinearGradient(0, 0, 0, H_); gr.addColorStop(0, '#7cc8f0'); gr.addColorStop(1, '#fbe3b4'); c.fillStyle = gr; c.fillRect(0, 0, W_, H_); }), toneMapped: false, fog: false }), 0, 7.5, -6); w.add(cielo);
+  const supY = 2.5; const agua = mesh(new THREE.BoxGeometry(9, supY + .2, 3.4), new THREE.MeshPhysicalMaterial({ color: col('#2f7f73'), transparent: true, opacity: .42, roughness: .1, depthWrite: false }), 0, (supY - .2) / 2, -.6); agua.castShadow = false; w.add(agua);
+  const fondo = mesh(new THREE.BoxGeometry(9.2, .3, 3.6), M.std('#4a3b2a', .95), 0, -.15, -.6); w.add(fondo);
+  const sup = mesh(new THREE.PlaneGeometry(9, 3.4), new THREE.MeshPhysicalMaterial({ color: col('#7fc9b8'), transparent: true, opacity: .55, roughness: .05, clearcoat: 1, envMap: ENV }), 0, supY, -.6); sup.rotation.x = -Math.PI / 2; w.add(sup);
+  [-1, 1].forEach(s => { const ch = mesh(new THREE.BoxGeometry(3.2, .5, 4), M.std('#5f8f3a', .9), s * 5.9, supY + .05, -.8); w.add(ch); for (let i = 0; i < 3; i++) { const tr = new THREE.Group(); tr.position.set(s * (4.8 + i * .7), supY + .3, -1.8 + i * .9); w.add(tr); tr.add(mesh(new THREE.CylinderGeometry(.06, .09, 1.6, 8), M.std('#6b4a2e', .9), 0, .8, 0)); const co = mesh(new THREE.ConeGeometry(.45, 2.1, 10), M.std(['#2f6b34', '#3c7f3c', '#28592c'][i], .8), 0, 2.2, 0); tr.add(co); } });
+  // trajinera
+  const tra = new THREE.Group(); tra.position.set(.8, supY + .05, -1.6); w.add(tra); tra.add(mesh(new THREE.BoxGeometry(3.0, .35, 1.0), M.std('#2b7bd1', .6), 0, .1, 0)); tra.add(mesh(new THREE.BoxGeometry(3.05, .08, 1.05), M.std('#ffd23e', .5), 0, .3, 0));
+  [-1.3, 1.3].forEach(x => { tra.add(mesh(new THREE.CylinderGeometry(.04, .04, 1.1, 6), M.std('#ffffff', .5), x, .85, .4)); tra.add(mesh(new THREE.CylinderGeometry(.04, .04, 1.1, 6), M.std('#ffffff', .5), x, .85, -.4)); });
+  tra.add(mesh(new THREE.BoxGeometry(2.8, .1, 1.0), M.std('#e8465c', .6), 0, 1.42, 0));
+  const arco = mesh(new THREE.TorusGeometry(1.25, .14, 10, 40, Math.PI), M.std('#ff7a2f', .5, 0, '#ff7a2f'), 0, 1.45, .5); arco.scale.y = .45; tra.add(arco);
+  const flores = []; for (let i = 0; i < 9; i++) { const a_ = Math.PI * (i + .5) / 9; const f = mesh(new THREE.SphereGeometry(.09, 10, 8), M.std(['#ff3d6e', '#ffd23e', '#7a4dff', '#2fd17a'][i % 4], .4, 0, ['#ff3d6e', '#ffd23e', '#7a4dff', '#2fd17a'][i % 4]), Math.cos(a_) * 1.25, 1.45 + Math.sin(a_) * 1.25 * .45, .6); tra.add(f); flores.push(f); }
+  // plantas bajo el agua
+  const plantas = []; for (let i = 0; i < 12; i++) { const pl = mesh(new THREE.ConeGeometry(.07, .7 + (i % 3) * .4, 5), M.std('#3f8a4c', .8), -4 + i * .72, .3, -1.6 - (i % 2) * .5); w.add(pl); plantas.push(pl); }
+  const a = _AJO(p, .62); a.rotation.y = -.15; w.add(a); const bg = new THREE.Group(); w.add(bg); const bub = burbujas(bg, 10, 1.2);
+  w.userData.tick = t => { _ocultaPiso(w); tra.position.y = supY + .05 + Math.sin(t * 1.3) * .04; tra.rotation.z = Math.sin(t * 1.1) * .025; tra.position.x = .8 - t * .12; plantas.forEach((pl, i) => pl.rotation.z = Math.sin(t * 1.2 + i) * .12);
+    a.position.set(lerp(-2.2, 1.2, clamp(t / 5)), 1.1 + Math.sin(t * 1.5) * .12, .2); a.userData.pose(t, { nada: .7 }); bg.position.set(a.position.x + .9, a.position.y + .3, .2); bub(t); }; return w; }
+Object.assign(OBJETOS, { ajolote: p => ajoloteSolo(p), ajoloteSolo: p => ajoloteSolo(p), ajoloteBranquias: p => ajoloteBranquias(p), ajolotePata: p => ajolotePata(p), ajoloteCome: p => ajoloteCome(p), ajoloteCanal: p => ajoloteCanal(p) });
+const _sfxAjo = (st, d, p) => { const o = p.objeto || p.heroe || p.a || p.b; const e = []; if (typeof o !== 'string' || !o.startsWith('ajolote')) return e;
+  if (['ajoloteBranquias', 'ajolotePata', 'ajoloteCome', 'ajoloteCanal'].includes(o) || p.fondo) e.push({ t: st + .1, tipo: 'burbujas', d: d - .2 });
+  if (o === 'ajolotePata') e.push({ t: st + (p.crece ?? 1) + (p.durCrece ?? 1.6) - .2, tipo: 'powerup' }); if (o === 'ajoloteCome') e.push({ t: st + (p.chupa ?? 1.4), tipo: 'whoosh' }, { t: st + (p.chupa ?? 1.4) + .25, tipo: 'pop' });
+  if (o === 'ajoloteBranquias') e.push({ t: st + .5, tipo: 'pop' }); if (['ajolote', 'ajoloteSolo'].includes(o) && p.boca != null) e.push({ t: st + p.boca, tipo: 'pop' }); return e; };
+['dato', 'gancho', 'comentario', 'sello', 'quiz', 'persona', 'pedestal', 'versus', 'contador', 'botones'].forEach(n => { const prev = SFX[n]; SFX[n] = (st, d, p) => [...(prev ? prev(st, d, p) : []), ..._sfxAjo(st, d, p)]; });
+Object.assign(API, { ajoloteModel }); // (2026-12-20)
