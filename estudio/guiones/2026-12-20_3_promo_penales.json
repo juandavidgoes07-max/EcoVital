@@ -63,7 +63,7 @@
     "aroma": "citronela",
     "persona": {
      "tono": 1,
-     "peinado": "largo",
+     "peinado": "calvo",
      "barba": true,
      "ropa": "#1d3557",
      "pelo": "#1e140e"
@@ -82,7 +82,7 @@
     "accion": "aplicar",
     "persona": {
      "tono": 1,
-     "peinado": "largo",
+     "peinado": "calvo",
      "barba": true,
      "ropa": "#1d3557",
      "pelo": "#1e140e"
@@ -123,7 +123,7 @@
     "aroma": "citronela",
     "persona": {
      "tono": 1,
-     "peinado": "largo",
+     "peinado": "calvo",
      "barba": true,
      "ropa": "#1d3557",
      "pelo": "#1e140e"
