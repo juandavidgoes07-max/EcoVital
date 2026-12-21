@@ -1,0 +1,651 @@
+{
+ "formato": "v2",
+ "tipo": "tip",
+ "paleta": "lila",
+ "marca": false,
+ "resaltar": [
+  "color",
+  "esconderse",
+  "cristales",
+  "pelear",
+  "conquistar",
+  "oscuro",
+  "calor",
+  "ojo",
+  "lengua",
+  "colores"
+ ],
+ "scenes": [
+  {
+   "id": "c1",
+   "plantilla": "dato",
+   "text": "Este camaleón cambia de color, pero casi nunca lo hace para esconderse.",
+   "p": {
+    "objeto": "camaleonCambia",
+    "cambia": 0.7,
+    "escala": 1.4,
+    "y": 0.9,
+    "giro": 0,
+    "etiqueta": "¡SE ENCIENDE! 🦎"
+   }
+  },
+  {
+   "id": "c2",
+   "plantilla": "quiz",
+   "text": "¿Entonces para qué cambia? ¿Para esconderse, para hablar con otros, o para dormir?",
+   "p": {
+    "pregunta": "¿Para qué <b>cambia</b> de color?",
+    "opciones": [
+     "Para esconderse 🌿",
+     "Para hablar con otros 💬",
+     "Para dormir 😴"
+    ],
+    "correcta": 1,
+    "heroe": "camaleon",
+    "alzar": 1.6,
+    "escalaCam": 0.62,
+    "giroHeroe": 0
+   }
+  },
+  {
+   "id": "c3",
+   "plantilla": "dato",
+   "text": "Tiene cristales diminutos en la piel: cuando se separan, la luz rebota de otro color.",
+   "p": {
+    "objeto": "camaleonCristales",
+    "cambia": 1.3,
+    "escala": 0.95,
+    "y": 1.9,
+    "giro": 0,
+    "etiqueta": "Nanocristales ✨"
+   }
+  },
+  {
+   "id": "c4",
+   "plantilla": "dato",
+   "text": "Así habla: los machos se encienden para pelear, y el que pierde se pone oscuro.",
+   "p": {
+    "objeto": "camaleonPelea",
+    "enciende": 0.4,
+    "pierde": 2.1,
+    "escala": 1.1,
+    "y": 0.9,
+    "giro": 0,
+    "etiqueta": "¡A PELEAR! 🔥"
+   }
+  },
+  {
+   "id": "c5",
+   "plantilla": "persona",
+   "text": "Y también se pinta de colores para conquistar a una hembra, como un traje de fiesta.",
+   "p": {
+    "escenario": "gimnasio",
+    "accion": "sorpresa",
+    "persona": {
+     "tono": 1,
+     "peinado": "corto",
+     "barba": true,
+     "ropa": "#1d4e89",
+     "pelo": "#1e140e"
+    },
+    "objeto": "camaleonEmocion",
+    "objetoPos": [
+     1.0,
+     1.55,
+     1.2
+    ],
+    "objetoEscala": 0.42,
+    "sticker": "¡TRAJE DE FIESTA! 🎉",
+    "stickerY": 1560,
+    "stickerT": 0.4
+   }
+  },
+  {
+   "id": "c6",
+   "plantilla": "dato",
+   "text": "Y cuando tiene frío se pone oscuro, porque lo oscuro absorbe más calor del sol.",
+   "p": {
+    "objeto": "camaleonSol",
+    "sale": 0.4,
+    "escala": 1.05,
+    "y": 0.8,
+    "giro": 0,
+    "etiqueta": "Oscuro = más calor ☀️"
+   }
+  },
+  {
+   "id": "c7",
+   "plantilla": "dato",
+   "text": "Además, cada ojo se mueve por su lado: puede mirar dos cosas al mismo tiempo.",
+   "p": {
+    "objeto": "camaleonOjos",
+    "escala": 1.0,
+    "y": 1.0,
+    "giro": 0,
+    "etiqueta": "Cada ojo por su lado 👀"
+   }
+  },
+  {
+   "id": "c8",
+   "plantilla": "dato",
+   "text": "Y su lengua sale disparada, y puede medir hasta dos veces el largo de su cuerpo.",
+   "p": {
+    "objeto": "camaleonLengua",
+    "dispara": 1.4,
+    "escala": 1.0,
+    "y": 1.0,
+    "giro": 0,
+    "etiqueta": "¡Hasta 2 veces su cuerpo!"
+   }
+  },
+  {
+   "id": "c9",
+   "plantilla": "comentario",
+   "text": "¿Sabías que el camaleón habla con colores? Déjame un no sabía aquí abajo.",
+   "p": {
+    "heroe": "camaleonEmocion",
+    "escalaCam": 0.62,
+    "giroHeroe": 0,
+    "palabra": "NO SABÍA"
+   }
+  }
+ ],
+ "durations": [
+  2.921,
+  3.256,
+  3.703,
+  3.465,
+  3.651,
+  3.486,
+  3.603,
+  3.342,
+  3.048
+ ],
+ "words": [
+  [
+   {
+    "s": 0.0,
+    "e": 0.26
+   },
+   {
+    "s": 0.26,
+    "e": 0.66
+   },
+   {
+    "s": 0.66,
+    "e": 0.94
+   },
+   {
+    "s": 0.94,
+    "e": 1.02
+   },
+   {
+    "s": 1.02,
+    "e": 1.26
+   },
+   {
+    "s": 1.48,
+    "e": 1.58
+   },
+   {
+    "s": 1.58,
+    "e": 1.78
+   },
+   {
+    "s": 1.78,
+    "e": 1.92
+   },
+   {
+    "s": 1.92,
+    "e": 2.1
+   },
+   {
+    "s": 2.1,
+    "e": 2.24
+   },
+   {
+    "s": 2.24,
+    "e": 2.4
+   },
+   {
+    "s": 2.4,
+    "e": 2.84
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.3
+   },
+   {
+    "s": 0.44,
+    "e": 0.56
+   },
+   {
+    "s": 0.56,
+    "e": 0.68
+   },
+   {
+    "s": 0.68,
+    "e": 1.04
+   },
+   {
+    "s": 1.16,
+    "e": 1.26
+   },
+   {
+    "s": 1.26,
+    "e": 1.76
+   },
+   {
+    "s": 1.88,
+    "e": 1.94
+   },
+   {
+    "s": 1.94,
+    "e": 2.1
+   },
+   {
+    "s": 2.1,
+    "e": 2.22
+   },
+   {
+    "s": 2.22,
+    "e": 2.44
+   },
+   {
+    "s": 2.44,
+    "e": 2.7
+   },
+   {
+    "s": 2.7,
+    "e": 2.82
+   },
+   {
+    "s": 2.82,
+    "e": 3.04
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.24
+   },
+   {
+    "s": 0.24,
+    "e": 0.6
+   },
+   {
+    "s": 0.6,
+    "e": 1.04
+   },
+   {
+    "s": 1.04,
+    "e": 1.14
+   },
+   {
+    "s": 1.14,
+    "e": 1.22
+   },
+   {
+    "s": 1.22,
+    "e": 1.42
+   },
+   {
+    "s": 1.64,
+    "e": 1.7
+   },
+   {
+    "s": 1.7,
+    "e": 1.86
+   },
+   {
+    "s": 1.86,
+    "e": 2.3
+   },
+   {
+    "s": 2.42,
+    "e": 2.54
+   },
+   {
+    "s": 2.54,
+    "e": 2.66
+   },
+   {
+    "s": 2.66,
+    "e": 3.0
+   },
+   {
+    "s": 3.0,
+    "e": 3.14
+   },
+   {
+    "s": 3.14,
+    "e": 3.28
+   },
+   {
+    "s": 3.28,
+    "e": 3.5
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.26
+   },
+   {
+    "s": 0.26,
+    "e": 0.48
+   },
+   {
+    "s": 0.84,
+    "e": 0.92
+   },
+   {
+    "s": 0.92,
+    "e": 1.22
+   },
+   {
+    "s": 1.22,
+    "e": 1.3
+   },
+   {
+    "s": 1.3,
+    "e": 1.58
+   },
+   {
+    "s": 1.58,
+    "e": 1.7
+   },
+   {
+    "s": 1.7,
+    "e": 2.0
+   },
+   {
+    "s": 2.0,
+    "e": 2.42
+   },
+   {
+    "s": 2.42,
+    "e": 2.48
+   },
+   {
+    "s": 2.48,
+    "e": 2.56
+   },
+   {
+    "s": 2.56,
+    "e": 2.84
+   },
+   {
+    "s": 2.84,
+    "e": 2.92
+   },
+   {
+    "s": 2.92,
+    "e": 3.06
+   },
+   {
+    "s": 3.06,
+    "e": 3.36
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.18
+   },
+   {
+    "s": 0.18,
+    "e": 0.4
+   },
+   {
+    "s": 0.4,
+    "e": 0.58
+   },
+   {
+    "s": 0.58,
+    "e": 0.84
+   },
+   {
+    "s": 0.84,
+    "e": 0.96
+   },
+   {
+    "s": 0.96,
+    "e": 1.26
+   },
+   {
+    "s": 1.26,
+    "e": 1.42
+   },
+   {
+    "s": 1.42,
+    "e": 1.9
+   },
+   {
+    "s": 1.9,
+    "e": 2.02
+   },
+   {
+    "s": 2.02,
+    "e": 2.14
+   },
+   {
+    "s": 2.14,
+    "e": 2.48
+   },
+   {
+    "s": 2.56,
+    "e": 2.72
+   },
+   {
+    "s": 2.72,
+    "e": 2.84
+   },
+   {
+    "s": 2.84,
+    "e": 3.1
+   },
+   {
+    "s": 3.1,
+    "e": 3.2
+   },
+   {
+    "s": 3.2,
+    "e": 3.5
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.18
+   },
+   {
+    "s": 0.18,
+    "e": 0.34
+   },
+   {
+    "s": 0.34,
+    "e": 0.56
+   },
+   {
+    "s": 0.56,
+    "e": 0.86
+   },
+   {
+    "s": 0.86,
+    "e": 1.08
+   },
+   {
+    "s": 1.08,
+    "e": 1.24
+   },
+   {
+    "s": 1.24,
+    "e": 1.62
+   },
+   {
+    "s": 1.76,
+    "e": 1.9
+   },
+   {
+    "s": 1.9,
+    "e": 2.04
+   },
+   {
+    "s": 2.04,
+    "e": 2.3
+   },
+   {
+    "s": 2.3,
+    "e": 2.62
+   },
+   {
+    "s": 2.62,
+    "e": 2.74
+   },
+   {
+    "s": 2.74,
+    "e": 3.0
+   },
+   {
+    "s": 3.0,
+    "e": 3.14
+   },
+   {
+    "s": 3.14,
+    "e": 3.34
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.42
+   },
+   {
+    "s": 0.64,
+    "e": 0.86
+   },
+   {
+    "s": 0.86,
+    "e": 1.06
+   },
+   {
+    "s": 1.06,
+    "e": 1.18
+   },
+   {
+    "s": 1.18,
+    "e": 1.36
+   },
+   {
+    "s": 1.36,
+    "e": 1.46
+   },
+   {
+    "s": 1.46,
+    "e": 1.56
+   },
+   {
+    "s": 1.56,
+    "e": 1.76
+   },
+   {
+    "s": 2.04,
+    "e": 2.3
+   },
+   {
+    "s": 2.3,
+    "e": 2.58
+   },
+   {
+    "s": 2.58,
+    "e": 2.66
+   },
+   {
+    "s": 2.66,
+    "e": 2.9
+   },
+   {
+    "s": 2.9,
+    "e": 3.04
+   },
+   {
+    "s": 3.04,
+    "e": 3.16
+   },
+   {
+    "s": 3.16,
+    "e": 3.4
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.18
+   },
+   {
+    "s": 0.18,
+    "e": 0.26
+   },
+   {
+    "s": 0.26,
+    "e": 0.52
+   },
+   {
+    "s": 0.52,
+    "e": 0.64
+   },
+   {
+    "s": 0.64,
+    "e": 1.16
+   },
+   {
+    "s": 1.16,
+    "e": 1.48
+   },
+   {
+    "s": 1.48,
+    "e": 1.64
+   },
+   {
+    "s": 1.64,
+    "e": 1.9
+   },
+   {
+    "s": 1.9,
+    "e": 2.02
+   },
+   {
+    "s": 2.02,
+    "e": 2.18
+   },
+   {
+    "s": 2.18,
+    "e": 2.4
+   },
+   {
+    "s": 2.4,
+    "e": 2.56
+   },
+   {
+    "s": 2.56,
+    "e": 2.72
+   },
+   {
+    "s": 2.72,
+    "e": 2.84
+   },
+   {
+    "s": 2.84,
+    "e": 2.92
+   },
+   {
+    "s": 2.92,
+    "e": 3.12
+   }
+  ],
+  null
+ ]
+}
