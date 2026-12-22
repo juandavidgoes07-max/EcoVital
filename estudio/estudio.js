@@ -6599,7 +6599,7 @@ def('trineo', (p) => {
     h.add(mesh(new THREE.BoxGeometry(1.8, 1.4, 1.5), M.std(c_, .8), 0, .7, 0)); const tec = mesh(new THREE.ConeGeometry(1.45, .9, 4), M.std('#f4f8ff', .9), 0, 1.85, 0); tec.rotation.y = Math.PI / 4; tec.scale.z = .85; h.add(tec);
     [-.45, .45].forEach(dx => { const v = mesh(new THREE.PlaneGeometry(.38, .42), new THREE.MeshBasicMaterial({ color: col('#ffd36e'), toneMapped: false }), dx, .8, .76); h.add(v); const gl = glow('#ffcf6e', .9, .5); gl.position.set(dx, .8, .8); h.add(gl); });
     const ch_ = mesh(new THREE.BoxGeometry(.25, .6, .25), M.std('#7a4e3a', .8), .45, 2.1, 0); h.add(ch_); casas.push(h); });
-  const letr = textoPlano(p.lugar || 'TU CASA', { alto: .38 }); letr.position.set(1.9, 1.75, 1.2); mundo.add(letr); const poste = mesh(new THREE.CylinderGeometry(.04, .04, 1.4, 8), M.std('#6b4a32', .8), 1.9, .7, 1.15); mundo.add(poste); const pin = glow(PAL.acento, 1.2, .6); pin.position.set(1.9, 2.2, 1.2); mundo.add(pin);
+  const letr = textoPlano(p.lugar || 'TU CASA', { alto: .38 }); letr.position.set(1.2, 1.75, 1.2); mundo.add(letr); const poste = mesh(new THREE.CylinderGeometry(.04, .04, 1.4, 8), M.std('#6b4a32', .8), 1.2, .7, 1.15); mundo.add(poste); const pin = glow(PAL.acento, 1.2, .6); pin.position.set(1.2, 2.2, 1.2); mundo.add(pin);
   // trineo + renos
   const tren = new THREE.Group(); mundo.add(tren); const tr = trineoModel(); tren.add(tr);
   const cj = cajaEnvio({}); cj.userData.abrir(0); cj.scale.setScalar(.34); cj.position.set(-.2, .38, 0); tren.add(cj); const fr = frasco({ aroma: p.aroma }); fr.scale.setScalar(.36); mundo.add(fr); fr.visible = false;
