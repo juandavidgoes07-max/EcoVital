@@ -1,0 +1,687 @@
+{
+ "formato": "v2",
+ "tipo": "tip",
+ "paleta": "menta",
+ "marca": false,
+ "resaltar": [
+  "dorados",
+  "azules",
+  "oscuridad",
+  "hembras",
+  "cuernos",
+  "clic",
+  "manada",
+  "hielo"
+ ],
+ "scenes": [
+  {
+   "id": "r1",
+   "plantilla": "dato",
+   "text": "Los ojos de los renos cambian de color: dorados en verano y azules en invierno.",
+   "p": {
+    "objeto": "renoOjos",
+    "cambia": 1.6,
+    "durCambia": 1.1,
+    "escala": 1,
+    "y": 1.0,
+    "giro": 0,
+    "etiqueta": "Dorado → AZUL 👀",
+    "dx": -0.55
+   }
+  },
+  {
+   "id": "r2",
+   "plantilla": "quiz",
+   "text": "¿Por qué crees que cambian? ¿Por la nieve, por la comida, o por la oscuridad?",
+   "p": {
+    "pregunta": "¿Por qué se le ponen <b>azules</b>?",
+    "opciones": [
+     "Por la nieve ❄️",
+     "Por la comida 🌿",
+     "Por la oscuridad 🌙"
+    ],
+    "correcta": 2,
+    "heroe": "renoAzul",
+    "escalaReno": 0.6,
+    "alzar": 1.25,
+    "giroHeroe": 0,
+    "mira": -0.6
+   }
+  },
+  {
+   "id": "r3",
+   "plantilla": "dato",
+   "text": "En el invierno del Ártico casi no hay luz, y ese azul le ayudaría a ver en la oscuridad.",
+   "p": {
+    "objeto": "renoNoche",
+    "escala": 1,
+    "y": 1.6,
+    "giro": 0,
+    "etiqueta": "Meses casi sin sol 🌌"
+   }
+  },
+  {
+   "id": "r4",
+   "plantilla": "dato",
+   "text": "Y es el único venado en el que las hembras también tienen cuernos.",
+   "p": {
+    "objeto": "renoCuernos",
+    "crece": 1.0,
+    "escala": 1,
+    "y": 1.35,
+    "giro": 0,
+    "etiqueta": "¡Ellas también! 🦌"
+   }
+  },
+  {
+   "id": "r5",
+   "plantilla": "dato",
+   "text": "Los machos los botan a comienzos del invierno, y muchas hembras los conservan hasta la primavera.",
+   "p": {
+    "objeto": "renoSuelta",
+    "suelta": 1.3,
+    "escala": 1,
+    "y": 1.35,
+    "giro": 0,
+    "etiqueta": "Ellas los conservan ✨"
+   }
+  },
+  {
+   "id": "r6",
+   "plantilla": "persona",
+   "text": "Por eso, un reno con cuernos en plena Navidad, probablemente es una hembra.",
+   "p": {
+    "escenario": "habitacion",
+    "accion": "sorpresa",
+    "persona": {
+     "tono": 4,
+     "peinado": "largo",
+     "barba": false,
+     "ropa": "#b3122e",
+     "pelo": "#1a120c"
+    },
+    "objeto": "renoHembra",
+    "objetoPos": [
+     1.6,
+     1.0,
+     1.0
+    ],
+    "objetoEscala": 0.46,
+    "base": false,
+    "copos": false,
+    "sticker": "¿ERAN HEMBRAS? 🎅",
+    "stickerY": 1720,
+    "stickerT": 0.45,
+    "lado": 0.9,
+    "mira": -0.9
+   }
+  },
+  {
+   "id": "r7",
+   "plantilla": "dato",
+   "text": "Al caminar, los tendones de sus patas hacen clic, y así la manada no se pierde en la nieve.",
+   "p": {
+    "objeto": "renoClic",
+    "escala": 1,
+    "y": 1.5,
+    "giro": 0,
+    "etiqueta": "¡Clic, clic, clic! 🔊"
+   }
+  },
+  {
+   "id": "r8",
+   "plantilla": "dato",
+   "text": "Y sus pezuñas, blandas en verano, en invierno se ponen duras para romper el hielo.",
+   "p": {
+    "objeto": "renoPezuna",
+    "pisa": 2.3,
+    "escala": 1.25,
+    "y": 1.75,
+    "giro": 0,
+    "etiqueta": "Rompe el hielo 🧊"
+   }
+  },
+  {
+   "id": "r9",
+   "plantilla": "comentario",
+   "text": "¿Sabías que los ojos del reno cambian de dorado a azul? Déjame un no sabía.",
+   "p": {
+    "heroe": "renoAzul",
+    "escalaReno": 0.58,
+    "alzar": 0.3,
+    "giroHeroe": 0,
+    "palabra": "NO SABÍA"
+   }
+  }
+ ],
+ "durations": [
+  3.652,
+  3.409,
+  4.312,
+  2.534,
+  4.101,
+  3.45,
+  4.423,
+  4.042,
+  3.66
+ ],
+ "words": [
+  [
+   {
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "s": 0.2,
+    "e": 0.44
+   },
+   {
+    "s": 0.44,
+    "e": 0.56
+   },
+   {
+    "s": 0.56,
+    "e": 0.64
+   },
+   {
+    "s": 0.64,
+    "e": 0.96
+   },
+   {
+    "s": 0.96,
+    "e": 1.28
+   },
+   {
+    "s": 1.28,
+    "e": 1.36
+   },
+   {
+    "s": 1.36,
+    "e": 1.6
+   },
+   {
+    "s": 1.86,
+    "e": 2.18
+   },
+   {
+    "s": 2.18,
+    "e": 2.32
+   },
+   {
+    "s": 2.32,
+    "e": 2.64
+   },
+   {
+    "s": 2.64,
+    "e": 2.78
+   },
+   {
+    "s": 2.78,
+    "e": 3.02
+   },
+   {
+    "s": 3.02,
+    "e": 3.16
+   },
+   {
+    "s": 3.16,
+    "e": 3.46
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.22
+   },
+   {
+    "s": 0.22,
+    "e": 0.4
+   },
+   {
+    "s": 0.4,
+    "e": 0.6
+   },
+   {
+    "s": 0.6,
+    "e": 0.68
+   },
+   {
+    "s": 0.68,
+    "e": 1.06
+   },
+   {
+    "s": 1.26,
+    "e": 1.38
+   },
+   {
+    "s": 1.38,
+    "e": 1.5
+   },
+   {
+    "s": 1.5,
+    "e": 1.8
+   },
+   {
+    "s": 1.96,
+    "e": 1.98
+   },
+   {
+    "s": 1.98,
+    "e": 2.1
+   },
+   {
+    "s": 2.1,
+    "e": 2.38
+   },
+   {
+    "s": 2.38,
+    "e": 2.68
+   },
+   {
+    "s": 2.68,
+    "e": 2.82
+   },
+   {
+    "s": 2.82,
+    "e": 2.9
+   },
+   {
+    "s": 2.9,
+    "e": 3.28
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.22
+   },
+   {
+    "s": 0.22,
+    "e": 0.28
+   },
+   {
+    "s": 0.28,
+    "e": 0.62
+   },
+   {
+    "s": 0.62,
+    "e": 0.74
+   },
+   {
+    "s": 0.74,
+    "e": 1.08
+   },
+   {
+    "s": 1.08,
+    "e": 1.32
+   },
+   {
+    "s": 1.32,
+    "e": 1.56
+   },
+   {
+    "s": 1.56,
+    "e": 1.62
+   },
+   {
+    "s": 1.62,
+    "e": 1.86
+   },
+   {
+    "s": 1.86,
+    "e": 2.34
+   },
+   {
+    "s": 2.34,
+    "e": 2.46
+   },
+   {
+    "s": 2.46,
+    "e": 2.74
+   },
+   {
+    "s": 2.74,
+    "e": 2.96
+   },
+   {
+    "s": 2.96,
+    "e": 3.32
+   },
+   {
+    "s": 3.32,
+    "e": 3.48
+   },
+   {
+    "s": 3.48,
+    "e": 3.64
+   },
+   {
+    "s": 3.64,
+    "e": 3.76
+   },
+   {
+    "s": 3.76,
+    "e": 3.84
+   },
+   {
+    "s": 3.84,
+    "e": 4.18
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.18
+   },
+   {
+    "s": 0.18,
+    "e": 0.26
+   },
+   {
+    "s": 0.26,
+    "e": 0.34
+   },
+   {
+    "s": 0.34,
+    "e": 0.5
+   },
+   {
+    "s": 0.5,
+    "e": 0.84
+   },
+   {
+    "s": 0.84,
+    "e": 0.94
+   },
+   {
+    "s": 0.94,
+    "e": 0.96
+   },
+   {
+    "s": 0.96,
+    "e": 1.08
+   },
+   {
+    "s": 1.08,
+    "e": 1.2
+   },
+   {
+    "s": 1.2,
+    "e": 1.46
+   },
+   {
+    "s": 1.46,
+    "e": 1.68
+   },
+   {
+    "s": 1.68,
+    "e": 1.98
+   },
+   {
+    "s": 1.98,
+    "e": 2.4
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.24
+   },
+   {
+    "s": 0.24,
+    "e": 0.62
+   },
+   {
+    "s": 0.62,
+    "e": 0.72
+   },
+   {
+    "s": 0.72,
+    "e": 1.08
+   },
+   {
+    "s": 1.08,
+    "e": 1.14
+   },
+   {
+    "s": 1.14,
+    "e": 1.5
+   },
+   {
+    "s": 1.5,
+    "e": 1.64
+   },
+   {
+    "s": 1.64,
+    "e": 1.98
+   },
+   {
+    "s": 1.98,
+    "e": 2.38
+   },
+   {
+    "s": 2.38,
+    "e": 2.62
+   },
+   {
+    "s": 2.62,
+    "e": 2.9
+   },
+   {
+    "s": 2.9,
+    "e": 3.02
+   },
+   {
+    "s": 3.02,
+    "e": 3.42
+   },
+   {
+    "s": 3.42,
+    "e": 3.56
+   },
+   {
+    "s": 3.56,
+    "e": 3.64
+   },
+   {
+    "s": 3.64,
+    "e": 4.02
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.18
+   },
+   {
+    "s": 0.18,
+    "e": 0.38
+   },
+   {
+    "s": 0.7,
+    "e": 0.82
+   },
+   {
+    "s": 0.82,
+    "e": 1.04
+   },
+   {
+    "s": 1.04,
+    "e": 1.2
+   },
+   {
+    "s": 1.2,
+    "e": 1.5
+   },
+   {
+    "s": 1.5,
+    "e": 1.62
+   },
+   {
+    "s": 1.62,
+    "e": 1.82
+   },
+   {
+    "s": 1.82,
+    "e": 2.16
+   },
+   {
+    "s": 2.3,
+    "e": 2.86
+   },
+   {
+    "s": 2.86,
+    "e": 2.96
+   },
+   {
+    "s": 2.96,
+    "e": 3.08
+   },
+   {
+    "s": 3.08,
+    "e": 3.34
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "s": 0.2,
+    "e": 0.58
+   },
+   {
+    "s": 0.88,
+    "e": 1.06
+   },
+   {
+    "s": 1.06,
+    "e": 1.36
+   },
+   {
+    "s": 1.36,
+    "e": 1.48
+   },
+   {
+    "s": 1.48,
+    "e": 1.58
+   },
+   {
+    "s": 1.58,
+    "e": 1.92
+   },
+   {
+    "s": 1.92,
+    "e": 2.12
+   },
+   {
+    "s": 2.12,
+    "e": 2.38
+   },
+   {
+    "s": 2.38,
+    "e": 2.84
+   },
+   {
+    "s": 2.84,
+    "e": 3.0
+   },
+   {
+    "s": 3.0,
+    "e": 3.12
+   },
+   {
+    "s": 3.12,
+    "e": 3.38
+   },
+   {
+    "s": 3.38,
+    "e": 3.5
+   },
+   {
+    "s": 3.5,
+    "e": 3.62
+   },
+   {
+    "s": 3.62,
+    "e": 3.92
+   },
+   {
+    "s": 3.92,
+    "e": 3.96
+   },
+   {
+    "s": 3.96,
+    "e": 4.04
+   },
+   {
+    "s": 4.04,
+    "e": 4.28
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.18
+   },
+   {
+    "s": 0.18,
+    "e": 0.3
+   },
+   {
+    "s": 0.3,
+    "e": 0.74
+   },
+   {
+    "s": 1.1,
+    "e": 1.5
+   },
+   {
+    "s": 1.5,
+    "e": 1.58
+   },
+   {
+    "s": 1.58,
+    "e": 1.94
+   },
+   {
+    "s": 2.14,
+    "e": 2.28
+   },
+   {
+    "s": 2.28,
+    "e": 2.58
+   },
+   {
+    "s": 2.58,
+    "e": 2.74
+   },
+   {
+    "s": 2.74,
+    "e": 2.98
+   },
+   {
+    "s": 2.98,
+    "e": 3.2
+   },
+   {
+    "s": 3.2,
+    "e": 3.34
+   },
+   {
+    "s": 3.34,
+    "e": 3.6
+   },
+   {
+    "s": 3.6,
+    "e": 3.7
+   },
+   {
+    "s": 3.7,
+    "e": 3.94
+   }
+  ],
+  null
+ ]
+}
