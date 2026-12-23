@@ -20,7 +20,8 @@ def main():
     for i, s in enumerate(g["scenes"]):
         raw = f"{tmp}/{i}_raw.wav"; fin = f"{tmp}/{i}.wav"
         if not os.path.exists(fin):
-            w = m.generate(s["text"], language_id="es", audio_prompt_path=ref,
+            w = m.generate(s.get("voz") or s["text"], language_id="es"  # "voz": texto opcional solo para la pronunciación (2026-12-23)
+                          , audio_prompt_path=ref,
                            exaggeration=float(os.environ.get("EXAG", 0.55)), cfg_weight=float(os.environ.get("CFG", 0.45)), temperature=float(os.environ.get("TEMP", 0.75)))
             ta.save(raw, w, m.sr)
             ff("-i", raw, "-af",

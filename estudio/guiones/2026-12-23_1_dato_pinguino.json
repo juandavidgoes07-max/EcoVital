@@ -1,0 +1,636 @@
+{
+ "formato": "v2",
+ "tipo": "tip",
+ "paleta": "terracota",
+ "marca": false,
+ "resaltar": [
+  "piedras",
+  "vecino",
+  "nido",
+  "huevo",
+  "emperador",
+  "patas",
+  "meses",
+  "sal",
+  "nariz"
+ ],
+ "scenes": [
+  {
+   "id": "g1",
+   "plantilla": "dato",
+   "text": "En la Antártida hay pingüinos que le roban las piedras del nido a su vecino.",
+   "p": {
+    "objeto": "pinguinoRobo",
+    "escala": 1.15,
+    "y": 1.4,
+    "giro": 0,
+    "etiqueta": "¡Ladrón de piedras! 🐧"
+   }
+  },
+  {
+   "id": "g2",
+   "plantilla": "quiz",
+   "text": "¿Y para qué quieren tantas piedras? ¿Para comer, para el nido, o para jugar?",
+   "p": {
+    "pregunta": "¿Para qué quieren las <b>piedras</b>?",
+    "opciones": [
+     "Para comer",
+     "Para el nido 🪺",
+     "Para jugar"
+    ],
+    "correcta": 1,
+    "heroe": "pinguino",
+    "giroHeroe": 0,
+    "alzar": 1.9
+   }
+  },
+  {
+   "id": "g3",
+   "plantilla": "dato",
+   "text": "Con piedras arman el nido, y así el huevo queda por encima del agua del deshielo.",
+   "p": {
+    "objeto": "pinguinoNido",
+    "escala": 1.35,
+    "y": 1.45,
+    "giro": 0,
+    "etiqueta": "El huevo, seco 🥚"
+   }
+  },
+  {
+   "id": "g4",
+   "plantilla": "persona",
+   "text": "Pero allá hay pocas piedras, así que se las roban cuando el vecino no está mirando.",
+   "p": {
+    "escenario": "cocina",
+    "accion": "sorpresa",
+    "persona": {
+     "tono": 3,
+     "peinado": "largo",
+     "barba": false,
+     "ropa": "#1f7a5a",
+     "pelo": "#2a1a10"
+    },
+    "objeto": "pinguinoPiedra",
+    "objetoPos": [
+     1.35,
+     1.25,
+     1.5
+    ],
+    "objetoEscala": 0.75,
+    "lado": 0.9,
+    "sticker": "¡LADRONES! 😂",
+    "stickerY": 1720,
+    "stickerT": 0.6
+   }
+  },
+  {
+   "id": "g5",
+   "plantilla": "dato",
+   "text": "En cambio, el papá pingüino emperador cuida el huevo encima de sus patas.",
+   "p": {
+    "objeto": "pinguinoEmperador",
+    "escala": 1.1,
+    "y": 1.45,
+    "giro": 0,
+    "etiqueta": "Papá emperador 🥚"
+   }
+  },
+  {
+   "id": "g6",
+   "plantilla": "contador",
+   "text": "Lo tapa con un pliegue de piel unos dos meses de invierno, y no come nada.",
+   "p": {
+    "numero": "2 MESES",
+    "size": 0.75,
+    "etiqueta": "sin comer, en pleno invierno ❄️"
+   }
+  },
+  {
+   "id": "g7",
+   "plantilla": "dato",
+   "text": "Y pueden tomar agua de mar: unas glándulas encima de los ojos les sacan la sal.",
+   "p": {
+    "objeto": "pinguinoSal",
+    "escala": 1.4,
+    "y": 0.5,
+    "giro": 0
+   }
+  },
+  {
+   "id": "g8",
+   "plantilla": "sello",
+   "text": "Esa sal les sale después por la nariz, como gotitas.",
+   "p": {
+    "heroe": "pinguino",
+    "giroHeroe": 0,
+    "texto": "POR LA NARIZ",
+    "tipo": "realidad",
+    "frase": "gotitas de sal 💧"
+   }
+  },
+  {
+   "id": "g9",
+   "plantilla": "comentario",
+   "text": "¿Sabías que los pingüinos se roban las piedras del vecino? Déjame un no sabía.",
+   "p": {
+    "heroe": "pinguinoPiedra",
+    "giroHeroe": 0,
+    "palabra": "NO SABÍA"
+   }
+  }
+ ],
+ "durations": [
+  2.854,
+  3.39,
+  3.652,
+  3.355,
+  2.948,
+  3.484,
+  3.657,
+  2.628,
+  3.919
+ ],
+ "words": [
+  [
+   {
+    "s": 0.0,
+    "e": 0.18
+   },
+   {
+    "s": 0.18,
+    "e": 0.28
+   },
+   {
+    "s": 0.28,
+    "e": 0.68
+   },
+   {
+    "s": 0.68,
+    "e": 0.88
+   },
+   {
+    "s": 0.88,
+    "e": 1.24
+   },
+   {
+    "s": 1.24,
+    "e": 1.38
+   },
+   {
+    "s": 1.38,
+    "e": 1.46
+   },
+   {
+    "s": 1.46,
+    "e": 1.7
+   },
+   {
+    "s": 1.7,
+    "e": 1.78
+   },
+   {
+    "s": 1.78,
+    "e": 2.02
+   },
+   {
+    "s": 2.02,
+    "e": 2.16
+   },
+   {
+    "s": 2.16,
+    "e": 2.34
+   },
+   {
+    "s": 2.34,
+    "e": 2.4
+   },
+   {
+    "s": 2.4,
+    "e": 2.48
+   },
+   {
+    "s": 2.48,
+    "e": 2.76
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.18
+   },
+   {
+    "s": 0.18,
+    "e": 0.32
+   },
+   {
+    "s": 0.32,
+    "e": 0.44
+   },
+   {
+    "s": 0.44,
+    "e": 0.68
+   },
+   {
+    "s": 0.68,
+    "e": 0.98
+   },
+   {
+    "s": 0.98,
+    "e": 1.4
+   },
+   {
+    "s": 1.72,
+    "e": 1.72
+   },
+   {
+    "s": 1.72,
+    "e": 2.0
+   },
+   {
+    "s": 2.28,
+    "e": 2.28
+   },
+   {
+    "s": 2.28,
+    "e": 2.42
+   },
+   {
+    "s": 2.42,
+    "e": 2.66
+   },
+   {
+    "s": 2.66,
+    "e": 2.84
+   },
+   {
+    "s": 2.84,
+    "e": 2.98
+   },
+   {
+    "s": 2.98,
+    "e": 3.14
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.22
+   },
+   {
+    "s": 0.22,
+    "e": 0.72
+   },
+   {
+    "s": 0.72,
+    "e": 1.08
+   },
+   {
+    "s": 1.08,
+    "e": 1.18
+   },
+   {
+    "s": 1.18,
+    "e": 1.42
+   },
+   {
+    "s": 1.42,
+    "e": 1.68
+   },
+   {
+    "s": 1.68,
+    "e": 1.84
+   },
+   {
+    "s": 1.84,
+    "e": 1.98
+   },
+   {
+    "s": 1.98,
+    "e": 2.22
+   },
+   {
+    "s": 2.22,
+    "e": 2.34
+   },
+   {
+    "s": 2.34,
+    "e": 2.52
+   },
+   {
+    "s": 2.52,
+    "e": 2.76
+   },
+   {
+    "s": 2.76,
+    "e": 2.94
+   },
+   {
+    "s": 2.94,
+    "e": 3.04
+   },
+   {
+    "s": 3.04,
+    "e": 3.18
+   },
+   {
+    "s": 3.18,
+    "e": 3.58
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.22
+   },
+   {
+    "s": 0.22,
+    "e": 0.38
+   },
+   {
+    "s": 0.38,
+    "e": 0.6
+   },
+   {
+    "s": 0.6,
+    "e": 0.86
+   },
+   {
+    "s": 0.86,
+    "e": 1.26
+   },
+   {
+    "s": 1.42,
+    "e": 1.56
+   },
+   {
+    "s": 1.56,
+    "e": 1.68
+   },
+   {
+    "s": 1.68,
+    "e": 1.76
+   },
+   {
+    "s": 1.76,
+    "e": 1.86
+   },
+   {
+    "s": 1.86,
+    "e": 2.1
+   },
+   {
+    "s": 2.1,
+    "e": 2.22
+   },
+   {
+    "s": 2.22,
+    "e": 2.36
+   },
+   {
+    "s": 2.36,
+    "e": 2.64
+   },
+   {
+    "s": 2.64,
+    "e": 2.76
+   },
+   {
+    "s": 2.76,
+    "e": 2.86
+   },
+   {
+    "s": 2.86,
+    "e": 3.18
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "s": 0.2,
+    "e": 0.46
+   },
+   {
+    "s": 0.72,
+    "e": 0.8
+   },
+   {
+    "s": 0.8,
+    "e": 1.04
+   },
+   {
+    "s": 1.04,
+    "e": 1.26
+   },
+   {
+    "s": 1.26,
+    "e": 1.6
+   },
+   {
+    "s": 1.6,
+    "e": 1.88
+   },
+   {
+    "s": 1.88,
+    "e": 1.94
+   },
+   {
+    "s": 1.94,
+    "e": 2.06
+   },
+   {
+    "s": 2.06,
+    "e": 2.28
+   },
+   {
+    "s": 2.28,
+    "e": 2.4
+   },
+   {
+    "s": 2.4,
+    "e": 2.48
+   },
+   {
+    "s": 2.48,
+    "e": 2.82
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.22
+   },
+   {
+    "s": 0.22,
+    "e": 0.44
+   },
+   {
+    "s": 0.44,
+    "e": 0.64
+   },
+   {
+    "s": 0.64,
+    "e": 0.74
+   },
+   {
+    "s": 0.74,
+    "e": 1.0
+   },
+   {
+    "s": 1.0,
+    "e": 1.1
+   },
+   {
+    "s": 1.1,
+    "e": 1.34
+   },
+   {
+    "s": 1.34,
+    "e": 1.56
+   },
+   {
+    "s": 1.56,
+    "e": 1.8
+   },
+   {
+    "s": 1.8,
+    "e": 2.04
+   },
+   {
+    "s": 2.04,
+    "e": 2.24
+   },
+   {
+    "s": 2.24,
+    "e": 2.58
+   },
+   {
+    "s": 2.58,
+    "e": 2.84
+   },
+   {
+    "s": 2.84,
+    "e": 2.94
+   },
+   {
+    "s": 2.94,
+    "e": 3.12
+   },
+   {
+    "s": 3.12,
+    "e": 3.3
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "s": 0.2,
+    "e": 0.36
+   },
+   {
+    "s": 0.36,
+    "e": 0.56
+   },
+   {
+    "s": 0.56,
+    "e": 0.72
+   },
+   {
+    "s": 0.72,
+    "e": 0.84
+   },
+   {
+    "s": 0.84,
+    "e": 0.98
+   },
+   {
+    "s": 1.36,
+    "e": 1.52
+   },
+   {
+    "s": 1.52,
+    "e": 1.86
+   },
+   {
+    "s": 1.86,
+    "e": 2.16
+   },
+   {
+    "s": 2.16,
+    "e": 2.26
+   },
+   {
+    "s": 2.26,
+    "e": 2.38
+   },
+   {
+    "s": 2.38,
+    "e": 2.62
+   },
+   {
+    "s": 2.62,
+    "e": 3.04
+   },
+   {
+    "s": 3.04,
+    "e": 3.34
+   },
+   {
+    "s": 3.34,
+    "e": 3.42
+   },
+   {
+    "s": 3.42,
+    "e": 3.54
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.3
+   },
+   {
+    "s": 0.3,
+    "e": 0.48
+   },
+   {
+    "s": 0.48,
+    "e": 0.6
+   },
+   {
+    "s": 0.6,
+    "e": 0.76
+   },
+   {
+    "s": 0.76,
+    "e": 0.98
+   },
+   {
+    "s": 0.98,
+    "e": 1.18
+   },
+   {
+    "s": 1.18,
+    "e": 1.26
+   },
+   {
+    "s": 1.26,
+    "e": 1.56
+   },
+   {
+    "s": 1.56,
+    "e": 1.76
+   },
+   {
+    "s": 1.76,
+    "e": 2.12
+   }
+  ],
+  null
+ ]
+}

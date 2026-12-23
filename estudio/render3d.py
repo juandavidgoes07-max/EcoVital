@@ -316,6 +316,15 @@ def efectos(ev, dur, sr=44100):
             sig[m] += .045 * y * np.minimum(1, tt / .3) * np.minimum(1, (L - tt) / .3)
             for kk in np.arange(st, st + L, .09):
                 kk2 = kk + rng.random() * .08; m2 = (t >= kk2) & (t < kk2 + .015); sig[m2] += .05 * rng.standard_normal(m2.sum()) * np.exp(-(t[m2] - kk2) * 300)
+        elif e["tipo"] == "viento":  # (2026-12-23) ventisca: ruido filtrado grave con ráfagas que suben y bajan (silbido suave)
+            L = e.get("d", 3); m = (t >= st) & (t < st + L); tt = t[m] - st; n = rng.standard_normal(m.sum()); y = np.zeros_like(n); acc = 0
+            for j in range(len(n)): acc += .06 * (n[j] - acc); y[j] = acc
+            raf = .55 + .45 * np.sin(2 * np.pi * .45 * tt) * np.sin(2 * np.pi * .17 * tt + 1)
+            sig[m] += .5 * y * raf * np.minimum(1, tt / .5) * np.minimum(1, (L - tt) / .5) + .012 * np.sin(2 * np.pi * (620 + 140 * np.sin(2 * np.pi * .3 * tt)) * tt) * raf
+        elif e["tipo"] == "piedra":  # (2026-12-23) piedrita contra piedras: toc seco agudo + rebote corto
+            for k2, dt in enumerate([0, .07, .12]):
+                m = (t >= st + dt) & (t < st + dt + .04); tt = t[m] - st - dt
+                sig[m] += (.5 / (k2 + 1)) * np.exp(-tt * 160) * (np.sin(2 * np.pi * 2300 * tt) + .6 * rng.standard_normal(m.sum()))
         elif e["tipo"] == "teclas":
             for kk in np.arange(st, st + e.get("d", 1), .11):
                 m = (t >= kk) & (t < kk + .03); sig[m] += .35 * rng.standard_normal(m.sum()) * np.exp(-(t[m] - kk) * 200)
