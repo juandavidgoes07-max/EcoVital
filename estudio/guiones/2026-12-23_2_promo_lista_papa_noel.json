@@ -23,10 +23,10 @@
     "modo": "intro",
     "persona": {
      "tono": 0,
-     "peinado": "largo",
+     "peinado": "corto",
      "barba": true,
      "ropa": "#2b5fb0",
-     "pelo": "#c9a15a"
+     "pelo": "#6b4426"
     },
     "accion": "pensar",
     "sticker": "¿BUENO o TRAVIESO? 🎅",
@@ -43,10 +43,10 @@
     "activa": 0,
     "persona": {
      "tono": 0,
-     "peinado": "largo",
+     "peinado": "corto",
      "barba": true,
      "ropa": "#2b5fb0",
-     "pelo": "#c9a15a"
+     "pelo": "#6b4426"
     },
     "accion": "hablar",
     "accionRev": "celebrar"
@@ -62,10 +62,10 @@
     "accion": "aplicar",
     "persona": {
      "tono": 0,
-     "peinado": "largo",
+     "peinado": "corto",
      "barba": true,
      "ropa": "#2b5fb0",
-     "pelo": "#c9a15a"
+     "pelo": "#6b4426"
     },
     "frasco": true,
     "aroma": "citronela",
@@ -83,10 +83,10 @@
     "activa": 1,
     "persona": {
      "tono": 0,
-     "peinado": "largo",
+     "peinado": "corto",
      "barba": true,
      "ropa": "#2b5fb0",
-     "pelo": "#c9a15a"
+     "pelo": "#6b4426"
     },
     "accion": "hablar",
     "accionRev": "señalar"
@@ -121,10 +121,10 @@
     "activa": 2,
     "persona": {
      "tono": 0,
-     "peinado": "largo",
+     "peinado": "corto",
      "barba": true,
      "ropa": "#2b5fb0",
-     "pelo": "#c9a15a"
+     "pelo": "#6b4426"
     },
     "accion": "hablar",
     "accionRev": "sorpresa",
@@ -141,10 +141,10 @@
     "modo": "veredicto",
     "persona": {
      "tono": 0,
-     "peinado": "largo",
+     "peinado": "corto",
      "barba": true,
      "ropa": "#2b5fb0",
-     "pelo": "#c9a15a"
+     "pelo": "#6b4426"
     },
     "accion": "celebrar",
     "sticker": "…y me debe uno 🎁",
