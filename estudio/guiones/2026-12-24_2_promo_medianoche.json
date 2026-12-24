@@ -1,0 +1,479 @@
+{
+ "formato": "v2",
+ "tipo": "promo",
+ "paleta": "menta",
+ "pasos": 3,
+ "marca": true,
+ "resaltar": [
+  "tres",
+  "minutos",
+  "seca",
+  "poquito",
+  "aluminio",
+  "aroma",
+  "doce",
+  "recibir"
+ ],
+ "scenes": [
+  {
+   "id": "m1",
+   "plantilla": "medianoche",
+   "text": "Faltan tres minutos para las doce de Nochebuena, y mi novio todavía no se ha arreglado.",
+   "p": {
+    "modo": "intro",
+    "hora": "11:57",
+    "salto": 2,
+    "persona": {
+     "tono": 3,
+     "peinado": "corto",
+     "barba": true,
+     "ropa": "#1d4e89",
+     "pelo": "#1a120c"
+    },
+    "accion": "sorpresa",
+    "sticker": "¡FALTAN 3 MINUTOS! ⏰",
+    "stickerY": 1500,
+    "stickerT": 1.3
+   }
+  },
+  {
+   "id": "m2",
+   "plantilla": "quiz",
+   "text": "Pregunta: ¿qué debe hacer primero? ¿Echarse perfume, secarse muy bien, o ponerse la camisa?",
+   "p": {
+    "pregunta": "¿Qué va <b>primero</b>?",
+    "opciones": [
+     "Echarse perfume",
+     "Secarse muy bien",
+     "Ponerse la camisa"
+    ],
+    "correcta": 1,
+    "heroe": "toalla",
+    "giroHeroe": 0.2
+   }
+  },
+  {
+   "id": "m3",
+   "plantilla": "medianoche",
+   "paso": 1,
+   "text": "Minuto uno: se seca muy bien las axilas después del baño, sin afanes.",
+   "p": {
+    "modo": "paso",
+    "hora": "11:57",
+    "n": 1,
+    "salto": 0.3,
+    "persona": {
+     "tono": 3,
+     "peinado": "corto",
+     "barba": true,
+     "ropa": "#1d4e89",
+     "pelo": "#1a120c"
+    },
+    "accion": "hablar",
+    "accionFin": "señalar",
+    "item": "toalla",
+    "escalaItem": 0.45
+   }
+  },
+  {
+   "id": "m4",
+   "plantilla": "persona",
+   "paso": 2,
+   "text": "Minuto dos: aplícalo, solo un poquito en cada axila, y listo.",
+   "p": {
+    "escenario": "baño",
+    "accion": "aplicar",
+    "persona": {
+     "tono": 3,
+     "peinado": "corto",
+     "barba": true,
+     "ropa": "#1d4e89",
+     "pelo": "#1a120c"
+    },
+    "frasco": true,
+    "aroma": "citronela",
+    "sticker": "¡UN POQUITO! ✅",
+    "stickerY": 1560,
+    "stickerT": 0.6
+   }
+  },
+  {
+   "id": "m5",
+   "plantilla": "versus",
+   "text": "Es natural: no tapa el sudor con aluminio, cuida el olor con aroma de plantas.",
+   "p": {
+    "a": "aerosol",
+    "b": "frasco",
+    "etA": "Tapa el sudor",
+    "etB": "Cuida el olor",
+    "aromaB": "citronela"
+   }
+  },
+  {
+   "id": "m6",
+   "plantilla": "medianoche",
+   "paso": 3,
+   "text": "Minuto tres: escoge su aroma, lavanda o citronela, y se pone la camisa.",
+   "p": {
+    "modo": "paso",
+    "hora": "11:59",
+    "n": 3,
+    "salto": 2,
+    "segundos": true,
+    "tItem": 0.3,
+    "persona": {
+     "tono": 3,
+     "peinado": "corto",
+     "barba": true,
+     "ropa": "#1d4e89",
+     "pelo": "#1a120c"
+    },
+    "accion": "pensar",
+    "accionFin": "celebrar",
+    "item": "frasco2",
+    "escalaItem": 0.34
+   }
+  },
+  {
+   "id": "m7",
+   "plantilla": "medianoche",
+   "text": "¡Doce en punto! Llegó limpio, fresco y oliendo rico al abrazo de Navidad.",
+   "p": {
+    "modo": "doce",
+    "hora": "11:59",
+    "persona": {
+     "tono": 3,
+     "peinado": "corto",
+     "barba": true,
+     "ropa": "#1d4e89",
+     "pelo": "#1a120c"
+    },
+    "accion": "sorpresa",
+    "accionFin": "celebrar",
+    "sticker": "¡FELIZ NAVIDAD! 🎄",
+    "stickerY": 1500
+   }
+  },
+  {
+   "id": "m8",
+   "plantilla": "esfera",
+   "text": "Este año el regalo más útil va colgado en el árbol. Lo enviamos a toda Colombia, y pagas cuando te llega a la puerta.",
+   "p": {
+    "aroma": "lavanda",
+    "abre": 0.3,
+    "sticker": "PAGAS AL RECIBIR 📦",
+    "stickerY": 1640
+   }
+  },
+  {
+   "id": "m9",
+   "plantilla": "comentario",
+   "text": "Comenta lavanda o citronela, y dime: ¿tu novio también se arregla a última hora?",
+   "p": {
+    "heroe": "frasco",
+    "aroma": "lavanda",
+    "palabra": "LAVANDA",
+    "encima": "¿LAVANDA o CITRONELA?"
+   }
+  }
+ ],
+ "durations": [
+  4.794,
+  4.485,
+  3.334,
+  2.976,
+  3.437,
+  3.751,
+  3.826,
+  5.073,
+  3.35
+ ],
+ "words": [
+  null,
+  [
+   {
+    "s": 0.0,
+    "e": 0.48
+   },
+   {
+    "s": 0.48,
+    "e": 0.74
+   },
+   {
+    "s": 0.74,
+    "e": 0.9
+   },
+   {
+    "s": 0.9,
+    "e": 1.04
+   },
+   {
+    "s": 1.04,
+    "e": 1.44
+   },
+   {
+    "s": 1.7,
+    "e": 2.04
+   },
+   {
+    "s": 2.04,
+    "e": 2.34
+   },
+   {
+    "s": 2.6,
+    "e": 2.96
+   },
+   {
+    "s": 2.96,
+    "e": 3.1
+   },
+   {
+    "s": 3.1,
+    "e": 3.32
+   },
+   {
+    "s": 3.32,
+    "e": 3.6
+   },
+   {
+    "s": 3.6,
+    "e": 3.94
+   },
+   {
+    "s": 3.94,
+    "e": 4.04
+   },
+   {
+    "s": 4.04,
+    "e": 4.38
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.44
+   },
+   {
+    "s": 0.44,
+    "e": 0.64
+   },
+   {
+    "s": 0.64,
+    "e": 0.94
+   },
+   {
+    "s": 0.94,
+    "e": 1.18
+   },
+   {
+    "s": 1.18,
+    "e": 1.32
+   },
+   {
+    "s": 1.32,
+    "e": 1.44
+   },
+   {
+    "s": 1.44,
+    "e": 1.58
+   },
+   {
+    "s": 1.58,
+    "e": 1.92
+   },
+   {
+    "s": 1.92,
+    "e": 2.08
+   },
+   {
+    "s": 2.08,
+    "e": 2.28
+   },
+   {
+    "s": 2.28,
+    "e": 2.56
+   },
+   {
+    "s": 2.56,
+    "e": 2.82
+   },
+   {
+    "s": 2.82,
+    "e": 3.14
+   }
+  ],
+  null,
+  [
+   {
+    "s": 0.0,
+    "e": 0.22
+   },
+   {
+    "s": 0.22,
+    "e": 0.54
+   },
+   {
+    "s": 0.8,
+    "e": 0.9
+   },
+   {
+    "s": 0.9,
+    "e": 1.06
+   },
+   {
+    "s": 1.06,
+    "e": 1.18
+   },
+   {
+    "s": 1.18,
+    "e": 1.4
+   },
+   {
+    "s": 1.4,
+    "e": 1.5
+   },
+   {
+    "s": 1.5,
+    "e": 1.96
+   },
+   {
+    "s": 2.08,
+    "e": 2.28
+   },
+   {
+    "s": 2.28,
+    "e": 2.36
+   },
+   {
+    "s": 2.36,
+    "e": 2.5
+   },
+   {
+    "s": 2.5,
+    "e": 2.62
+   },
+   {
+    "s": 2.62,
+    "e": 2.78
+   },
+   {
+    "s": 2.78,
+    "e": 2.94
+   },
+   {
+    "s": 2.94,
+    "e": 3.3
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.38
+   },
+   {
+    "s": 0.38,
+    "e": 0.62
+   },
+   {
+    "s": 0.62,
+    "e": 1.18
+   },
+   {
+    "s": 1.18,
+    "e": 1.28
+   },
+   {
+    "s": 1.28,
+    "e": 1.48
+   },
+   {
+    "s": 1.76,
+    "e": 2.1
+   },
+   {
+    "s": 2.1,
+    "e": 2.26
+   },
+   {
+    "s": 2.26,
+    "e": 2.66
+   },
+   {
+    "s": 2.66,
+    "e": 3.0
+   },
+   {
+    "s": 3.0,
+    "e": 3.06
+   },
+   {
+    "s": 3.06,
+    "e": 3.2
+   },
+   {
+    "s": 3.2,
+    "e": 3.32
+   },
+   {
+    "s": 3.32,
+    "e": 3.6
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.38
+   },
+   {
+    "s": 0.38,
+    "e": 0.6
+   },
+   {
+    "s": 0.6,
+    "e": 0.9
+   },
+   {
+    "s": 1.12,
+    "e": 1.4
+   },
+   {
+    "s": 1.4,
+    "e": 1.78
+   },
+   {
+    "s": 1.9,
+    "e": 2.34
+   },
+   {
+    "s": 2.34,
+    "e": 2.5
+   },
+   {
+    "s": 2.5,
+    "e": 2.72
+   },
+   {
+    "s": 2.72,
+    "e": 2.96
+   },
+   {
+    "s": 2.96,
+    "e": 3.12
+   },
+   {
+    "s": 3.12,
+    "e": 3.38
+   },
+   {
+    "s": 3.38,
+    "e": 3.48
+   },
+   {
+    "s": 3.48,
+    "e": 3.72
+   }
+  ],
+  null,
+  null
+ ]
+}

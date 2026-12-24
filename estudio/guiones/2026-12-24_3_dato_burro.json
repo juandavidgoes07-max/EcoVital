@@ -1,0 +1,649 @@
+{
+ "formato": "v2",
+ "tipo": "tip",
+ "paleta": "arena",
+ "marca": false,
+ "resaltar": [
+  "burro",
+  "terco",
+  "lluvia",
+  "peligro",
+  "orejas",
+  "África",
+  "lejos",
+  "refrescarse",
+  "techo"
+ ],
+ "scenes": [
+  {
+   "id": "b1",
+   "plantilla": "dato",
+   "text": "El burro no es terco: cuando se queda quieto, casi siempre está revisando si hay peligro.",
+   "p": {
+    "objeto": "burroQuieto",
+    "escala": 1.0,
+    "y": 1.4,
+    "giro": 0,
+    "frena": 0.8,
+    "decide": 3.0
+   }
+  },
+  {
+   "id": "b2",
+   "plantilla": "quiz",
+   "text": "Pregunta: ¿por qué se frena así? ¿Por terco, por miedo a algo, o por sueño?",
+   "p": {
+    "pregunta": "¿Por qué se <b>frena</b>?",
+    "opciones": [
+     "Es terco",
+     "Algo le preocupa",
+     "Tiene sueño"
+    ],
+    "correcta": 1,
+    "heroe": "burro",
+    "base": false,
+    "giroHeroe": 0,
+    "alzar": 1.2
+   }
+  },
+  {
+   "id": "b3",
+   "plantilla": "sello",
+   "text": "Si algo le da miedo, en vez de salir corriendo, se planta y lo piensa.",
+   "p": {
+    "heroe": "burro",
+    "base": false,
+    "texto": "PRECAVIDO",
+    "tipo": "realidad",
+    "giroHeroe": 0
+   }
+  },
+  {
+   "id": "b4",
+   "plantilla": "dato",
+   "text": "Viene del asno salvaje de África, que vive en zonas secas y muy calientes.",
+   "p": {
+    "objeto": "burroDesierto",
+    "escala": 1.0,
+    "y": 1.4,
+    "giro": 0
+   }
+  },
+  {
+   "id": "b5",
+   "plantilla": "dato",
+   "text": "Por eso tiene esas orejotas: le sirven para oír a su manada desde muy lejos.",
+   "p": {
+    "objeto": "burroOrejas",
+    "escala": 1.3,
+    "y": 1.4,
+    "giro": 0
+   }
+  },
+  {
+   "id": "b6",
+   "plantilla": "dato",
+   "text": "Y también para refrescarse: la sangre pasa por venas grandes muy cerca de la piel.",
+   "p": {
+    "objeto": "burroCalor",
+    "escala": 1.3,
+    "y": 1.4,
+    "giro": 0
+   }
+  },
+  {
+   "id": "b7",
+   "plantilla": "persona",
+   "text": "Pero su pelo no es como el del caballo: con la lluvia se empapa mucho más.",
+   "p": {
+    "escenario": "oficina",
+    "accion": "sorpresa",
+    "persona": {
+     "tono": 0,
+     "peinado": "moño",
+     "ropa": "#7a3fb0"
+    },
+    "objeto": "burro",
+    "objetoPos": [
+     -1.3,
+     0.5,
+     1.5
+    ],
+    "objetoEscala": 0.55,
+    "lado": 0.9,
+    "sticker": "¡NO ES IMPERMEABLE! ☔",
+    "stickerY": 1720,
+    "stickerT": 0.6
+   }
+  },
+  {
+   "id": "b8",
+   "plantilla": "dato",
+   "text": "Así que lo que más agradece en una noche de lluvia es un buen techo, como el del pesebre.",
+   "p": {
+    "objeto": "burroTecho",
+    "escala": 1.0,
+    "y": 1.4,
+    "giro": 0,
+    "entra": 1.4
+   }
+  },
+  {
+   "id": "b9",
+   "plantilla": "comentario",
+   "text": "¿Sabías que el burro no es terco, sino precavido? Déjame un no sabía.",
+   "p": {
+    "heroe": "burro",
+    "base": false,
+    "giroHeroe": 0,
+    "palabra": "NO SABÍA"
+   }
+  }
+ ],
+ "durations": [
+  3.543,
+  3.34,
+  3.287,
+  3.483,
+  3.776,
+  3.647,
+  2.979,
+  3.678,
+  3.582
+ ],
+ "words": [
+  [
+   {
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "s": 0.2,
+    "e": 0.4
+   },
+   {
+    "s": 0.4,
+    "e": 0.5
+   },
+   {
+    "s": 0.5,
+    "e": 0.64
+   },
+   {
+    "s": 0.64,
+    "e": 0.9
+   },
+   {
+    "s": 1.14,
+    "e": 1.26
+   },
+   {
+    "s": 1.26,
+    "e": 1.4
+   },
+   {
+    "s": 1.4,
+    "e": 1.56
+   },
+   {
+    "s": 1.56,
+    "e": 1.96
+   },
+   {
+    "s": 2.06,
+    "e": 2.18
+   },
+   {
+    "s": 2.18,
+    "e": 2.42
+   },
+   {
+    "s": 2.42,
+    "e": 2.58
+   },
+   {
+    "s": 2.58,
+    "e": 2.96
+   },
+   {
+    "s": 2.96,
+    "e": 3.06
+   },
+   {
+    "s": 3.06,
+    "e": 3.12
+   },
+   {
+    "s": 3.12,
+    "e": 3.44
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.5
+   },
+   {
+    "s": 0.58,
+    "e": 0.66
+   },
+   {
+    "s": 0.66,
+    "e": 0.76
+   },
+   {
+    "s": 0.76,
+    "e": 0.86
+   },
+   {
+    "s": 0.86,
+    "e": 1.1
+   },
+   {
+    "s": 1.1,
+    "e": 1.24
+   },
+   {
+    "s": 1.44,
+    "e": 1.48
+   },
+   {
+    "s": 1.48,
+    "e": 1.86
+   },
+   {
+    "s": 2.08,
+    "e": 2.1
+   },
+   {
+    "s": 2.1,
+    "e": 2.24
+   },
+   {
+    "s": 2.24,
+    "e": 2.4
+   },
+   {
+    "s": 2.4,
+    "e": 2.58
+   },
+   {
+    "s": 2.58,
+    "e": 2.8
+   },
+   {
+    "s": 2.8,
+    "e": 2.92
+   },
+   {
+    "s": 2.92,
+    "e": 3.22
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.28
+   },
+   {
+    "s": 0.28,
+    "e": 0.52
+   },
+   {
+    "s": 0.52,
+    "e": 0.64
+   },
+   {
+    "s": 0.64,
+    "e": 0.72
+   },
+   {
+    "s": 0.72,
+    "e": 1.0
+   },
+   {
+    "s": 1.2,
+    "e": 1.28
+   },
+   {
+    "s": 1.28,
+    "e": 1.4
+   },
+   {
+    "s": 1.4,
+    "e": 1.5
+   },
+   {
+    "s": 1.5,
+    "e": 1.68
+   },
+   {
+    "s": 1.68,
+    "e": 2.1
+   },
+   {
+    "s": 2.24,
+    "e": 2.34
+   },
+   {
+    "s": 2.34,
+    "e": 2.72
+   },
+   {
+    "s": 2.72,
+    "e": 2.74
+   },
+   {
+    "s": 2.74,
+    "e": 2.8
+   },
+   {
+    "s": 2.8,
+    "e": 3.14
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.3
+   },
+   {
+    "s": 0.3,
+    "e": 0.48
+   },
+   {
+    "s": 0.48,
+    "e": 0.64
+   },
+   {
+    "s": 0.64,
+    "e": 1.0
+   },
+   {
+    "s": 1.0,
+    "e": 1.08
+   },
+   {
+    "s": 1.08,
+    "e": 1.42
+   },
+   {
+    "s": 1.62,
+    "e": 1.9
+   },
+   {
+    "s": 1.9,
+    "e": 2.02
+   },
+   {
+    "s": 2.02,
+    "e": 2.18
+   },
+   {
+    "s": 2.18,
+    "e": 2.38
+   },
+   {
+    "s": 2.38,
+    "e": 2.7
+   },
+   {
+    "s": 2.7,
+    "e": 2.8
+   },
+   {
+    "s": 2.8,
+    "e": 2.9
+   },
+   {
+    "s": 2.9,
+    "e": 3.26
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "s": 0.2,
+    "e": 0.36
+   },
+   {
+    "s": 0.36,
+    "e": 0.58
+   },
+   {
+    "s": 0.58,
+    "e": 0.76
+   },
+   {
+    "s": 0.76,
+    "e": 1.32
+   },
+   {
+    "s": 1.56,
+    "e": 1.68
+   },
+   {
+    "s": 1.68,
+    "e": 1.98
+   },
+   {
+    "s": 1.98,
+    "e": 2.16
+   },
+   {
+    "s": 2.16,
+    "e": 2.32
+   },
+   {
+    "s": 2.32,
+    "e": 2.4
+   },
+   {
+    "s": 2.4,
+    "e": 2.5
+   },
+   {
+    "s": 2.5,
+    "e": 2.82
+   },
+   {
+    "s": 2.82,
+    "e": 3.06
+   },
+   {
+    "s": 3.06,
+    "e": 3.32
+   },
+   {
+    "s": 3.32,
+    "e": 3.6
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.18
+   },
+   {
+    "s": 0.18,
+    "e": 0.44
+   },
+   {
+    "s": 0.44,
+    "e": 0.6
+   },
+   {
+    "s": 0.6,
+    "e": 1.22
+   },
+   {
+    "s": 1.4,
+    "e": 1.5
+   },
+   {
+    "s": 1.5,
+    "e": 1.72
+   },
+   {
+    "s": 1.72,
+    "e": 1.96
+   },
+   {
+    "s": 1.96,
+    "e": 2.14
+   },
+   {
+    "s": 2.14,
+    "e": 2.4
+   },
+   {
+    "s": 2.4,
+    "e": 2.66
+   },
+   {
+    "s": 2.66,
+    "e": 2.92
+   },
+   {
+    "s": 2.92,
+    "e": 3.12
+   },
+   {
+    "s": 3.12,
+    "e": 3.26
+   },
+   {
+    "s": 3.26,
+    "e": 3.34
+   },
+   {
+    "s": 3.34,
+    "e": 3.5
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "s": 0.2,
+    "e": 0.36
+   },
+   {
+    "s": 0.36,
+    "e": 0.52
+   },
+   {
+    "s": 0.52,
+    "e": 0.68
+   },
+   {
+    "s": 0.68,
+    "e": 0.76
+   },
+   {
+    "s": 0.76,
+    "e": 0.88
+   },
+   {
+    "s": 0.88,
+    "e": 0.98
+   },
+   {
+    "s": 0.98,
+    "e": 1.04
+   },
+   {
+    "s": 1.04,
+    "e": 1.44
+   },
+   {
+    "s": 1.62,
+    "e": 1.7
+   },
+   {
+    "s": 1.7,
+    "e": 1.82
+   },
+   {
+    "s": 1.82,
+    "e": 2.04
+   },
+   {
+    "s": 2.04,
+    "e": 2.14
+   },
+   {
+    "s": 2.14,
+    "e": 2.34
+   },
+   {
+    "s": 2.34,
+    "e": 2.52
+   },
+   {
+    "s": 2.52,
+    "e": 2.7
+   }
+  ],
+  null,
+  [
+   {
+    "s": 0.0,
+    "e": 0.38
+   },
+   {
+    "s": 0.38,
+    "e": 0.5
+   },
+   {
+    "s": 0.5,
+    "e": 0.56
+   },
+   {
+    "s": 0.56,
+    "e": 0.76
+   },
+   {
+    "s": 0.76,
+    "e": 0.86
+   },
+   {
+    "s": 0.86,
+    "e": 0.98
+   },
+   {
+    "s": 0.98,
+    "e": 1.24
+   },
+   {
+    "s": 1.44,
+    "e": 1.54
+   },
+   {
+    "s": 1.54,
+    "e": 2.02
+   },
+   {
+    "s": 2.36,
+    "e": 2.7
+   },
+   {
+    "s": 2.7,
+    "e": 2.86
+   },
+   {
+    "s": 3.0,
+    "e": 3.18
+   },
+   {
+    "s": 3.18,
+    "e": 3.48
+   }
+  ]
+ ]
+}
