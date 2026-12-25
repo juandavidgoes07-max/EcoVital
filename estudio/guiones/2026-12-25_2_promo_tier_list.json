@@ -1,0 +1,553 @@
+{
+ "formato": "v2",
+ "tipo": "promo",
+ "paleta": "lila",
+ "pasos": 3,
+ "marca": true,
+ "resaltar": [
+  "S",
+  "aluminio",
+  "sudor",
+  "poquito",
+  "lavanda",
+  "corona",
+  "Colombia",
+  "pagas"
+ ],
+ "scenes": [
+  {
+   "id": "p1",
+   "plantilla": "tierlist",
+   "text": "Mi novio le hizo una tier list a sus regalos de Navidad, y el mejor lo puso en la S.",
+   "p": {
+    "modo": "intro",
+    "persona": {
+     "tono": 4,
+     "peinado": "rizos",
+     "barba": true,
+     "ropa": "#2b6e4f"
+    }
+   },
+   "voz": "Mi novio le hizo una tir list a sus regalos de Navidad, y el mejor lo puso en la ese."
+  },
+  {
+   "id": "p2",
+   "plantilla": "quiz",
+   "text": "Pregunta: ¿cuál puso arriba de todo? ¿Unas medias, un perfume o el desodorante?",
+   "p": {
+    "pregunta": "¿Cuál puso en la <b>S</b>?",
+    "opciones": [
+     "Las medias",
+     "El perfume",
+     "El desodorante"
+    ],
+    "correcta": 2,
+    "heroe": "frasco",
+    "aroma": "lavanda"
+   }
+  },
+  {
+   "id": "p3",
+   "plantilla": "tierlist",
+   "text": "Número uno: las medias. Las mandó a la C, porque ya tiene como veinte pares.",
+   "p": {
+    "modo": "item",
+    "activa": 0,
+    "persona": {
+     "tono": 4,
+     "peinado": "rizos",
+     "barba": true,
+     "ropa": "#2b6e4f"
+    }
+   },
+   "paso": 1,
+   "voz": "Número uno: las medias. Las mandó a la ce, porque ya tiene como veinte pares."
+  },
+  {
+   "id": "p4",
+   "plantilla": "versus",
+   "text": "Número dos: un antitranspirante con aluminio, que tapa el sudor. El natural te deja sudar y cuida el olor.",
+   "p": {
+    "a": "aerosol",
+    "b": "frasco",
+    "etA": "Tapa el sudor",
+    "etB": "Cuida el olor",
+    "aromaB": "lavanda"
+   },
+   "paso": 2
+  },
+  {
+   "id": "p5",
+   "plantilla": "tierlist",
+   "text": "Por eso lo bajó a la D sin pensarlo: él ya no quiere tapar el sudor.",
+   "p": {
+    "modo": "item",
+    "activa": 1,
+    "persona": {
+     "tono": 4,
+     "peinado": "rizos",
+     "barba": true,
+     "ropa": "#2b6e4f"
+    }
+   },
+   "paso": 2,
+   "voz": "Por eso lo bajó a la de sin pensarlo: él ya no quiere tapar el sudor."
+  },
+  {
+   "id": "p6",
+   "plantilla": "persona",
+   "text": "Además, lo usa bien: después del baño, la axila bien seca y solo un poquito.",
+   "p": {
+    "escenario": "baño",
+    "accion": "aplicar",
+    "persona": {
+     "tono": 4,
+     "peinado": "rizos",
+     "barba": true,
+     "ropa": "#2b6e4f"
+    },
+    "frasco": true,
+    "aroma": "lavanda",
+    "sticker": "¡UN POQUITO! 🤏",
+    "stickerY": 1720,
+    "stickerT": 0.55
+   },
+   "paso": 2
+  },
+  {
+   "id": "p7",
+   "plantilla": "tierlist",
+   "text": "Y número tres: mi desodorante natural de lavanda. Directo a la S, con corona y todo.",
+   "p": {
+    "modo": "item",
+    "activa": 2,
+    "persona": {
+     "tono": 4,
+     "peinado": "rizos",
+     "barba": true,
+     "ropa": "#2b6e4f"
+    }
+   },
+   "paso": 3,
+   "voz": "Y número tres: mi desodorante natural de lavanda. Directo a la ese, con corona y todo."
+  },
+  {
+   "id": "p8",
+   "plantilla": "ingredientes",
+   "text": "Viene en frasco con tapa dorada, sin aluminio y con aroma de plantas.",
+   "p": {
+    "aroma": "lavanda",
+    "chips": [
+     "🌿 Lavanda",
+     "🌼 Manzanilla",
+     "🚫 Sin aluminio"
+    ]
+   },
+   "paso": 3
+  },
+  {
+   "id": "p9",
+   "plantilla": "tierlist",
+   "text": "¿Te faltó un regalo? Lo enviamos a toda Colombia, y pagas cuando te llega a la puerta.",
+   "p": {
+    "modo": "cierre",
+    "persona": {
+     "tono": 4,
+     "peinado": "rizos",
+     "barba": true,
+     "ropa": "#2b6e4f"
+    },
+    "sticker": "PAGAS AL RECIBIR 📦",
+    "stickerY": 1730
+   }
+  },
+  {
+   "id": "p10",
+   "plantilla": "comentario",
+   "text": "Comenta lavanda o citronela, y dime qué regalo pondrías tú en la S.",
+   "p": {
+    "heroe": "frasco",
+    "aroma": "lavanda",
+    "palabra": "LAVANDA"
+   },
+   "voz": "Comenta lavanda o citronela, y dime qué regalo pondrías tú en la ese."
+  }
+ ],
+ "durations": [
+  4.058,
+  3.838,
+  3.877,
+  4.731,
+  2.972,
+  4.635,
+  4.64,
+  3.048,
+  3.588,
+  3.327
+ ],
+ "words": [
+  [
+   {
+    "s": 0.0,
+    "e": 0.22
+   },
+   {
+    "s": 0.22,
+    "e": 0.54
+   },
+   {
+    "s": 0.54,
+    "e": 0.64
+   },
+   {
+    "s": 0.64,
+    "e": 0.8
+   },
+   {
+    "s": 0.8,
+    "e": 0.94
+   },
+   {
+    "s": 0.94,
+    "e": 1.1
+   },
+   {
+    "s": 1.1,
+    "e": 1.36
+   },
+   {
+    "s": 1.36,
+    "e": 1.5
+   },
+   {
+    "s": 1.5,
+    "e": 1.6
+   },
+   {
+    "s": 1.6,
+    "e": 1.92
+   },
+   {
+    "s": 1.92,
+    "e": 1.98
+   },
+   {
+    "s": 1.98,
+    "e": 2.3
+   },
+   {
+    "s": 2.3,
+    "e": 2.78
+   },
+   {
+    "s": 2.78,
+    "e": 2.86
+   },
+   {
+    "s": 2.86,
+    "e": 3.1
+   },
+   {
+    "s": 3.1,
+    "e": 3.36
+   },
+   {
+    "s": 3.36,
+    "e": 3.58
+   },
+   {
+    "s": 3.58,
+    "e": 3.64
+   },
+   {
+    "s": 3.64,
+    "e": 3.72
+   },
+   {
+    "s": 3.72,
+    "e": 3.9
+   }
+  ],
+  null,
+  null,
+  [
+   {
+    "s": 0.0,
+    "e": 0.42
+   },
+   {
+    "s": 0.42,
+    "e": 0.58
+   },
+   {
+    "s": 0.7,
+    "e": 0.8
+   },
+   {
+    "s": 0.8,
+    "e": 1.42
+   },
+   {
+    "s": 1.42,
+    "e": 1.58
+   },
+   {
+    "s": 1.58,
+    "e": 2.0
+   },
+   {
+    "s": 2.0,
+    "e": 2.18
+   },
+   {
+    "s": 2.18,
+    "e": 2.36
+   },
+   {
+    "s": 2.36,
+    "e": 2.48
+   },
+   {
+    "s": 2.48,
+    "e": 2.8
+   },
+   {
+    "s": 3.06,
+    "e": 3.14
+   },
+   {
+    "s": 3.14,
+    "e": 3.38
+   },
+   {
+    "s": 3.38,
+    "e": 3.56
+   },
+   {
+    "s": 3.56,
+    "e": 3.72
+   },
+   {
+    "s": 3.72,
+    "e": 4.06
+   },
+   {
+    "s": 4.06,
+    "e": 4.18
+   },
+   {
+    "s": 4.18,
+    "e": 4.38
+   },
+   {
+    "s": 4.38,
+    "e": 4.44
+   },
+   {
+    "s": 4.44,
+    "e": 4.62
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "s": 0.2,
+    "e": 0.34
+   },
+   {
+    "s": 0.34,
+    "e": 0.46
+   },
+   {
+    "s": 0.46,
+    "e": 0.68
+   },
+   {
+    "s": 0.68,
+    "e": 0.74
+   },
+   {
+    "s": 0.74,
+    "e": 0.78
+   },
+   {
+    "s": 0.78,
+    "e": 0.9
+   },
+   {
+    "s": 0.9,
+    "e": 0.98
+   },
+   {
+    "s": 0.98,
+    "e": 1.52
+   },
+   {
+    "s": 1.78,
+    "e": 1.88
+   },
+   {
+    "s": 1.88,
+    "e": 2.0
+   },
+   {
+    "s": 2.0,
+    "e": 2.08
+   },
+   {
+    "s": 2.08,
+    "e": 2.2
+   },
+   {
+    "s": 2.2,
+    "e": 2.54
+   },
+   {
+    "s": 2.54,
+    "e": 2.62
+   },
+   {
+    "s": 2.62,
+    "e": 2.88
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.4
+   },
+   {
+    "s": 0.6,
+    "e": 0.78
+   },
+   {
+    "s": 0.78,
+    "e": 1.0
+   },
+   {
+    "s": 1.0,
+    "e": 1.26
+   },
+   {
+    "s": 1.26,
+    "e": 1.84
+   },
+   {
+    "s": 1.84,
+    "e": 2.06
+   },
+   {
+    "s": 2.06,
+    "e": 2.42
+   },
+   {
+    "s": 2.6,
+    "e": 2.76
+   },
+   {
+    "s": 2.76,
+    "e": 3.08
+   },
+   {
+    "s": 3.08,
+    "e": 3.28
+   },
+   {
+    "s": 3.28,
+    "e": 3.64
+   },
+   {
+    "s": 3.64,
+    "e": 3.82
+   },
+   {
+    "s": 3.82,
+    "e": 4.02
+   },
+   {
+    "s": 4.02,
+    "e": 4.14
+   },
+   {
+    "s": 4.14,
+    "e": 4.34
+   }
+  ],
+  null,
+  null,
+  [
+   {
+    "s": 0.0,
+    "e": 0.16
+   },
+   {
+    "s": 0.16,
+    "e": 0.46
+   },
+   {
+    "s": 0.46,
+    "e": 0.5
+   },
+   {
+    "s": 0.5,
+    "e": 0.82
+   },
+   {
+    "s": 1.1,
+    "e": 1.18
+   },
+   {
+    "s": 1.18,
+    "e": 1.46
+   },
+   {
+    "s": 1.46,
+    "e": 1.6
+   },
+   {
+    "s": 1.6,
+    "e": 1.72
+   },
+   {
+    "s": 1.72,
+    "e": 2.12
+   },
+   {
+    "s": 2.12,
+    "e": 2.38
+   },
+   {
+    "s": 2.38,
+    "e": 2.64
+   },
+   {
+    "s": 2.64,
+    "e": 2.76
+   },
+   {
+    "s": 2.76,
+    "e": 2.92
+   },
+   {
+    "s": 2.92,
+    "e": 3.14
+   },
+   {
+    "s": 3.14,
+    "e": 3.16
+   },
+   {
+    "s": 3.16,
+    "e": 3.22
+   },
+   {
+    "s": 3.22,
+    "e": 3.34
+   }
+  ],
+  null
+ ]
+}

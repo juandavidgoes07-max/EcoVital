@@ -1,0 +1,577 @@
+{
+ "formato": "v2",
+ "tipo": "tip",
+ "paleta": "terracota",
+ "marca": false,
+ "resaltar": [
+  "joroba",
+  "agua",
+  "grasa",
+  "cien",
+  "ovaladas",
+  "párpado",
+  "arena",
+  "nariz",
+  "desierto"
+ ],
+ "scenes": [
+  {
+   "id": "c1",
+   "plantilla": "dato",
+   "text": "La joroba del camello no está llena de agua: guarda algo muy distinto.",
+   "p": {
+    "objeto": "camelloJoroba",
+    "escala": 1.4,
+    "y": 1.4,
+    "giro": 0
+   }
+  },
+  {
+   "id": "c2",
+   "plantilla": "quiz",
+   "text": "Pregunta: ¿qué hay de verdad dentro de la joroba? ¿Agua, grasa o huesos?",
+   "p": {
+    "pregunta": "¿Qué hay en la <b>joroba</b>?",
+    "opciones": [
+     "Agua",
+     "Grasa",
+     "Huesos"
+    ],
+    "correcta": 1,
+    "heroe": "camello",
+    "base": false,
+    "giroHeroe": 0,
+    "alzar": 1.2
+   }
+  },
+  {
+   "id": "c3",
+   "plantilla": "contador",
+   "text": "Es grasa: hasta treinta y seis kilos de reserva, que convierte en energía cuando no hay comida.",
+   "p": {
+    "numero": "36",
+    "palabra": "KILOS",
+    "size": 1.6
+   }
+  },
+  {
+   "id": "c4",
+   "plantilla": "dato",
+   "text": "Y cuando tiene mucha sed, se toma más de cien litros de agua en solo trece minutos.",
+   "p": {
+    "objeto": "camelloBebe",
+    "escala": 1.0,
+    "y": 1.4,
+    "giro": 0
+   }
+  },
+  {
+   "id": "c5",
+   "plantilla": "versus",
+   "text": "Aguanta eso por su sangre: tiene las células rojas ovaladas, no redondas como las nuestras.",
+   "p": {
+    "a": "globuloOval",
+    "b": "globuloRedondo",
+    "etA": "Camello",
+    "etB": "Humano"
+   }
+  },
+  {
+   "id": "c6",
+   "plantilla": "persona",
+   "text": "Contra la arena tiene dos filas de pestañas y hasta un tercer párpado transparente.",
+   "p": {
+    "escenario": "gimnasio",
+    "accion": "sorpresa",
+    "persona": {
+     "tono": 4,
+     "peinado": "corto",
+     "barba": true,
+     "ropa": "#2b6e4f"
+    },
+    "objeto": "camello",
+    "objetoPos": [
+     -1.0,
+     1.0,
+     1.4
+    ],
+    "objetoEscala": 0.62,
+    "lado": 0.9,
+    "sticker": "¡TRES PÁRPADOS! 👁️",
+    "stickerY": 1720,
+    "stickerT": 0.6
+   }
+  },
+  {
+   "id": "c7",
+   "plantilla": "sello",
+   "text": "Y en una tormenta de arena, cierra la nariz para que no le entre.",
+   "p": {
+    "heroe": "camelloArena",
+    "texto": "ANTIARENA",
+    "tipo": "realidad",
+    "giroHeroe": 0,
+    "escalaCam": 1.5
+   }
+  },
+  {
+   "id": "c8",
+   "plantilla": "dato",
+   "text": "Por eso cruza el desierto como nadie, igual que en la historia de los Reyes Magos.",
+   "p": {
+    "objeto": "camelloCaravana",
+    "escala": 1.0,
+    "y": 1.4,
+    "giro": 0
+   }
+  },
+  {
+   "id": "c9",
+   "plantilla": "comentario",
+   "text": "¿Sabías que la joroba del camello no guarda agua? Déjame un no sabía.",
+   "p": {
+    "heroe": "camello",
+    "base": false,
+    "giroHeroe": 0,
+    "palabra": "NO SABÍA"
+   }
+  }
+ ],
+ "durations": [
+  3.334,
+  3.379,
+  3.99,
+  3.652,
+  3.889,
+  4.293,
+  2.994,
+  3.09,
+  3.136
+ ],
+ "words": [
+  [
+   {
+    "s": 0.0,
+    "e": 0.22
+   },
+   {
+    "s": 0.22,
+    "e": 0.54
+   },
+   {
+    "s": 0.54,
+    "e": 0.66
+   },
+   {
+    "s": 0.66,
+    "e": 1.06
+   },
+   {
+    "s": 1.06,
+    "e": 1.34
+   },
+   {
+    "s": 1.34,
+    "e": 1.5
+   },
+   {
+    "s": 1.5,
+    "e": 1.78
+   },
+   {
+    "s": 1.78,
+    "e": 1.86
+   },
+   {
+    "s": 1.86,
+    "e": 2.06
+   },
+   {
+    "s": 2.22,
+    "e": 2.5
+   },
+   {
+    "s": 2.5,
+    "e": 2.6
+   },
+   {
+    "s": 2.6,
+    "e": 2.78
+   },
+   {
+    "s": 2.78,
+    "e": 3.18
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.44
+   },
+   {
+    "s": 0.44,
+    "e": 0.74
+   },
+   {
+    "s": 0.74,
+    "e": 0.92
+   },
+   {
+    "s": 0.92,
+    "e": 1.0
+   },
+   {
+    "s": 1.0,
+    "e": 1.24
+   },
+   {
+    "s": 1.24,
+    "e": 1.48
+   },
+   {
+    "s": 1.48,
+    "e": 1.64
+   },
+   {
+    "s": 1.64,
+    "e": 1.72
+   },
+   {
+    "s": 1.72,
+    "e": 2.02
+   },
+   {
+    "s": 2.12,
+    "e": 2.38
+   },
+   {
+    "s": 2.56,
+    "e": 2.84
+   },
+   {
+    "s": 2.84,
+    "e": 3.04
+   },
+   {
+    "s": 3.04,
+    "e": 3.28
+   }
+  ],
+  null,
+  [
+   {
+    "s": 0.0,
+    "e": 0.16
+   },
+   {
+    "s": 0.16,
+    "e": 0.3
+   },
+   {
+    "s": 0.3,
+    "e": 0.54
+   },
+   {
+    "s": 0.54,
+    "e": 0.74
+   },
+   {
+    "s": 0.74,
+    "e": 1.02
+   },
+   {
+    "s": 1.28,
+    "e": 1.42
+   },
+   {
+    "s": 1.42,
+    "e": 1.6
+   },
+   {
+    "s": 1.6,
+    "e": 1.78
+   },
+   {
+    "s": 1.78,
+    "e": 1.86
+   },
+   {
+    "s": 1.86,
+    "e": 2.0
+   },
+   {
+    "s": 2.0,
+    "e": 2.3
+   },
+   {
+    "s": 2.3,
+    "e": 2.38
+   },
+   {
+    "s": 2.38,
+    "e": 2.56
+   },
+   {
+    "s": 2.56,
+    "e": 2.76
+   },
+   {
+    "s": 2.76,
+    "e": 2.9
+   },
+   {
+    "s": 2.9,
+    "e": 3.12
+   },
+   {
+    "s": 3.12,
+    "e": 3.4
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.42
+   },
+   {
+    "s": 0.42,
+    "e": 0.58
+   },
+   {
+    "s": 0.58,
+    "e": 0.74
+   },
+   {
+    "s": 0.74,
+    "e": 0.86
+   },
+   {
+    "s": 0.86,
+    "e": 1.08
+   },
+   {
+    "s": 1.3,
+    "e": 1.5
+   },
+   {
+    "s": 1.5,
+    "e": 1.62
+   },
+   {
+    "s": 1.62,
+    "e": 1.78
+   },
+   {
+    "s": 1.78,
+    "e": 2.16
+   },
+   {
+    "s": 2.16,
+    "e": 2.58
+   },
+   {
+    "s": 2.78,
+    "e": 2.86
+   },
+   {
+    "s": 2.86,
+    "e": 3.18
+   },
+   {
+    "s": 3.18,
+    "e": 3.3
+   },
+   {
+    "s": 3.3,
+    "e": 3.44
+   },
+   {
+    "s": 3.44,
+    "e": 3.64
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.4
+   },
+   {
+    "s": 0.4,
+    "e": 0.48
+   },
+   {
+    "s": 0.48,
+    "e": 0.74
+   },
+   {
+    "s": 0.74,
+    "e": 1.26
+   },
+   {
+    "s": 1.26,
+    "e": 1.44
+   },
+   {
+    "s": 1.44,
+    "e": 1.72
+   },
+   {
+    "s": 1.72,
+    "e": 1.8
+   },
+   {
+    "s": 1.8,
+    "e": 2.28
+   },
+   {
+    "s": 2.28,
+    "e": 2.46
+   },
+   {
+    "s": 2.46,
+    "e": 2.64
+   },
+   {
+    "s": 2.64,
+    "e": 2.82
+   },
+   {
+    "s": 2.82,
+    "e": 2.98
+   },
+   {
+    "s": 2.98,
+    "e": 3.56
+   },
+   {
+    "s": 3.56,
+    "e": 4.18
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.18
+   },
+   {
+    "s": 0.18,
+    "e": 0.26
+   },
+   {
+    "s": 0.26,
+    "e": 0.38
+   },
+   {
+    "s": 0.38,
+    "e": 0.88
+   },
+   {
+    "s": 0.88,
+    "e": 0.94
+   },
+   {
+    "s": 0.94,
+    "e": 1.18
+   },
+   {
+    "s": 1.48,
+    "e": 1.78
+   },
+   {
+    "s": 1.78,
+    "e": 1.88
+   },
+   {
+    "s": 1.88,
+    "e": 2.14
+   },
+   {
+    "s": 2.14,
+    "e": 2.3
+   },
+   {
+    "s": 2.3,
+    "e": 2.42
+   },
+   {
+    "s": 2.42,
+    "e": 2.52
+   },
+   {
+    "s": 2.52,
+    "e": 2.62
+   },
+   {
+    "s": 2.62,
+    "e": 2.82
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.18
+   },
+   {
+    "s": 0.18,
+    "e": 0.32
+   },
+   {
+    "s": 0.32,
+    "e": 0.64
+   },
+   {
+    "s": 0.64,
+    "e": 0.72
+   },
+   {
+    "s": 0.72,
+    "e": 0.98
+   },
+   {
+    "s": 0.98,
+    "e": 1.16
+   },
+   {
+    "s": 1.16,
+    "e": 1.38
+   },
+   {
+    "s": 1.66,
+    "e": 1.78
+   },
+   {
+    "s": 1.78,
+    "e": 1.9
+   },
+   {
+    "s": 1.9,
+    "e": 1.98
+   },
+   {
+    "s": 1.98,
+    "e": 2.0
+   },
+   {
+    "s": 2.0,
+    "e": 2.22
+   },
+   {
+    "s": 2.22,
+    "e": 2.38
+   },
+   {
+    "s": 2.38,
+    "e": 2.46
+   },
+   {
+    "s": 2.46,
+    "e": 2.68
+   },
+   {
+    "s": 2.68,
+    "e": 3.0
+   }
+  ],
+  null
+ ]
+}
