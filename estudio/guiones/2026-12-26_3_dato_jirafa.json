@@ -1,0 +1,635 @@
+{
+ "formato": "v2",
+ "tipo": "tip",
+ "paleta": "bosque",
+ "marca": false,
+ "resaltar": [
+  "jirafas",
+  "dos metros",
+  "hora",
+  "vértebras",
+  "cuello",
+  "lengua",
+  "corazón",
+  "manchas"
+ ],
+ "scenes": [
+  {
+   "id": "j1",
+   "plantilla": "dato",
+   "text": "Las jirafas nacen cayendo de casi dos metros de altura, y no les pasa nada.",
+   "p": {
+    "objeto": "jirafaNace",
+    "escala": 1.2,
+    "y": 1.4,
+    "giro": 0,
+    "cae": 0.35,
+    "para": 2.1
+   }
+  },
+  {
+   "id": "j2",
+   "plantilla": "quiz",
+   "text": "¿Cuánto tarda la cría en ponerse de pie? ¿Un día, una hora o una semana?",
+   "p": {
+    "pregunta": "¿Cuándo se <b>para</b>?",
+    "opciones": [
+     "Un día",
+     "Una hora",
+     "Una semana"
+    ],
+    "correcta": 1,
+    "heroe": "jirafa",
+    "base": false,
+    "giroHeroe": 0,
+    "escalaJir": 0.85,
+    "alzar": 0.0
+   }
+  },
+  {
+   "id": "j3",
+   "plantilla": "contador",
+   "text": "Más o menos una hora, y ese mismo día ya corre al lado de su mamá.",
+   "p": {
+    "numero": "1",
+    "palabra": "HORA",
+    "etiqueta": "y ya está de pie 🦒"
+   }
+  },
+  {
+   "id": "j4",
+   "plantilla": "dato",
+   "text": "Su cuello tiene siete vértebras, igual que el tuyo, pero cada una mide hasta veinticinco centímetros.",
+   "p": {
+    "objeto": "jirafaCuello",
+    "escala": 1.15,
+    "y": 1.4,
+    "giro": 0
+   }
+  },
+  {
+   "id": "j5",
+   "plantilla": "persona",
+   "text": "Sí: tú y una jirafa tienen el mismo número de huesos en el cuello.",
+   "p": {
+    "escenario": "cocina",
+    "accion": "sorpresa",
+    "persona": {
+     "tono": 3,
+     "peinado": "corto",
+     "barba": true,
+     "ropa": "#7c3aed",
+     "pelo": "#1a120c"
+    },
+    "objeto": "jirafa",
+    "objetoPos": [
+     -1.15,
+     0.9,
+     1.2
+    ],
+    "objetoEscala": 0.8,
+    "lado": 0.9,
+    "sticker": "¿IGUAL QUE YO? 🤯",
+    "stickerY": 1720,
+    "stickerT": 0.6
+   }
+  },
+  {
+   "id": "j6",
+   "plantilla": "dato",
+   "text": "Su lengua mide casi medio metro y es morada azulada: se cree que así no se quema con el sol.",
+   "p": {
+    "objeto": "jirafaLengua",
+    "escala": 1.0,
+    "y": 1.4,
+    "giro": 0
+   }
+  },
+  {
+   "id": "j7",
+   "plantilla": "contador",
+   "text": "Y su corazón pesa unos once kilos, para subir la sangre por todo ese cuello.",
+   "p": {
+    "numero": "11",
+    "palabra": "KILOS",
+    "etiqueta": "pesa su corazón ❤️"
+   }
+  },
+  {
+   "id": "j8",
+   "plantilla": "dato",
+   "text": "Y sus manchas son como tus huellas digitales: no hay dos jirafas iguales.",
+   "p": {
+    "objeto": "jirafaManchas",
+    "escala": 1.0,
+    "y": 1.4,
+    "giro": 0
+   }
+  },
+  {
+   "id": "j9",
+   "plantilla": "comentario",
+   "text": "¿Sabías que nacen cayendo de casi dos metros? Déjame un no sabía.",
+   "p": {
+    "heroe": "jirafa",
+    "base": false,
+    "giroHeroe": 0,
+    "palabra": "NO SABÍA"
+   }
+  }
+ ],
+ "durations": [
+  3.283,
+  3.691,
+  3.098,
+  4.403,
+  3.229,
+  4.359,
+  3.335,
+  3.293,
+  3.228
+ ],
+ "words": [
+  [
+   {
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "s": 0.2,
+    "e": 0.58
+   },
+   {
+    "s": 0.58,
+    "e": 0.82
+   },
+   {
+    "s": 0.82,
+    "e": 1.12
+   },
+   {
+    "s": 1.12,
+    "e": 1.24
+   },
+   {
+    "s": 1.24,
+    "e": 1.36
+   },
+   {
+    "s": 1.36,
+    "e": 1.6
+   },
+   {
+    "s": 1.6,
+    "e": 1.8
+   },
+   {
+    "s": 1.8,
+    "e": 1.94
+   },
+   {
+    "s": 1.94,
+    "e": 2.22
+   },
+   {
+    "s": 2.22,
+    "e": 2.58
+   },
+   {
+    "s": 2.58,
+    "e": 2.66
+   },
+   {
+    "s": 2.66,
+    "e": 2.76
+   },
+   {
+    "s": 2.76,
+    "e": 2.92
+   },
+   {
+    "s": 2.92,
+    "e": 3.1
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.38
+   },
+   {
+    "s": 0.38,
+    "e": 0.58
+   },
+   {
+    "s": 0.58,
+    "e": 0.7
+   },
+   {
+    "s": 0.7,
+    "e": 0.94
+   },
+   {
+    "s": 0.94,
+    "e": 1.0
+   },
+   {
+    "s": 1.0,
+    "e": 1.34
+   },
+   {
+    "s": 1.34,
+    "e": 1.44
+   },
+   {
+    "s": 1.44,
+    "e": 1.58
+   },
+   {
+    "s": 1.74,
+    "e": 1.9
+   },
+   {
+    "s": 1.9,
+    "e": 2.14
+   },
+   {
+    "s": 2.44,
+    "e": 2.58
+   },
+   {
+    "s": 2.58,
+    "e": 2.86
+   },
+   {
+    "s": 2.86,
+    "e": 3.14
+   },
+   {
+    "s": 3.14,
+    "e": 3.26
+   },
+   {
+    "s": 3.26,
+    "e": 3.42
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.26
+   },
+   {
+    "s": 0.26,
+    "e": 0.38
+   },
+   {
+    "s": 0.38,
+    "e": 0.52
+   },
+   {
+    "s": 0.52,
+    "e": 0.7
+   },
+   {
+    "s": 0.7,
+    "e": 0.9
+   },
+   {
+    "s": 0.9,
+    "e": 1.32
+   },
+   {
+    "s": 1.32,
+    "e": 1.42
+   },
+   {
+    "s": 1.42,
+    "e": 1.66
+   },
+   {
+    "s": 1.66,
+    "e": 1.9
+   },
+   {
+    "s": 1.9,
+    "e": 2.12
+   },
+   {
+    "s": 2.12,
+    "e": 2.34
+   },
+   {
+    "s": 2.34,
+    "e": 2.46
+   },
+   {
+    "s": 2.46,
+    "e": 2.58
+   },
+   {
+    "s": 2.58,
+    "e": 2.72
+   },
+   {
+    "s": 2.72,
+    "e": 2.78
+   },
+   {
+    "s": 2.78,
+    "e": 2.98
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "s": 0.2,
+    "e": 0.4
+   },
+   {
+    "s": 0.4,
+    "e": 0.54
+   },
+   {
+    "s": 0.54,
+    "e": 0.78
+   },
+   {
+    "s": 0.78,
+    "e": 1.28
+   },
+   {
+    "s": 1.44,
+    "e": 1.54
+   },
+   {
+    "s": 1.54,
+    "e": 1.72
+   },
+   {
+    "s": 1.72,
+    "e": 1.8
+   },
+   {
+    "s": 1.8,
+    "e": 2.1
+   },
+   {
+    "s": 2.26,
+    "e": 2.36
+   },
+   {
+    "s": 2.36,
+    "e": 2.58
+   },
+   {
+    "s": 2.58,
+    "e": 2.8
+   },
+   {
+    "s": 2.8,
+    "e": 3.06
+   },
+   {
+    "s": 3.06,
+    "e": 3.16
+   },
+   {
+    "s": 3.16,
+    "e": 3.6
+   },
+   {
+    "s": 3.6,
+    "e": 4.2
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.38
+   },
+   {
+    "s": 0.74,
+    "e": 0.86
+   },
+   {
+    "s": 0.86,
+    "e": 1.0
+   },
+   {
+    "s": 1.0,
+    "e": 1.12
+   },
+   {
+    "s": 1.12,
+    "e": 1.44
+   },
+   {
+    "s": 1.44,
+    "e": 1.66
+   },
+   {
+    "s": 1.66,
+    "e": 1.8
+   },
+   {
+    "s": 1.8,
+    "e": 1.98
+   },
+   {
+    "s": 1.98,
+    "e": 2.18
+   },
+   {
+    "s": 2.18,
+    "e": 2.32
+   },
+   {
+    "s": 2.32,
+    "e": 2.58
+   },
+   {
+    "s": 2.58,
+    "e": 2.66
+   },
+   {
+    "s": 2.66,
+    "e": 2.76
+   },
+   {
+    "s": 2.76,
+    "e": 3.02
+   }
+  ],
+  null,
+  [
+   {
+    "s": 0.0,
+    "e": 0.18
+   },
+   {
+    "s": 0.18,
+    "e": 0.28
+   },
+   {
+    "s": 0.28,
+    "e": 0.62
+   },
+   {
+    "s": 0.62,
+    "e": 1.0
+   },
+   {
+    "s": 1.0,
+    "e": 1.1
+   },
+   {
+    "s": 1.1,
+    "e": 1.32
+   },
+   {
+    "s": 1.32,
+    "e": 1.6
+   },
+   {
+    "s": 1.6,
+    "e": 1.92
+   },
+   {
+    "s": 1.92,
+    "e": 2.08
+   },
+   {
+    "s": 2.08,
+    "e": 2.22
+   },
+   {
+    "s": 2.22,
+    "e": 2.44
+   },
+   {
+    "s": 2.44,
+    "e": 2.64
+   },
+   {
+    "s": 2.64,
+    "e": 2.78
+   },
+   {
+    "s": 2.78,
+    "e": 2.96
+   },
+   {
+    "s": 2.96,
+    "e": 3.24
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.16
+   },
+   {
+    "s": 0.16,
+    "e": 0.26
+   },
+   {
+    "s": 0.26,
+    "e": 0.6
+   },
+   {
+    "s": 0.6,
+    "e": 0.9
+   },
+   {
+    "s": 0.9,
+    "e": 1.08
+   },
+   {
+    "s": 1.08,
+    "e": 1.22
+   },
+   {
+    "s": 1.22,
+    "e": 1.5
+   },
+   {
+    "s": 1.5,
+    "e": 2.0
+   },
+   {
+    "s": 2.12,
+    "e": 2.24
+   },
+   {
+    "s": 2.24,
+    "e": 2.32
+   },
+   {
+    "s": 2.32,
+    "e": 2.42
+   },
+   {
+    "s": 2.42,
+    "e": 2.76
+   },
+   {
+    "s": 2.76,
+    "e": 3.16
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.36
+   },
+   {
+    "s": 0.36,
+    "e": 0.5
+   },
+   {
+    "s": 0.5,
+    "e": 0.74
+   },
+   {
+    "s": 0.74,
+    "e": 1.1
+   },
+   {
+    "s": 1.1,
+    "e": 1.22
+   },
+   {
+    "s": 1.22,
+    "e": 1.36
+   },
+   {
+    "s": 1.36,
+    "e": 1.58
+   },
+   {
+    "s": 1.58,
+    "e": 1.82
+   },
+   {
+    "s": 2.08,
+    "e": 2.34
+   },
+   {
+    "s": 2.34,
+    "e": 2.52
+   },
+   {
+    "s": 2.68,
+    "e": 2.8
+   },
+   {
+    "s": 2.8,
+    "e": 3.12
+   }
+  ]
+ ]
+}

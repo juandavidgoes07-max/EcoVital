@@ -7605,3 +7605,140 @@ SFX.tierlist = (st, d, p) => { const modo = p.modo || 'item'; const items = p.it
   if (modo === 'cierre') { const tc = d * (p.cae ?? .2); e.push({ t: st + tc - .35, tipo: 'whoosh' }, { t: st + tc, tipo: 'golpe' }, { t: st + tc + .7, tipo: 'cinta' }, { t: st + tc + 1.05, tipo: 'pop' }, { t: st + tc + 1.1, tipo: 'cascabel' }); }
   if (p.sticker) e.push({ t: st + (p.stickerT ?? (modo === 'cierre' ? d * (p.cae ?? .2) + 1.6 : d * .6)), tipo: 'pop' }); return e; };
 Object.assign(API, { camelloModel, camelloSolo, camelloJoroba, camelloBebe, camelloArena, camelloCaravana, osoPolarModel, osoPolarSolo, osoPolarPiel, osoPelo, osoPolarNada, osoOlfato, mediasTL, regaloTL, coronaTL }); // (2026-12-25)
+
+// ===================== JIRAFA 3D (2026-12-26, trigésimo tercer animal) + BUCEADORES (pingüino y tortuga bajo el agua) =====================
+// texJirafa(seed): pelaje crema con MANCHAS café de borde irregular (polígonos redondeados sobre una rejilla con ruido): cada seed da un patrón distinto
+// (como las huellas digitales: no hay dos jirafas iguales).
+function texJirafa(seed = 5, o = {}) { return canvasTex(512, 512, (c, w, h) => { c.fillStyle = o.crema || '#f1dfb4'; c.fillRect(0, 0, w, h); let s = seed * 131 + 7; const r = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  const N = 7, cs = w / N; for (let gy = -1; gy <= N; gy++) for (let gx = -1; gx <= N; gx++) { const cx = (gx + .5 + (r() - .5) * .35) * cs, cy = (gy + .5 + (r() - .5) * .35) * cs; const lados = 5 + Math.floor(r() * 3); const R = cs * (.36 + r() * .1);
+    const tono = ['#8a4a1c', '#7a3c14', '#9a5622', '#6e3410'][Math.floor(r() * 4)]; c.fillStyle = o.mancha || tono; c.beginPath(); for (let k = 0; k <= lados; k++) { const a = k / lados * Math.PI * 2 + r() * .3; const rr_ = R * (.8 + r() * .35); const x = cx + Math.cos(a) * rr_, y = cy + Math.sin(a) * rr_ * (.85 + r() * .3); k ? c.lineTo(x, y) : c.moveTo(x, y); } c.closePath(); c.fill();
+    c.fillStyle = 'rgba(40,18,4,.22)'; c.beginPath(); c.arc(cx, cy, R * .45, 0, 7); c.fill(); }
+  for (let i = 0; i < 2200; i++) { c.strokeStyle = i % 2 ? 'rgba(255,245,220,.12)' : 'rgba(60,30,10,.12)'; c.lineWidth = 1.2; const x = r() * w, y = r() * h; c.beginPath(); c.moveTo(x, y); c.lineTo(x + (r() - .5) * 3, y + 5 + r() * 6); c.stroke(); } }); }
+// jirafaModel(o) de perfil (mira a +x, origen en el piso, ~4,2 de alto): cuerpo inclinado (adelante más alto), patas largas con rodillas, CUELLO LARGO hecho con
+// `_tuboAfinado` y MELENA corta de mechones, cabeza de torno con hocico claro, 2 OSICONOS con punta oscura, orejas, ojos con brillo y pestañas, LENGUA morado-azulada
+// que sale y se enrosca (`u.lengua(k)`), 7 VÉRTEBRAS que se ven a través del cuello transparente y se encienden una por una (`u.vertebras(k, n)`), cola con borla.
+// {seed (patrón de manchas), cria (cuello más corto y cabeza más grande, tono más claro)}. u.pose(t, {camina, vel, cabeza (0–1 baja el cuello), mira, mastica, orejas})
+export function jirafaModel(o = {}) { const g = new THREE.Group(); const u = g.userData; const C = !!o.cria; const tex = texJirafa(o.seed ?? 5, C ? { crema: '#f4e6c4' } : {});
+  const piel = new THREE.MeshPhysicalMaterial({ map: tex, roughness: .82, envMap: ENV, envMapIntensity: .35 });
+  const pielCu = new THREE.MeshPhysicalMaterial({ map: tex, roughness: .82, envMap: ENV, envMapIntensity: .35, transparent: true, opacity: 1 });
+  const clara = new THREE.MeshStandardMaterial({ map: texJirafa((o.seed ?? 5) + 40, { crema: '#ead6aa', mancha: '#b07a44' }), roughness: .9 }), osc = M.std('#3b2414', .7);
+  const cuerpo = mesh(latheX([[-.72, .1], [-.6, .33], [-.2, .42], [.25, .44], [.6, .38], [.78, .16]], 34), piel, 0, 2.02, 0); cuerpo.rotation.z = .14; cuerpo.scale.set(1, .98, .74); g.add(cuerpo); u.cuerpo = cuerpo;
+  const patas = []; [[.5, 1, 2.0], [.5, -1, 2.0], [-.52, 1, 1.86], [-.52, -1, 1.86]].forEach(([x, z, y], i) => { const pv = new THREE.Group(); pv.position.set(x, y, z * .19); g.add(pv); const L1 = y * .48, L2 = y * .48;
+    pv.add(mesh(new THREE.CylinderGeometry(.11, .07, L1, 12), piel, 0, -L1 / 2, 0)); const rod = new THREE.Group(); rod.position.y = -L1; pv.add(rod); rod.add(mesh(new THREE.SphereGeometry(.075, 10, 8), clara));
+    rod.add(mesh(new THREE.CylinderGeometry(.055, .045, L2, 10), clara, 0, -L2 / 2, 0)); rod.add(mesh(new THREE.CylinderGeometry(.06, .075, .09, 12), osc, .01, -L2 - .02, 0)); patas.push({ pv, rod, i }); }); u.patas = patas;
+  // cuello
+  const cuello = new THREE.Group(); cuello.position.set(.6, 2.2, 0); g.add(cuello); u.cuello = cuello; const LC = C ? .62 : 1;
+  const P = [new THREE.Vector3(-.05, -.05, 0), new THREE.Vector3(.16 * LC, .55 * LC, 0), new THREE.Vector3(.33 * LC, 1.15 * LC, 0), new THREE.Vector3(.46 * LC, 1.78 * LC, 0)];
+  cuello.add(mesh(_tuboAfinado(P, .25, .11, 50), pielCu)); const curva = new THREE.CatmullRomCurve3(P);
+  for (let i = 0; i < 16; i++) { const q = curva.getPoint(.08 + i * .055), tg = curva.getTangent(.08 + i * .055); const m_ = mesh(new THREE.BoxGeometry(.06, .1, .035), M.std('#6a3a18', .85), q.x - .2 * (1 - i / 22) + tg.y * -.02, q.y + .04, 0); m_.position.x = q.x - (.23 - i * .008) * tg.y; m_.position.y = q.y + (.23 - i * .008) * tg.x; m_.rotation.z = Math.atan2(tg.y, tg.x) - Math.PI / 2 + .3; cuello.add(m_); }
+  // vértebras (ocultas)
+  const vM = new THREE.MeshStandardMaterial({ color: col('#fff8e6'), emissive: col(PAL.acento), emissiveIntensity: 0, roughness: .4, transparent: true, opacity: 0 }); const verts = [];
+  for (let i = 0; i < 7; i++) { const a = (i + .5) / 7 * .92 + .02, q = curva.getPoint(a), tg = curva.getTangent(a); const vv = mesh(new THREE.CapsuleGeometry(.075, .13 * LC, 4, 10), vM.clone(), q.x, q.y, .02); vv.rotation.z = Math.atan2(tg.y, tg.x) - Math.PI / 2; vv.renderOrder = 3; cuello.add(vv); verts.push(vv); }
+  u.vertebras = (k, n = 7) => { pielCu.opacity = 1 - .72 * k; pielCu.depthWrite = k < .05; verts.forEach((vv, i) => { const on = clamp(n - i); vv.material.opacity = k * (.35 + .65 * on); vv.material.emissiveIntensity = .2 + 1.1 * on; vv.scale.setScalar(1 + .15 * on * k); }); }; u.vertPos = verts;
+  // cabeza
+  const cab = new THREE.Group(); cab.position.copy(P[3]); cuello.add(cab); u.cab = cab; const cabR = new THREE.Group(); cabR.rotation.z = -.55; if (C) cabR.scale.setScalar(1.25); cab.add(cabR);
+  const crn = mesh(latheX([[-.17, .07], [-.1, .14], [.06, .145], [.24, .1], [.38, .075], [.46, .04]], 26), piel); crn.scale.set(1, 1, .82); cabR.add(crn);
+  const hoc = mesh(new THREE.SphereGeometry(.085, 16, 12), M.std('#e9d7b0', .9), .4, -.01, 0); hoc.scale.set(1.15, .9, .95); cabR.add(hoc); u.hocico = hoc;
+  [-1, 1].forEach(z => { const nz = mesh(new THREE.SphereGeometry(.016, 8, 6), osc, .48, .03, z * .04); cabR.add(nz); });
+  [-1, 1].forEach(z => { const os_ = new THREE.Group(); os_.position.set(-.08, .13, z * .055); os_.rotation.set(z * -.18, 0, .35); cabR.add(os_); os_.add(mesh(new THREE.CylinderGeometry(.026, .032, .17, 10), piel, 0, .085, 0)); os_.add(mesh(new THREE.SphereGeometry(.04, 10, 8), M.std('#2a180c', .9), 0, .18, 0)); });
+  const orejas = []; [-1, 1].forEach(z => { const ore = new THREE.Group(); ore.position.set(-.13, .08, z * .11); cabR.add(ore); const o_ = mesh(new THREE.SphereGeometry(.06, 12, 8), M.std('#e9d7b0', .9), 0, 0, z * .06); o_.scale.set(.6, .45, 1.5); ore.add(o_); orejas.push(ore); }); u.orejas = orejas;
+  const ojoM = new THREE.MeshPhysicalMaterial({ color: col('#140a05'), roughness: .1, clearcoat: 1, envMap: ENV });
+  [-1, 1].forEach(z => { const e = mesh(new THREE.SphereGeometry(.042, 14, 10), ojoM, .04, .07, z * .112); cabR.add(e); e.add(mesh(new THREE.SphereGeometry(.012, 8, 6), new THREE.MeshBasicMaterial({ color: col('#ffffff') }), .022, .02, z * .028));
+    for (let i = 0; i < 6; i++) { const pe_ = mesh(new THREE.BoxGeometry(.005, .045, .005), osc, .01 + i * .012, .11, z * .125); pe_.rotation.z = -.5 + i * .14; pe_.rotation.x = z * .5; cabR.add(pe_); } });
+  // lengua morado-azulada: 3 segmentos que salen de la boca y el último se enrosca
+  const lM = new THREE.MeshPhysicalMaterial({ color: col('#3e2f66'), roughness: .35, clearcoat: .6, envMap: ENV, envMapIntensity: .5 }); const leng = new THREE.Group(); leng.position.set(.44, -.06, 0); cabR.add(leng); const segs = []; let par = leng;
+  for (let i = 0; i < 3; i++) { const sg = new THREE.Group(); if (i) sg.position.x = .16; par.add(sg); const m_ = mesh(new THREE.CapsuleGeometry(.032 - i * .005, .13, 4, 10), lM, .08, 0, 0); m_.rotation.z = Math.PI / 2; sg.add(m_); segs.push(sg); par = sg; } leng.scale.setScalar(.001); u.lengua = (k, enrosca = 0) => { leng.scale.setScalar(Math.max(.001, k)); leng.rotation.z = .25 * k; segs[1].rotation.z = .5 * enrosca; segs[2].rotation.z = 1.1 * enrosca; }; u.lenguaG = leng;
+  const cola = new THREE.Group(); cola.position.set(-.74, 2.0, 0); g.add(cola); cola.add(mesh(new THREE.CylinderGeometry(.022, .016, .8, 8), piel, 0, -.4, 0)); const bor = mesh(new THREE.ConeGeometry(.06, .22, 8), M.std('#1e120a', .9), 0, -.88, 0); bor.rotation.z = Math.PI; cola.add(bor); u.cola = cola;
+  u.pose = (t, q = {}) => { const ca = q.camina || 0, w_ = q.vel || 3.6; cuerpo.userData.y0 ??= cuerpo.position.y; cuerpo.position.y = cuerpo.userData.y0 + Math.abs(Math.sin(t * w_)) * .03 * ca + Math.sin(t * 1.2) * .006;
+    patas.forEach(pt => { const ph = (pt.i % 2 === 0) ? 0 : Math.PI; pt.pv.rotation.z = Math.sin(t * w_ + ph) * .28 * ca; pt.rod.rotation.z = -Math.max(0, Math.cos(t * w_ + ph)) * .5 * ca; });
+    const cb = q.cabeza || 0; cuello.rotation.z = -cb * 1.05 + Math.sin(t * w_) * .04 * ca + Math.sin(t * .9) * .025; cuello.rotation.y = q.mira || 0; cab.rotation.z = cb * .5 + Math.sin(t * 1.3) * .03;
+    hoc.position.y = -.01 + (q.mastica ? Math.sin(t * 6) * .012 : 0); orejas.forEach((ore, i) => ore.rotation.x = Math.sin(t * 2.2 + i * 2) * .25 * (q.orejas ?? 1) + (i ? -.2 : .2)); cola.rotation.z = Math.sin(t * 2.4) * .18; cola.rotation.x = Math.sin(t * 1.7) * .1; };
+  return g; }
+const _JIR = (p, S0, o = {}) => { const k = jirafaModel({ seed: p.seed, ...o }); k.scale.multiplyScalar(p.escalaJir || S0); return k; };
+// acacia de copa plana (sabana africana)
+function acacia(s = 1) { const g = new THREE.Group(); const tr = M.std('#4a3424', .9); g.add(mesh(new THREE.CylinderGeometry(.07 * s, .12 * s, 1.6 * s, 8), tr, 0, .8 * s, 0)); [[-.35, .4], [.4, -.3]].forEach(([x, z]) => { const r_ = mesh(new THREE.CylinderGeometry(.04 * s, .06 * s, .8 * s, 6), tr, x * s * .5, 1.75 * s, z * s * .3); r_.rotation.z = -x * 1.3; g.add(r_); });
+  [['#3d6b2a', 0, 2.05, 0, 1.3], ['#4f7f33', -.45, 1.95, .2, .85], ['#365f24', .5, 2.0, -.15, .9]].forEach(([c_, x, y, z, r]) => { const co = mesh(new THREE.SphereGeometry(r * s, 14, 8), M.std(c_, .9), x * s, y * s, z * s); co.scale.y = .26; g.add(co); }); return g; }
+// sabana: cielo, sol, suelo de pasto dorado, colinas, acacias y matas de pasto. {piso, tarde}
+function _sabana(w, o = {}) { const y0 = o.piso ?? -1.5; const suelo = mesh(new THREE.CircleGeometry(18, 48), M.std('#c9a75a', .95), 0, y0, 0); suelo.rotation.x = -Math.PI / 2; w.add(suelo);
+  const fondo = mesh(new THREE.PlaneGeometry(44, 20), new THREE.MeshBasicMaterial({ map: o.tarde ? _cieloTex('#e2683c', '#f6a35a', '#fbd99a') : _cieloTex('#3f86d6', '#9cc9f0', '#f6e3b4'), fog: false }), 0, y0 + 4.5, -10); w.add(fondo);
+  const sol = mesh(new THREE.CircleGeometry(.9, 40), new THREE.MeshBasicMaterial({ color: col('#fff4c4'), fog: false }), -3, y0 + 6.4, -9.6); w.add(sol); const gs = glow('#ffe08a', 4, .45); gs.position.copy(sol.position); w.add(gs);
+  for (let i = 0; i < 6; i++) { const d = mesh(new THREE.SphereGeometry(2.4 + (i % 3), 12, 6), M.std(['#b99a52', '#a88b48', '#c4a560'][i % 3], .95), -10 + i * 4, y0 - .9, -6.5 - (i % 2) * 1.6); d.scale.y = .3; w.add(d); }
+  [[-4.2, -4.5, .95], [3.6, -5.2, 1.15], [6.5, -7, .8], [-7.2, -6.5, .9]].forEach(([x, z, s]) => { const a = acacia(s); a.position.set(x, y0, z); w.add(a); });
+  const n = 90; const pm = new THREE.InstancedMesh(new THREE.ConeGeometry(.05, .34, 4), M.std('#a88a3e', .9), n); const m4 = new THREE.Matrix4(); let s = 11; const r = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  for (let i = 0; i < n; i++) { m4.makeRotationZ((r() - .5) * .5); m4.setPosition((r() - .5) * 12, y0 + .15, -r() * 5 + 1.2); pm.setMatrixAt(i, m4); } w.add(pm);
+  return { y0, tick: t => { gs.material.opacity = .4 + .06 * Math.sin(t * 2); } }; }
+// medidor vertical de altura (regla con marcas) que se dibuja de arriba hacia abajo
+function _regla(w, x, yTop, yBot, z, txt) { const g = new THREE.Group(); w.add(g); const L = yTop - yBot; const bar = mesh(new THREE.BoxGeometry(.04, L, .02), new THREE.MeshBasicMaterial({ color: col('#ffffff'), transparent: true }), x, (yTop + yBot) / 2, z); bar.geometry.translate(0, L / 2, 0); bar.position.y = yBot; g.add(bar);
+  const marcas = []; for (let i = 0; i <= 8; i++) { const m_ = mesh(new THREE.BoxGeometry(i % 4 ? .12 : .24, .03, .02), new THREE.MeshBasicMaterial({ color: col('#ffffff'), transparent: true }), x, yBot + i / 8 * L, z); g.add(m_); marcas.push(m_); }
+  const lab = textoPlano(txt, { alto: .3, fondo: PAL.acento, color: '#101410' }); lab.position.set(x + .55, (yTop + yBot) / 2, z + .05); g.add(lab);
+  return k => { bar.scale.y = Math.max(.001, k); marcas.forEach((m_, i) => m_.material.opacity = (i / 8 <= k + .01) ? 1 : 0); bar.material.opacity = k > 0 ? 1 : 0; lab.material.opacity = win(k, .7, 1); lab.scale.setScalar(.6 + .4 * back(win(k, .7, 1))); }; }
+// jirafa / jirafaSolo {escalaJir (.5), alzar, mira (-.35), camina, base:true, seed}
+export function jirafaSolo(p = {}) { const w = new THREE.Group(); const k = _JIR(p, .5); k.position.set(p.dx ?? -.15, -1.45 + (p.alzar || 0), 0); k.rotation.y = p.mira ?? -.35; w.add(k); if (p.base !== false) _arenaBase(w, k.position.y, 1.5);
+  w.userData.tick = t => k.userData.pose(t, { camina: p.camina || 0, mastica: true }); return w; }
+// jirafaNace: sabana; la MAMÁ de pie y la CRÍA que cae desde casi 2 m (regla "2 M" que se dibuja), golpe con polvo, queda echada y se PARA tambaleando ({para: s}). {cae: s, para: s, texto}
+export function jirafaNace(p = {}) { const w = new THREE.Group(); const D = _sabana(w); const ma = _JIR(p, .78); ma.position.set(.15, -1.5, -.6); ma.rotation.y = -.25; w.add(ma);
+  const cr = jirafaModel({ cria: true, seed: (p.seed ?? 5) + 3 }); const SC = .46; cr.scale.setScalar(SC); w.add(cr); const tc = p.cae ?? .35, tp = p.para ?? 1.9;
+  ma.updateMatrixWorld(true); const ini = new THREE.Vector3(-.62, 1.85, 0); ma.localToWorld(ini); w.worldToLocal(ini); const fin = new THREE.Vector3(ini.x - .25, -1.5, ini.z + .9);
+  const regla = _regla(w, ini.x - 1.35, ini.y + .55, -1.5, ini.z + .5, p.texto1 || '2 M'); const polvo = []; for (let i = 0; i < 12; i++) { const s = glow('#e8d3a0', .5, 0); w.add(s); polvo.push(s); }
+  const lab = textoPlano(p.texto || '¡DE PIE!', { alto: .34, fondo: PAL.acento, color: '#101410' }); lab.position.set(fin.x + .4, .9, fin.z + .3); w.add(lab); const ch = chispasN(w, 14);
+  w.userData.tick = t => { _ocultaPiso(w); D.tick(t); ma.userData.pose(t, { cabeza: .55 + .1 * Math.sin(t), mira: .2 }); const kc = clamp((t - tc) / .55); const kf = kc * kc;
+    const yl = lerp(-1.5 + .03, -1.5 - .62 * SC * 1, 0); const echada = 1 - ease(win(t, tp, tp + 1.1)); const tamb = Math.sin(t * 14) * .08 * Math.sin(Math.PI * win(t, tp, tp + 1.1));
+    if (t < tc) { cr.position.copy(ini); cr.position.y -= 1.0 * SC; cr.rotation.set(0, -.4, 1.2); cr.visible = t > tc - .15; }
+    else if (kc < 1) { cr.visible = true; cr.position.lerpVectors(ini, fin, kf); cr.position.y = lerp(ini.y - 1.0 * SC, fin.y, kf); cr.rotation.set(0, -.4, 1.2 * (1 - kf)); }
+    else { cr.position.copy(fin); cr.position.y = -1.5 - 1.0 * SC * echada * .95 + Math.abs(Math.sin((t - tc - .55) * 9)) * .06 * Math.max(0, 1 - (t - tc - .55) * 2); cr.rotation.set(0, -.4, tamb * .6); }
+    cr.userData.patas.forEach((pt, i) => { pt.pv.rotation.z = (i < 2 ? -1 : 1) * 1.45 * (kc >= 1 ? echada : .3) + tamb; pt.rod.rotation.z = (i < 2 ? 1 : -1) * 2.3 * (kc >= 1 ? echada : .2); });
+    cr.userData.cuello.rotation.z = -.35 * echada + Math.sin(t * 2) * .05; cr.userData.orejas.forEach((o, i) => o.rotation.x = Math.sin(t * 3 + i) * .4);
+    regla(ease(win(t, .05, tc + .5))); const kp = clamp((t - tc - .5) / .7); polvo.forEach((s, i) => { const a = i / 12 * Math.PI * 2; s.position.set(fin.x + Math.cos(a) * kp * .9, -1.4 + kp * .25 * (i % 3), fin.z + Math.sin(a) * kp * .5); s.material.opacity = kp > 0 && kp < 1 ? .55 * (1 - kp) : 0; });
+    lab.material.opacity = win(t, tp + .9, tp + 1.2); lab.scale.setScalar(.6 + .4 * back(win(t, tp + .9, tp + 1.3))); animChispas(ch, tp + 1.0, t, fin.x, -.6, fin.z); }; return w; }
+// jirafaCuello: el cuello se vuelve transparente y adentro se encienden las 7 VÉRTEBRAS una por una con su número; letrero "7 VÉRTEBRAS" y "HASTA 25 CM". {abre: s}
+export function jirafaCuello(p = {}) { const w = new THREE.Group(); const D = _sabana(w); const k = _JIR(p, .74); k.position.set(-.9, -1.5, 0); k.rotation.y = -.2; w.add(k); const ta = p.abre ?? .5;
+  const nums = []; for (let i = 0; i < 7; i++) { const n_ = textoPlano(String(i + 1), { alto: .2, fondo: '#ffffff', color: '#101410' }); w.add(n_); nums.push(n_); }
+  const l1 = textoPlano(p.texto || '7 VÉRTEBRAS', { alto: .32, fondo: PAL.acento, color: '#101410' }); l1.position.set(1.05, 2.25, .4); w.add(l1); const l2 = textoPlano(p.texto2 || 'HASTA 25 CM C/U', { alto: .24, fondo: '#ffffff', color: '#101410' }); l2.position.set(1.05, 1.7, .4); w.add(l2); const v = new THREE.Vector3();
+  w.userData.tick = t => { _ocultaPiso(w); D.tick(t); k.userData.pose(t, { mastica: true, mira: .1 }); const ka = ease(win(t, ta, ta + .5)); const n = clamp((t - ta - .3) / 1.6) * 7; k.userData.vertebras(ka, n);
+    k.updateMatrixWorld(true); k.userData.vertPos.forEach((vv, i) => { vv.getWorldPosition(v); w.worldToLocal(v); nums[i].position.set(v.x + .42, v.y, v.z + .45); nums[i].material.opacity = clamp(n - i) * ka; nums[i].scale.setScalar(.6 + .4 * back(clamp((n - i) * 1.5))); });
+    l1.material.opacity = win(t, ta + 2.0, ta + 2.3); l1.scale.setScalar(.6 + .4 * back(win(t, ta + 2.0, ta + 2.4))); l2.material.opacity = win(t, ta + 2.4, ta + 2.7); }; return w; }
+// jirafaLengua: primer plano de la cabeza junto a una rama de acacia: la LENGUA morado-azulada sale, mide "45 CM" (línea que se dibuja) y se enrosca en las hojas. {sale: s}
+export function jirafaLengua(p = {}) { const w = new THREE.Group(); const D = _sabana(w); const k = jirafaModel({ seed: p.seed }); const S = p.escalaJir || 2.0; k.scale.setScalar(S); k.rotation.y = -.25; w.add(k); k.updateMatrixWorld(true); const cw = new THREE.Vector3(); k.userData.cab.getWorldPosition(cw); k.position.set(-cw.x - .9, -cw.y + .55, -cw.z); const ts = p.sale ?? .6;
+  const rama = new THREE.Group(); rama.position.set(.85, -.25, .1); w.add(rama); rama.add(barraEntre(new THREE.Vector3(1.8, .5, -.2), new THREE.Vector3(-.1, -.05, 0), .035, M.std('#4a3424', .9)));
+  const hojas = []; for (let i = 0; i < 26; i++) { const h = mesh(new THREE.SphereGeometry(.07, 8, 6), M.std(['#4f8a35', '#3d7428', '#69a34a'][i % 3], .8), (i % 13) * .14 - .05, .02 + (i % 13) * .028 + (i < 13 ? .09 : -.08), (i < 13 ? .06 : -.06)); h.scale.set(1.4, .5, .8); rama.add(h); hojas.push(h); }
+  [0, 1, 2, 3].forEach(i => { const es = mesh(new THREE.ConeGeometry(.015, .12, 5), M.std('#f2ead8', .6), i * .4 + .1, .0 + i * .08, .0); es.rotation.z = -1.2; rama.add(es); });
+  const lin = mesh(new THREE.BoxGeometry(1, .025, .02), new THREE.MeshBasicMaterial({ color: col('#ffffff'), transparent: true }), 0, 0, 0); lin.geometry.translate(.5, 0, 0); w.add(lin); const lab = textoPlano(p.texto || '45 CM', { alto: .3, fondo: PAL.acento, color: '#101410' }); w.add(lab);
+  const lab2 = textoPlano(p.texto2 || 'MORADO AZULADA', { alto: .22, fondo: '#ffffff', color: '#101410' }); lab2.position.set(-.6, 1.65, .6); w.add(lab2); const b = new THREE.Vector3();
+  w.userData.tick = t => { _ocultaPiso(w); D.tick(t); k.userData.pose(t, { mira: .05 }); const kl = ease(win(t, ts, ts + .6)); const ke = ease(win(t, ts + .7, ts + 1.3)) * (1 - ease(win(t, ts + 2.4, ts + 2.9)) * .6); k.userData.lengua(kl * (1 - .25 * ease(win(t, ts + 2.4, ts + 2.9))), ke);
+    rama.rotation.z = -ke * .08 + Math.sin(t * 1.5) * .02; k.userData.lenguaG.getWorldPosition(b); w.worldToLocal(b); lin.position.set(b.x, b.y - .32, b.z + .3); lin.scale.x = Math.max(.001, 1.25 * ease(win(t, ts + .5, ts + 1.0))); lin.material.opacity = win(t, ts + .45, ts + .6);
+    lab.position.set(b.x + .62, b.y - .62, b.z + .35); lab.material.opacity = win(t, ts + .9, ts + 1.2); lab.scale.setScalar(.6 + .4 * back(win(t, ts + .9, ts + 1.3))); lab2.material.opacity = win(t, ts + 1.4, ts + 1.7); }; return w; }
+// jirafaManchas: 3 jirafas con patrones distintos; un anillo de escáner pasa por cada una y le pone su etiqueta ÚNICA ✓; al final "NO HAY DOS IGUALES". {seeds:[3]}
+export function jirafaManchas(p = {}) { const w = new THREE.Group(); const D = _sabana(w, { tarde: !!p.tarde }); const sd = p.seeds || [2, 9, 17];
+  const J = sd.map((s, i) => { const k = jirafaModel({ seed: s }); k.scale.setScalar(.5); k.position.set(-1.65 + i * 1.5, -1.5, -.2 - (i % 2) * .5); k.rotation.y = -.5 + i * .12; w.add(k); return k; });
+  const anillo = mesh(new THREE.TorusGeometry(.5, .025, 8, 40), new THREE.MeshBasicMaterial({ color: col(PAL.acento), transparent: true, opacity: 0, toneMapped: false }), 0, 0, 0); w.add(anillo);
+  const tags = J.map((k, i) => { const tg = textoPlano(`#${i + 1} ÚNICA`, { alto: .2, fondo: '#ffffff', color: '#101410' }); tg.position.set(k.position.x + .05 - (i - 1) * .12, .75, .6); w.add(tg); return tg; });
+  const lab = textoPlano(p.texto || 'NO HAY DOS IGUALES', { alto: .3, fondo: PAL.acento, color: '#101410' }); lab.position.set(0, -.95, 1.0); w.add(lab); const dt = p.paso || .55;
+  w.userData.tick = t => { _ocultaPiso(w); D.tick(t); J.forEach((k, i) => k.userData.pose(t + i, { mastica: true, cabeza: i === 1 ? .3 : 0, mira: Math.sin(t * .7 + i) * .1 })); const ii = Math.min(2, Math.floor(Math.max(0, t - .3) / dt)); const ph = ((t - .3) % dt) / dt;
+    if (t > .3 && t < .3 + dt * 3) { anillo.material.opacity = .9 * Math.sin(Math.PI * ph); anillo.position.set(J[ii].position.x + .15, -1.3 + ph * 2.6, J[ii].position.z + .4); anillo.rotation.x = Math.PI / 2; anillo.scale.setScalar(1.2); } else anillo.material.opacity = 0;
+    tags.forEach((tg, i) => { const t0 = .3 + dt * (i + .8); tg.material.opacity = win(t, t0, t0 + .2); tg.scale.setScalar(.6 + .4 * back(win(t, t0, t0 + .3))); }); const tl = .3 + dt * 3.3; lab.material.opacity = win(t, tl, tl + .3); lab.scale.setScalar(.6 + .4 * back(win(t, tl, tl + .4))); }; return w; }
+// anillo de tiempo bajo el agua (60 puntos que se llenan + texto al centro), reutilizable
+function _anilloTiempo(w, txt, x, y, z, R = .8) { const N = 60, pts = []; for (let i = 0; i < N; i++) { const s = glow(PAL.acento, .2, 0); const a = Math.PI / 2 - i / N * Math.PI * 2; s.position.set(x + Math.cos(a) * R, y + Math.sin(a) * R, z); w.add(s); pts.push(s); }
+  const tp = textoPlano(txt, { alto: .36, fondo: '#ffffff', color: '#101410' }); tp.position.set(x, y, z + .05); w.add(tp); return (k, a = 1) => { pts.forEach((s, i) => { const on = i / N < k; s.material.opacity = (on ? .95 : .15) * a; s.scale.setScalar(on ? .22 : .14); }); tp.material.opacity = a; }; }
+// pinguinoBucea: PINGÜINO EMPERADOR buceando bajo el hielo (techo de hielo con huecos de luz): nada de lado aleteando con estela de burbujas, peces que huyen y anillo "20 MIN"
+export function pinguinoBucea(p = {}) { const w = new THREE.Group(); const tk = _fondoMar(w); const hielo = mesh(new THREE.BoxGeometry(22, .5, 6), new THREE.MeshPhysicalMaterial({ color: col('#e6f6ff'), roughness: .25, clearcoat: .8, envMap: ENV, transparent: true, opacity: .92 }), 0, 3.4, -1.5); w.add(hielo);
+  const pg = pinguinoModel({ emperador: true }); pg.scale.setScalar(p.escalaPing || 1.05); w.add(pg); const bg = new THREE.Group(); w.add(bg); const bub = burbujas(bg, 14, .35);
+  const peces = []; for (let i = 0; i < 7; i++) { const f = new THREE.Group(); const cu = mesh(new THREE.SphereGeometry(.09, 10, 8), M.std('#c8d8e8', .3, .6), 0, 0, 0); cu.scale.set(1.8, .7, .5); f.add(cu); const co = mesh(new THREE.ConeGeometry(.06, .12, 4), M.std('#a8bccc', .4, .5), -.18, 0, 0); co.rotation.z = Math.PI / 2; f.add(co); w.add(f); peces.push(f); }
+  const anillo = _anilloTiempo(w, p.texto || '20 MIN', .75, 1.55, .6, .62);
+  w.userData.tick = t => { tk(t); const x = lerp(-1.6, .9, ease(clamp(t / 4))); pg.position.set(x - .9, -.55 + Math.sin(t * 2) * .12, .1); pg.rotation.set(0, 0, -Math.PI / 2 + .12 + Math.sin(t * 2) * .05); pg.userData.pose(t, { aletas: 1, mira: Math.sin(t * 1.3) * .2 });
+    bg.position.set(pg.position.x - 1.0, pg.position.y + .1, 0); bub(t * 1.4); peces.forEach((f, i) => { const hu = clamp((t - .6 - i * .1) / 1.5); f.position.set(1.0 + (i % 3) * .3 + hu * 2.5, -.9 + (i % 4) * .35 + hu * (i % 2 ? .6 : -.4), -.4 + (i % 2) * .3); f.rotation.z = (i % 2 ? .3 : -.2) * hu; });
+    anillo(win(t, .4, (p.dur || 3.2)), win(t, .2, .5)); }; return w; }
+// tortugaDuerme: TORTUGA MARINA descansando en el fondo, debajo de una roca, con los ojos cerrados; suben "z" y un anillo de tiempo "HORAS" se llena
+export function tortugaDuerme(p = {}) { const w = new THREE.Group(); const tk = _fondoMar(w); const roca = mesh(new THREE.DodecahedronGeometry(1.6, 1), M.std('#5c5a55', .95), -.6, -1.2, -1.6); roca.scale.set(1.8, .7, 1); w.add(roca);
+  const tt = tortugaModel(p); tt.scale.setScalar(p.escalaTortuga || .8); tt.position.set(-.3, -1.6, .3); tt.rotation.set(.12, -.5, 0); w.add(tt);
+  const zs = []; for (let i = 0; i < 3; i++) { const z_ = textoPlano('z', { alto: .26 - i * .04, fondo: '#ffffff', color: '#101410' }); w.add(z_); zs.push(z_); } const anillo = _anilloTiempo(w, p.texto || 'HORAS', .75, 1.55, .6, .62);
+  w.userData.tick = t => { tk(t); tt.userData.pose(t * .25, { nada: 0 }); tt.position.y = -1.6 + Math.sin(t * .8) * .02; zs.forEach((z_, i) => { const ph = ((t * .45) + i / 3) % 1; z_.position.set(.35 + ph * .5, -.9 + ph * 1.1, .7); z_.material.opacity = Math.sin(Math.PI * ph) * win(t, .2, .5); }); anillo(win(t, .4, (p.dur || 3.4)), win(t, .2, .5)); }; return w; }
+Object.assign(OBJETOS, { jirafa: p => jirafaSolo(p), jirafaSolo: p => jirafaSolo(p), jirafaNace: p => jirafaNace(p), jirafaCuello: p => jirafaCuello(p), jirafaLengua: p => jirafaLengua(p), jirafaManchas: p => jirafaManchas(p), pinguinoBucea: p => pinguinoBucea(p), tortugaDuerme: p => tortugaDuerme(p) });
+const _sfxJirafa = (st, d, p) => { const o = p.objeto || p.heroe || p.a || p.b; const e = []; if (typeof o !== 'string') return e;
+  if (o === 'jirafaNace') { const tc = p.cae ?? .35, tp = p.para ?? 1.9; e.push({ t: st + tc, tipo: 'whoosh' }, { t: st + tc + .55, tipo: 'golpe' }, { t: st + tp + 1.0, tipo: 'pop' }, { t: st + tp + 1.05, tipo: 'ding' }); }
+  if (o === 'jirafaCuello') { const ta = p.abre ?? .5; e.push({ t: st + ta, tipo: 'powerup' }); for (let i = 0; i < 7; i++) e.push({ t: st + ta + .3 + i * 1.6 / 7, tipo: 'beep2' }); }
+  if (o === 'jirafaLengua') e.push({ t: st + (p.sale ?? .6), tipo: 'whoosh' }, { t: st + (p.sale ?? .6) + .9, tipo: 'pop' });
+  if (o === 'jirafaManchas') for (let i = 0; i < 3; i++) e.push({ t: st + .3 + (p.paso || .55) * (i + .8), tipo: 'beep2' });
+  if (o === 'pinguinoBucea' || o === 'tortugaDuerme') e.push({ t: st + .1, tipo: 'burbujas' }, { t: st + .3, tipo: 'splash' });
+  return e; };
+['dato', 'gancho', 'comentario', 'sello', 'quiz', 'persona', 'pedestal', 'versus', 'contador', 'botones'].forEach(n => { const prev = SFX[n]; SFX[n] = (st, d, p) => [...(prev ? prev(st, d, p) : []), ..._sfxJirafa(st, d, p)]; });
+Object.assign(API, { jirafaModel, jirafaSolo, jirafaNace, jirafaCuello, jirafaLengua, jirafaManchas, texJirafa, acacia, pinguinoBucea, tortugaDuerme }); // (2026-12-26)

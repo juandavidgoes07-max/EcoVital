@@ -1,0 +1,595 @@
+{
+ "formato": "v2",
+ "tipo": "tip",
+ "paleta": "menta",
+ "marca": false,
+ "pasos": 4,
+ "resaltar": [
+  "respirar",
+  "chigüiro",
+  "armadillo",
+  "pingüino",
+  "tortuga",
+  "horas",
+  "minutos",
+  "fondo"
+ ],
+ "scenes": [
+  {
+   "id": "r1",
+   "plantilla": "gancho",
+   "paso": 0,
+   "text": "¿Cuánto aguantas sin respirar? Estos cuatro animales te ganan, y el número uno por horas.",
+   "p": {
+    "heroe": "tortuga",
+    "titulo": "¿Cuánto aguantas <b>sin respirar</b>?",
+    "giroHeroe": 0
+   }
+  },
+  {
+   "id": "r2",
+   "plantilla": "sello",
+   "paso": 4,
+   "text": "Número cuatro: el chigüiro. Se esconde bajo el agua hasta cinco minutos.",
+   "p": {
+    "heroe": "chiguiro",
+    "base": false,
+    "texto": "5 MIN",
+    "tipo": "realidad",
+    "frase": "Chigüiro: hasta <b>5 minutos</b>",
+    "giroHeroe": 0
+   }
+  },
+  {
+   "id": "r3",
+   "plantilla": "dato",
+   "paso": 3,
+   "text": "Número tres: el armadillo. Aguanta unos seis minutos sin respirar.",
+   "p": {
+    "objeto": "armadilloRio",
+    "escala": 1.0,
+    "y": 1.4,
+    "giro": 0
+   }
+  },
+  {
+   "id": "r4",
+   "plantilla": "persona",
+   "paso": 3,
+   "text": "Y para cruzar un río, a veces ni nada: camina por el fondo hasta la otra orilla.",
+   "p": {
+    "escenario": "habitacion",
+    "accion": "sorpresa",
+    "persona": {
+     "tono": 1,
+     "peinado": "moño",
+     "ropa": "#1d4ed8",
+     "pelo": "#2a1a10"
+    },
+    "objeto": "armadillo",
+    "objetoPos": [
+     -1.0,
+     1.0,
+     1.4
+    ],
+    "objetoEscala": 0.6,
+    "lado": 0.9,
+    "sticker": "¡POR EL FONDO! 🫧",
+    "stickerY": 1720,
+    "stickerT": 0.6
+   }
+  },
+  {
+   "id": "r5",
+   "plantilla": "dato",
+   "paso": 2,
+   "text": "Número dos: el pingüino emperador. Bucea bajo el hielo y aguanta unos veinte minutos.",
+   "p": {
+    "objeto": "pinguinoBucea",
+    "escala": 1.0,
+    "y": 1.4,
+    "giro": 0
+   }
+  },
+  {
+   "id": "r6",
+   "plantilla": "contador",
+   "paso": 2,
+   "text": "Y en ese tiempo baja a más de quinientos metros persiguiendo peces y calamares.",
+   "p": {
+    "numero": "500",
+    "palabra": "METROS",
+    "etiqueta": "de profundidad 🐧"
+   }
+  },
+  {
+   "id": "r7",
+   "plantilla": "quiz",
+   "paso": 1,
+   "text": "¿Y el número uno? ¿La tortuga marina, el delfín o el pulpo?",
+   "p": {
+    "pregunta": "¿Quién es el <b>número 1</b>?",
+    "opciones": [
+     "Tortuga marina",
+     "Delfín",
+     "Pulpo"
+    ],
+    "correcta": 0,
+    "heroe": "tortuga"
+   }
+  },
+  {
+   "id": "r8",
+   "plantilla": "dato",
+   "paso": 1,
+   "text": "La tortuga marina: comiendo aguanta hasta cuarenta minutos, y durmiendo, varias horas.",
+   "p": {
+    "objeto": "tortugaDuerme",
+    "escala": 1.0,
+    "y": 1.4,
+    "giro": 0
+   }
+  },
+  {
+   "id": "r9",
+   "plantilla": "comentario",
+   "paso": 1,
+   "text": "¿Y tú cuánto aguantaste? Déjame un no sabía si la tortuga te sorprendió.",
+   "p": {
+    "heroe": "tortuga",
+    "palabra": "NO SABÍA",
+    "giroHeroe": 0
+   }
+  }
+ ],
+ "durations": [
+  4.062,
+  3.878,
+  3.683,
+  3.405,
+  4.52,
+  3.519,
+  3.074,
+  3.995,
+  3.752
+ ],
+ "words": [
+  [
+   {
+    "s": 0.0,
+    "e": 0.36
+   },
+   {
+    "s": 0.36,
+    "e": 0.62
+   },
+   {
+    "s": 0.62,
+    "e": 0.76
+   },
+   {
+    "s": 0.76,
+    "e": 1.26
+   },
+   {
+    "s": 1.62,
+    "e": 1.92
+   },
+   {
+    "s": 1.92,
+    "e": 2.06
+   },
+   {
+    "s": 2.06,
+    "e": 2.36
+   },
+   {
+    "s": 2.36,
+    "e": 2.58
+   },
+   {
+    "s": 2.58,
+    "e": 2.88
+   },
+   {
+    "s": 2.88,
+    "e": 2.98
+   },
+   {
+    "s": 2.98,
+    "e": 3.08
+   },
+   {
+    "s": 3.08,
+    "e": 3.22
+   },
+   {
+    "s": 3.22,
+    "e": 3.46
+   },
+   {
+    "s": 3.46,
+    "e": 3.7
+   },
+   {
+    "s": 3.7,
+    "e": 3.86
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.42
+   },
+   {
+    "s": 0.42,
+    "e": 0.68
+   },
+   {
+    "s": 1.0,
+    "e": 1.16
+   },
+   {
+    "s": 1.16,
+    "e": 1.58
+   },
+   {
+    "s": 1.82,
+    "e": 2.04
+   },
+   {
+    "s": 2.04,
+    "e": 2.34
+   },
+   {
+    "s": 2.34,
+    "e": 2.5
+   },
+   {
+    "s": 2.5,
+    "e": 2.64
+   },
+   {
+    "s": 2.64,
+    "e": 2.84
+   },
+   {
+    "s": 2.84,
+    "e": 3.08
+   },
+   {
+    "s": 3.08,
+    "e": 3.34
+   },
+   {
+    "s": 3.34,
+    "e": 3.62
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.38
+   },
+   {
+    "s": 0.38,
+    "e": 0.6
+   },
+   {
+    "s": 0.84,
+    "e": 0.94
+   },
+   {
+    "s": 0.94,
+    "e": 1.42
+   },
+   {
+    "s": 1.76,
+    "e": 2.26
+   },
+   {
+    "s": 2.26,
+    "e": 2.38
+   },
+   {
+    "s": 2.38,
+    "e": 2.64
+   },
+   {
+    "s": 2.64,
+    "e": 2.94
+   },
+   {
+    "s": 2.94,
+    "e": 3.2
+   },
+   {
+    "s": 3.2,
+    "e": 3.66
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.16
+   },
+   {
+    "s": 0.16,
+    "e": 0.32
+   },
+   {
+    "s": 0.32,
+    "e": 0.62
+   },
+   {
+    "s": 0.62,
+    "e": 0.72
+   },
+   {
+    "s": 0.72,
+    "e": 0.94
+   },
+   {
+    "s": 1.12,
+    "e": 1.16
+   },
+   {
+    "s": 1.16,
+    "e": 1.34
+   },
+   {
+    "s": 1.34,
+    "e": 1.54
+   },
+   {
+    "s": 1.54,
+    "e": 1.74
+   },
+   {
+    "s": 1.92,
+    "e": 2.16
+   },
+   {
+    "s": 2.16,
+    "e": 2.3
+   },
+   {
+    "s": 2.3,
+    "e": 2.4
+   },
+   {
+    "s": 2.4,
+    "e": 2.58
+   },
+   {
+    "s": 2.58,
+    "e": 2.76
+   },
+   {
+    "s": 2.76,
+    "e": 2.88
+   },
+   {
+    "s": 2.88,
+    "e": 2.98
+   },
+   {
+    "s": 2.98,
+    "e": 3.26
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.42
+   },
+   {
+    "s": 0.42,
+    "e": 0.6
+   },
+   {
+    "s": 0.9,
+    "e": 0.98
+   },
+   {
+    "s": 0.98,
+    "e": 1.38
+   },
+   {
+    "s": 1.38,
+    "e": 1.82
+   },
+   {
+    "s": 2.22,
+    "e": 2.6
+   },
+   {
+    "s": 2.6,
+    "e": 2.72
+   },
+   {
+    "s": 2.72,
+    "e": 2.86
+   },
+   {
+    "s": 2.86,
+    "e": 3.16
+   },
+   {
+    "s": 3.16,
+    "e": 3.28
+   },
+   {
+    "s": 3.28,
+    "e": 3.56
+   },
+   {
+    "s": 3.56,
+    "e": 3.7
+   },
+   {
+    "s": 3.7,
+    "e": 3.98
+   },
+   {
+    "s": 3.98,
+    "e": 4.28
+   }
+  ],
+  null,
+  [
+   {
+    "s": 0.0,
+    "e": 0.22
+   },
+   {
+    "s": 0.22,
+    "e": 0.3
+   },
+   {
+    "s": 0.3,
+    "e": 0.46
+   },
+   {
+    "s": 0.46,
+    "e": 0.7
+   },
+   {
+    "s": 1.04,
+    "e": 1.12
+   },
+   {
+    "s": 1.12,
+    "e": 1.44
+   },
+   {
+    "s": 1.44,
+    "e": 1.86
+   },
+   {
+    "s": 1.98,
+    "e": 2.04
+   },
+   {
+    "s": 2.04,
+    "e": 2.42
+   },
+   {
+    "s": 2.42,
+    "e": 2.54
+   },
+   {
+    "s": 2.54,
+    "e": 2.64
+   },
+   {
+    "s": 2.64,
+    "e": 2.94
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.18
+   },
+   {
+    "s": 0.18,
+    "e": 0.48
+   },
+   {
+    "s": 0.48,
+    "e": 0.88
+   },
+   {
+    "s": 1.04,
+    "e": 1.34
+   },
+   {
+    "s": 1.34,
+    "e": 1.58
+   },
+   {
+    "s": 1.58,
+    "e": 1.72
+   },
+   {
+    "s": 1.72,
+    "e": 1.9
+   },
+   {
+    "s": 1.9,
+    "e": 2.32
+   },
+   {
+    "s": 2.32,
+    "e": 2.76
+   },
+   {
+    "s": 2.76,
+    "e": 3.18
+   },
+   {
+    "s": 3.18,
+    "e": 3.52
+   },
+   {
+    "s": 3.52,
+    "e": 3.8
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.18
+   },
+   {
+    "s": 0.18,
+    "e": 0.28
+   },
+   {
+    "s": 0.28,
+    "e": 0.58
+   },
+   {
+    "s": 0.58,
+    "e": 1.0
+   },
+   {
+    "s": 1.2,
+    "e": 1.5
+   },
+   {
+    "s": 1.5,
+    "e": 2.12
+   },
+   {
+    "s": 2.12,
+    "e": 2.32
+   },
+   {
+    "s": 2.32,
+    "e": 2.58
+   },
+   {
+    "s": 2.58,
+    "e": 2.68
+   },
+   {
+    "s": 2.68,
+    "e": 2.76
+   },
+   {
+    "s": 2.76,
+    "e": 3.08
+   },
+   {
+    "s": 3.08,
+    "e": 3.18
+   },
+   {
+    "s": 3.18,
+    "e": 3.62
+   }
+  ]
+ ]
+}
