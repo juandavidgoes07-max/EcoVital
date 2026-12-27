@@ -1,0 +1,609 @@
+{
+ "formato": "v2",
+ "tipo": "tip",
+ "paleta": "noche",
+ "marca": false,
+ "resaltar": [
+  "monarca",
+  "nunca",
+  "ocho meses",
+  "semanas",
+  "kilómetros",
+  "sol",
+  "México",
+  "millones"
+ ],
+ "scenes": [
+  {
+   "id": "e1",
+   "plantilla": "dato",
+   "text": "Esta mariposa viaja casi cinco mil kilómetros hasta un lugar donde nunca ha estado.",
+   "p": {
+    "objeto": "monarcaArbol",
+    "escala": 1.0,
+    "y": 1.4,
+    "giro": 0,
+    "texto": "¿A DÓNDE VA?",
+    "texto2": false
+   }
+  },
+  {
+   "id": "e2",
+   "plantilla": "quiz",
+   "text": "Adivina: ¿cuánto vive la mariposa monarca que hace ese viaje? ¿Un mes, ocho meses o dos años?",
+   "p": {
+    "pregunta": "¿Cuánto <b>vive</b>?",
+    "opciones": [
+     "Un mes",
+     "Ocho meses",
+     "Dos años"
+    ],
+    "correcta": 1,
+    "heroe": "monarca",
+    "giroHeroe": 0,
+    "escalaMon": 0.9,
+    "alzar": 1.4
+   }
+  },
+  {
+   "id": "e3",
+   "plantilla": "dato",
+   "text": "Sus papás y sus abuelos vivieron unas pocas semanas. Ella puede vivir hasta ocho meses.",
+   "p": {
+    "objeto": "monarcaGeneraciones",
+    "escala": 1.0,
+    "y": 1.4,
+    "giro": 0,
+    "revela": 1.6
+   }
+  },
+  {
+   "id": "e4",
+   "plantilla": "contador",
+   "text": "Es la súper generación: vuela más de cuatro mil ochocientos kilómetros hacia el sur.",
+   "p": {
+    "numero": "4.800",
+    "size": 0.8,
+    "etiqueta": "kilómetros hasta México 🦋"
+   }
+  },
+  {
+   "id": "e5",
+   "plantilla": "dato",
+   "text": "Vuela unos ochenta kilómetros al día, y los científicos creen que se guía por el sol.",
+   "p": {
+    "objeto": "monarcaMapa",
+    "escala": 1.0,
+    "y": 1.4,
+    "giro": 0,
+    "viaja": 0.3,
+    "dur": 2.6,
+    "texto": "80 KM AL DÍA"
+   }
+  },
+  {
+   "id": "e6",
+   "plantilla": "persona",
+   "text": "Lo más loco: ninguna de esas mariposas había estado allá antes. Nadie les enseñó el camino.",
+   "p": {
+    "escenario": "oficina",
+    "accion": "sorpresa",
+    "persona": {
+     "tono": 4,
+     "peinado": "moño",
+     "barba": false,
+     "ropa": "#2a6f97",
+     "pelo": "#120c08"
+    },
+    "objeto": "monarca",
+    "objetoPos": [
+     -0.95,
+     2.35,
+     1.0
+    ],
+    "objetoEscala": 0.36,
+    "lado": 0.9,
+    "sticker": "¿SIN GPS? 🤯",
+    "stickerY": 1720,
+    "stickerT": 0.6
+   }
+  },
+  {
+   "id": "e7",
+   "plantilla": "dato",
+   "text": "Llegan a las montañas de México y se juntan por millones en los árboles de oyamel.",
+   "p": {
+    "objeto": "monarcaArbol",
+    "escala": 1.0,
+    "y": 1.4,
+    "giro": 0,
+    "texto": "MÉXICO",
+    "texto2": "MILLONES"
+   }
+  },
+  {
+   "id": "e8",
+   "plantilla": "sello",
+   "text": "Y no vuelven: el regreso al norte lo terminan sus hijos, nietos y bisnietos.",
+   "p": {
+    "heroe": "monarca",
+    "giroHeroe": 0,
+    "escalaMon": 0.8,
+    "texto": "NO VUELVEN",
+    "tipo": "realidad"
+   }
+  },
+  {
+   "id": "e9",
+   "plantilla": "comentario",
+   "text": "¿Sabías que viajan a un lugar donde nunca han estado? Déjame un no sabía aquí abajo.",
+   "p": {
+    "heroe": "monarca",
+    "giroHeroe": 0,
+    "escalaMon": 0.9,
+    "palabra": "NO SABÍA"
+   }
+  }
+ ],
+ "durations": [
+  3.773,
+  4.592,
+  4.081,
+  3.776,
+  3.385,
+  4.912,
+  4.084,
+  3.299,
+  3.463
+ ],
+ "words": [
+  [
+   {
+    "s": 0.0,
+    "e": 0.26
+   },
+   {
+    "s": 0.26,
+    "e": 0.72
+   },
+   {
+    "s": 0.72,
+    "e": 1.12
+   },
+   {
+    "s": 1.12,
+    "e": 1.26
+   },
+   {
+    "s": 1.26,
+    "e": 1.54
+   },
+   {
+    "s": 1.54,
+    "e": 1.74
+   },
+   {
+    "s": 1.74,
+    "e": 2.22
+   },
+   {
+    "s": 2.22,
+    "e": 2.48
+   },
+   {
+    "s": 2.48,
+    "e": 2.64
+   },
+   {
+    "s": 2.64,
+    "e": 2.84
+   },
+   {
+    "s": 2.84,
+    "e": 3.04
+   },
+   {
+    "s": 3.04,
+    "e": 3.28
+   },
+   {
+    "s": 3.28,
+    "e": 3.4
+   },
+   {
+    "s": 3.4,
+    "e": 3.58
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.48
+   },
+   {
+    "s": 0.48,
+    "e": 1.12
+   },
+   {
+    "s": 1.12,
+    "e": 1.22
+   },
+   {
+    "s": 1.22,
+    "e": 1.36
+   },
+   {
+    "s": 1.36,
+    "e": 1.7
+   },
+   {
+    "s": 1.7,
+    "e": 2.08
+   },
+   {
+    "s": 2.08,
+    "e": 2.2
+   },
+   {
+    "s": 2.2,
+    "e": 2.32
+   },
+   {
+    "s": 2.32,
+    "e": 2.46
+   },
+   {
+    "s": 2.46,
+    "e": 2.68
+   },
+   {
+    "s": 2.68,
+    "e": 3.22
+   },
+   {
+    "s": 3.22,
+    "e": 3.44
+   },
+   {
+    "s": 3.44,
+    "e": 3.82
+   },
+   {
+    "s": 3.82,
+    "e": 3.94
+   },
+   {
+    "s": 3.94,
+    "e": 4.14
+   },
+   {
+    "s": 4.14,
+    "e": 4.26
+   },
+   {
+    "s": 4.26,
+    "e": 4.42
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "s": 0.2,
+    "e": 0.62
+   },
+   {
+    "s": 0.62,
+    "e": 0.72
+   },
+   {
+    "s": 0.72,
+    "e": 0.82
+   },
+   {
+    "s": 0.82,
+    "e": 1.18
+   },
+   {
+    "s": 1.18,
+    "e": 1.46
+   },
+   {
+    "s": 1.46,
+    "e": 1.62
+   },
+   {
+    "s": 1.62,
+    "e": 1.92
+   },
+   {
+    "s": 1.92,
+    "e": 2.16
+   },
+   {
+    "s": 2.52,
+    "e": 2.76
+   },
+   {
+    "s": 2.76,
+    "e": 2.96
+   },
+   {
+    "s": 2.96,
+    "e": 3.18
+   },
+   {
+    "s": 3.18,
+    "e": 3.44
+   },
+   {
+    "s": 3.44,
+    "e": 3.64
+   },
+   {
+    "s": 3.64,
+    "e": 3.8
+   }
+  ],
+  null,
+  null,
+  [
+   {
+    "s": 0.0,
+    "e": 0.26
+   },
+   {
+    "s": 0.26,
+    "e": 0.44
+   },
+   {
+    "s": 0.44,
+    "e": 0.78
+   },
+   {
+    "s": 1.02,
+    "e": 1.34
+   },
+   {
+    "s": 1.34,
+    "e": 1.58
+   },
+   {
+    "s": 1.58,
+    "e": 1.72
+   },
+   {
+    "s": 1.72,
+    "e": 2.16
+   },
+   {
+    "s": 2.16,
+    "e": 2.38
+   },
+   {
+    "s": 2.38,
+    "e": 2.58
+   },
+   {
+    "s": 2.58,
+    "e": 2.8
+   },
+   {
+    "s": 2.8,
+    "e": 3.1
+   },
+   {
+    "s": 3.48,
+    "e": 3.76
+   },
+   {
+    "s": 3.76,
+    "e": 3.94
+   },
+   {
+    "s": 3.94,
+    "e": 4.34
+   },
+   {
+    "s": 4.34,
+    "e": 4.4
+   },
+   {
+    "s": 4.4,
+    "e": 4.58
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.36
+   },
+   {
+    "s": 0.36,
+    "e": 0.42
+   },
+   {
+    "s": 0.42,
+    "e": 0.52
+   },
+   {
+    "s": 0.52,
+    "e": 0.96
+   },
+   {
+    "s": 0.96,
+    "e": 1.04
+   },
+   {
+    "s": 1.04,
+    "e": 1.38
+   },
+   {
+    "s": 1.38,
+    "e": 1.84
+   },
+   {
+    "s": 1.84,
+    "e": 1.94
+   },
+   {
+    "s": 1.94,
+    "e": 2.26
+   },
+   {
+    "s": 2.26,
+    "e": 2.36
+   },
+   {
+    "s": 2.36,
+    "e": 2.6
+   },
+   {
+    "s": 2.6,
+    "e": 2.86
+   },
+   {
+    "s": 2.86,
+    "e": 2.96
+   },
+   {
+    "s": 2.96,
+    "e": 3.3
+   },
+   {
+    "s": 3.3,
+    "e": 3.4
+   },
+   {
+    "s": 3.4,
+    "e": 3.62
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "s": 0.2,
+    "e": 0.26
+   },
+   {
+    "s": 0.26,
+    "e": 0.58
+   },
+   {
+    "s": 0.72,
+    "e": 0.84
+   },
+   {
+    "s": 0.84,
+    "e": 1.1
+   },
+   {
+    "s": 1.1,
+    "e": 1.18
+   },
+   {
+    "s": 1.18,
+    "e": 1.38
+   },
+   {
+    "s": 1.38,
+    "e": 1.5
+   },
+   {
+    "s": 1.5,
+    "e": 1.82
+   },
+   {
+    "s": 1.82,
+    "e": 1.9
+   },
+   {
+    "s": 1.9,
+    "e": 2.12
+   },
+   {
+    "s": 2.32,
+    "e": 2.66
+   },
+   {
+    "s": 2.66,
+    "e": 2.74
+   },
+   {
+    "s": 2.74,
+    "e": 3.18
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.32
+   },
+   {
+    "s": 0.32,
+    "e": 0.44
+   },
+   {
+    "s": 0.44,
+    "e": 0.68
+   },
+   {
+    "s": 0.68,
+    "e": 0.76
+   },
+   {
+    "s": 0.76,
+    "e": 0.8
+   },
+   {
+    "s": 0.8,
+    "e": 0.94
+   },
+   {
+    "s": 0.94,
+    "e": 1.12
+   },
+   {
+    "s": 1.12,
+    "e": 1.3
+   },
+   {
+    "s": 1.3,
+    "e": 1.42
+   },
+   {
+    "s": 1.42,
+    "e": 1.72
+   },
+   {
+    "s": 2.04,
+    "e": 2.48
+   },
+   {
+    "s": 2.48,
+    "e": 2.62
+   },
+   {
+    "s": 2.62,
+    "e": 2.76
+   },
+   {
+    "s": 2.76,
+    "e": 3.0
+   },
+   {
+    "s": 3.0,
+    "e": 3.12
+   },
+   {
+    "s": 3.12,
+    "e": 3.28
+   }
+  ]
+ ]
+}

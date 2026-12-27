@@ -1,0 +1,665 @@
+{
+ "formato": "v2",
+ "tipo": "promo",
+ "paleta": "arena",
+ "marca": true,
+ "pasos": 3,
+ "resaltar": [
+  "concurso",
+  "2027",
+  "sudor",
+  "aluminio",
+  "poquito",
+  "seca",
+  "vidrio",
+  "lavanda",
+  "citronela",
+  "recibir"
+ ],
+ "scenes": [
+  {
+   "id": "e1",
+   "plantilla": "concurso",
+   "text": "Mi novio entró al concurso de fin de año: tres preguntas para empezar el 2027 oliendo rico.",
+   "paso": 0,
+   "p": {
+    "modo": "intro",
+    "letrero": "CONCURSO 2027",
+    "pregunta": "Concurso de <b style='color:#ffb21e'>fin de año</b>",
+    "persona": {
+     "tono": 3,
+     "peinado": "corto",
+     "barba": true,
+     "gafas": true,
+     "ropa": "#264653",
+     "pelo": "#1a120c"
+    },
+    "placa": "MI NOVIO",
+    "heroe": "frasco",
+    "aroma": "citronela",
+    "nivel": 1,
+    "niveles": [
+     "PREMIO",
+     "2",
+     "1"
+    ],
+    "sticker": "¡AL AIRE! 🎤",
+    "stickerY": 1560,
+    "stickerT": 0.8
+   }
+  },
+  {
+   "id": "e2",
+   "plantilla": "concurso",
+   "text": "Pregunta uno: ¿qué hace el antitranspirante con aluminio? Respondió: tapa el sudor. ¡Correcto!",
+   "paso": 1,
+   "p": {
+    "modo": "pregunta",
+    "pregunta": "¿Qué hace el <b style='color:#ffb21e'>antitranspirante</b>?",
+    "opciones": [
+     "Perfuma",
+     "Tapa el sudor",
+     "Hidrata",
+     "Nada"
+    ],
+    "correcta": 1,
+    "tElige": 0.5,
+    "revela": 0.74,
+    "persona": {
+     "tono": 3,
+     "peinado": "corto",
+     "barba": true,
+     "gafas": true,
+     "ropa": "#264653",
+     "pelo": "#1a120c"
+    },
+    "placa": "MI NOVIO",
+    "nivel": 1,
+    "niveles": [
+     "PREMIO",
+     "2",
+     "1"
+    ]
+   }
+  },
+  {
+   "id": "e3",
+   "plantilla": "versus",
+   "text": "En cambio, el natural no lleva aluminio: te deja sudar normal y cuida el olor.",
+   "paso": 1,
+   "p": {
+    "a": "aerosol",
+    "b": "frasco",
+    "etA": "Tapa el sudor",
+    "etB": "Cuida el olor",
+    "aromaB": "citronela"
+   }
+  },
+  {
+   "id": "e4",
+   "plantilla": "concurso",
+   "text": "Pregunta dos: ¿cuándo se aplica? Respondió: con la axila limpia y bien seca.",
+   "paso": 2,
+   "p": {
+    "modo": "pregunta",
+    "pregunta": "¿Cuándo se <b style='color:#ffb21e'>aplica</b>?",
+    "opciones": [
+     "Axila mojada",
+     "Sobre la ropa",
+     "Limpia y bien seca",
+     "En la noche"
+    ],
+    "correcta": 2,
+    "tElige": 0.48,
+    "revela": 0.72,
+    "persona": {
+     "tono": 3,
+     "peinado": "corto",
+     "barba": true,
+     "gafas": true,
+     "ropa": "#264653",
+     "pelo": "#1a120c"
+    },
+    "placa": "MI NOVIO",
+    "nivel": 2,
+    "niveles": [
+     "PREMIO",
+     "2",
+     "1"
+    ]
+   }
+  },
+  {
+   "id": "e5",
+   "plantilla": "persona",
+   "text": "Y solo un poquito en cada axila. Con eso le alcanza para todo el día.",
+   "paso": 2,
+   "p": {
+    "escenario": "baño",
+    "accion": "aplicar",
+    "frasco": true,
+    "aroma": "citronela",
+    "persona": {
+     "tono": 3,
+     "peinado": "corto",
+     "barba": true,
+     "gafas": true,
+     "ropa": "#264653",
+     "pelo": "#1a120c"
+    },
+    "sticker": "¡UN POQUITO! 🤏",
+    "stickerY": 1450
+   }
+  },
+  {
+   "id": "e6",
+   "plantilla": "concurso",
+   "text": "Pregunta final: ¿en qué viene? Usó el comodín y acertó: frasco de vidrio con tapa dorada.",
+   "paso": 3,
+   "p": {
+    "modo": "pregunta",
+    "pregunta": "¿En qué <b style='color:#ffb21e'>viene</b>?",
+    "opciones": [
+     "Aerosol",
+     "Frasco de vidrio",
+     "Bolsa",
+     "Tubo"
+    ],
+    "correcta": 1,
+    "comodin": "50:50",
+    "tComodin": 0.26,
+    "tElige": 0.55,
+    "revela": 0.76,
+    "persona": {
+     "tono": 3,
+     "peinado": "corto",
+     "barba": true,
+     "gafas": true,
+     "ropa": "#264653",
+     "pelo": "#1a120c"
+    },
+    "placa": "MI NOVIO",
+    "nivel": 3,
+    "niveles": [
+     "PREMIO",
+     "2",
+     "1"
+    ]
+   }
+  },
+  {
+   "id": "e7",
+   "plantilla": "ingredientes",
+   "text": "Su premio: lavanda con manzanilla, o citronela con árbol de té. Los dos, sin aluminio.",
+   "paso": 3,
+   "p": {
+    "aroma": "lavanda",
+    "chips": [
+     "💜 Lavanda",
+     "🌿 Citronela"
+    ]
+   }
+  },
+  {
+   "id": "e8",
+   "plantilla": "ascensor",
+   "text": "Lo enviamos a toda Colombia hasta tu puerta, y pagas cuando te llega.",
+   "paso": 3,
+   "p": {
+    "aroma": "lavanda",
+    "piso": 7,
+    "sticker": "PAGAS AL RECIBIR 💵",
+    "stickerY": 1730
+   }
+  },
+  {
+   "id": "e9",
+   "plantilla": "comentario",
+   "text": "Comenta lavanda o citronela, y etiqueta a quien empieza el 2027 oliendo rico.",
+   "paso": 3,
+   "p": {
+    "heroe": "frasco",
+    "aroma": "lavanda",
+    "palabra": "LAVANDA",
+    "encima": "¿LAVANDA o CITRONELA?"
+   }
+  }
+ ],
+ "durations": [
+  4.744,
+  4.572,
+  3.521,
+  3.992,
+  2.955,
+  4.232,
+  4.721,
+  3.803,
+  3.912
+ ],
+ "words": [
+  [
+   {
+    "s": 0.0,
+    "e": 0.22
+   },
+   {
+    "s": 0.22,
+    "e": 0.56
+   },
+   {
+    "s": 0.56,
+    "e": 0.94
+   },
+   {
+    "s": 0.94,
+    "e": 1.0
+   },
+   {
+    "s": 1.0,
+    "e": 1.36
+   },
+   {
+    "s": 1.36,
+    "e": 1.48
+   },
+   {
+    "s": 1.48,
+    "e": 1.56
+   },
+   {
+    "s": 1.56,
+    "e": 1.68
+   },
+   {
+    "s": 1.68,
+    "e": 1.88
+   },
+   {
+    "s": 2.1,
+    "e": 2.3
+   },
+   {
+    "s": 2.3,
+    "e": 2.58
+   },
+   {
+    "s": 2.58,
+    "e": 2.82
+   },
+   {
+    "s": 2.82,
+    "e": 3.04
+   },
+   {
+    "s": 3.04,
+    "e": 3.2
+   },
+   {
+    "s": 3.2,
+    "e": 3.86
+   },
+   {
+    "s": 3.86,
+    "e": 4.32
+   },
+   {
+    "s": 4.32,
+    "e": 4.48
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.42
+   },
+   {
+    "s": 0.42,
+    "e": 0.68
+   },
+   {
+    "s": 0.68,
+    "e": 0.98
+   },
+   {
+    "s": 0.98,
+    "e": 1.16
+   },
+   {
+    "s": 1.16,
+    "e": 1.28
+   },
+   {
+    "s": 1.28,
+    "e": 1.86
+   },
+   {
+    "s": 1.86,
+    "e": 1.98
+   },
+   {
+    "s": 1.98,
+    "e": 2.44
+   },
+   {
+    "s": 2.78,
+    "e": 3.18
+   },
+   {
+    "s": 3.36,
+    "e": 3.48
+   },
+   {
+    "s": 3.48,
+    "e": 3.6
+   },
+   {
+    "s": 3.6,
+    "e": 3.88
+   },
+   {
+    "s": 4.0,
+    "e": 4.44
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.22
+   },
+   {
+    "s": 0.22,
+    "e": 0.46
+   },
+   {
+    "s": 0.66,
+    "e": 0.74
+   },
+   {
+    "s": 0.74,
+    "e": 0.98
+   },
+   {
+    "s": 0.98,
+    "e": 1.16
+   },
+   {
+    "s": 1.16,
+    "e": 1.28
+   },
+   {
+    "s": 1.28,
+    "e": 1.72
+   },
+   {
+    "s": 1.84,
+    "e": 1.94
+   },
+   {
+    "s": 1.94,
+    "e": 2.1
+   },
+   {
+    "s": 2.1,
+    "e": 2.38
+   },
+   {
+    "s": 2.38,
+    "e": 2.62
+   },
+   {
+    "s": 2.62,
+    "e": 2.88
+   },
+   {
+    "s": 2.88,
+    "e": 3.12
+   },
+   {
+    "s": 3.12,
+    "e": 3.2
+   },
+   {
+    "s": 3.2,
+    "e": 3.38
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.4
+   },
+   {
+    "s": 0.4,
+    "e": 0.6
+   },
+   {
+    "s": 1.1,
+    "e": 1.4
+   },
+   {
+    "s": 1.4,
+    "e": 1.46
+   },
+   {
+    "s": 1.46,
+    "e": 1.82
+   },
+   {
+    "s": 2.08,
+    "e": 2.5
+   },
+   {
+    "s": 2.5,
+    "e": 2.72
+   },
+   {
+    "s": 2.72,
+    "e": 2.84
+   },
+   {
+    "s": 2.84,
+    "e": 3.04
+   },
+   {
+    "s": 3.04,
+    "e": 3.42
+   },
+   {
+    "s": 3.42,
+    "e": 3.5
+   },
+   {
+    "s": 3.5,
+    "e": 3.62
+   },
+   {
+    "s": 3.62,
+    "e": 3.9
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.18
+   },
+   {
+    "s": 0.18,
+    "e": 0.34
+   },
+   {
+    "s": 0.34,
+    "e": 0.46
+   },
+   {
+    "s": 0.46,
+    "e": 0.64
+   },
+   {
+    "s": 0.64,
+    "e": 0.84
+   },
+   {
+    "s": 0.84,
+    "e": 1.0
+   },
+   {
+    "s": 1.0,
+    "e": 1.36
+   },
+   {
+    "s": 1.62,
+    "e": 1.74
+   },
+   {
+    "s": 1.74,
+    "e": 1.86
+   },
+   {
+    "s": 1.86,
+    "e": 1.96
+   },
+   {
+    "s": 1.96,
+    "e": 2.26
+   },
+   {
+    "s": 2.26,
+    "e": 2.4
+   },
+   {
+    "s": 2.4,
+    "e": 2.58
+   },
+   {
+    "s": 2.58,
+    "e": 2.72
+   },
+   {
+    "s": 2.72,
+    "e": 2.84
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.44
+   },
+   {
+    "s": 0.44,
+    "e": 0.7
+   },
+   {
+    "s": 0.94,
+    "e": 1.06
+   },
+   {
+    "s": 1.06,
+    "e": 1.18
+   },
+   {
+    "s": 1.18,
+    "e": 1.44
+   },
+   {
+    "s": 1.66,
+    "e": 1.88
+   },
+   {
+    "s": 1.88,
+    "e": 1.9
+   },
+   {
+    "s": 1.9,
+    "e": 2.26
+   },
+   {
+    "s": 2.26,
+    "e": 2.38
+   },
+   {
+    "s": 2.38,
+    "e": 2.72
+   },
+   {
+    "s": 2.72,
+    "e": 3.1
+   },
+   {
+    "s": 3.1,
+    "e": 3.18
+   },
+   {
+    "s": 3.18,
+    "e": 3.46
+   },
+   {
+    "s": 3.46,
+    "e": 3.58
+   },
+   {
+    "s": 3.58,
+    "e": 3.76
+   },
+   {
+    "s": 3.76,
+    "e": 4.1
+   }
+  ],
+  null,
+  [
+   {
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "s": 0.2,
+    "e": 0.46
+   },
+   {
+    "s": 0.46,
+    "e": 0.6
+   },
+   {
+    "s": 0.6,
+    "e": 0.72
+   },
+   {
+    "s": 0.72,
+    "e": 1.08
+   },
+   {
+    "s": 1.08,
+    "e": 1.22
+   },
+   {
+    "s": 1.22,
+    "e": 1.34
+   },
+   {
+    "s": 1.34,
+    "e": 1.6
+   },
+   {
+    "s": 1.6,
+    "e": 1.92
+   },
+   {
+    "s": 1.92,
+    "e": 2.16
+   },
+   {
+    "s": 2.16,
+    "e": 2.28
+   },
+   {
+    "s": 2.28,
+    "e": 2.42
+   },
+   {
+    "s": 2.42,
+    "e": 2.64
+   }
+  ],
+  null
+ ]
+}
