@@ -1,0 +1,646 @@
+{
+ "formato": "v2",
+ "tipo": "tip",
+ "paleta": "menta",
+ "marca": false,
+ "resaltar": [
+  "machos",
+  "hembra",
+  "grande",
+  "anémona",
+  "moco",
+  "papá",
+  "huevos",
+  "comida"
+ ],
+ "scenes": [
+  {
+   "id": "t1",
+   "plantilla": "dato",
+   "text": "Todos estos peces nacen machos. Y en cada grupo, solo el más grande es la hembra.",
+   "p": {
+    "objeto": "payasoAnemona",
+    "escala": 1.0,
+    "y": 1.4,
+    "giro": 0,
+    "texto": "TODOS NACEN MACHOS",
+    "tl": 1.3
+   }
+  },
+  {
+   "id": "t2",
+   "plantilla": "quiz",
+   "text": "Adivina: si la hembra desaparece, ¿quién ocupa su lugar?",
+   "p": {
+    "pregunta": "¿Quién la <b>reemplaza</b>?",
+    "opciones": [
+     "Llega otra hembra",
+     "El macho más grande",
+     "Nadie"
+    ],
+    "correcta": 1,
+    "heroe": "payaso",
+    "giroHeroe": 0,
+    "escalaPez": 1.6,
+    "alzar": 1.6
+   }
+  },
+  {
+   "id": "t3",
+   "plantilla": "dato",
+   "text": "El macho más grande se convierte en hembra, y el que le sigue pasa a ser el macho.",
+   "p": {
+    "objeto": "payasoGrupo",
+    "escala": 1.0,
+    "y": 1.4,
+    "giro": 0,
+    "cambia": 1.2
+   }
+  },
+  {
+   "id": "t4",
+   "plantilla": "sello",
+   "text": "Sí: este pez puede pasar de macho a hembra durante su vida.",
+   "p": {
+    "heroe": "payaso",
+    "giroHeroe": 0,
+    "escalaPez": 1.5,
+    "texto": "CAMBIA",
+    "tipo": "realidad"
+   }
+  },
+  {
+   "id": "t5",
+   "plantilla": "dato",
+   "text": "Vive entre los tentáculos de una anémona que pican, pero una capa de moco lo protege.",
+   "p": {
+    "objeto": "payasoMoco",
+    "escala": 1.0,
+    "y": 1.4,
+    "giro": 0,
+    "moco": 1.0,
+    "texto": "CAPA DE MOCO",
+    "texto2": "NO LE PICA"
+   }
+  },
+  {
+   "id": "t6",
+   "plantilla": "persona",
+   "text": "Y no vive gratis: le lleva comida a la anémona, y le quita los parásitos.",
+   "p": {
+    "escenario": "gimnasio",
+    "accion": "sorpresa",
+    "persona": {
+     "tono": 2,
+     "peinado": "largo",
+     "barba": false,
+     "ropa": "#7c3aed",
+     "pelo": "#2a1a10"
+    },
+    "objeto": "payaso",
+    "objetoPos": [
+     -0.7,
+     1.55,
+     1.6
+    ],
+    "objetoEscala": 0.5,
+    "lado": 0.9,
+    "sticker": "¡SON SOCIOS! 🤝",
+    "stickerY": 1720,
+    "stickerT": 0.6
+   }
+  },
+  {
+   "id": "t7",
+   "plantilla": "dato",
+   "text": "Y el papá es el que cuida los huevos: los abanica con sus aletas y los vigila.",
+   "p": {
+    "objeto": "payasoHuevos",
+    "escala": 1.0,
+    "y": 1.4,
+    "giro": 0,
+    "texto": "PAPÁ",
+    "texto2": "LOS ABANICA"
+   }
+  },
+  {
+   "id": "t8",
+   "plantilla": "contador",
+   "text": "La mamá pone hasta mil huevos, y nacen entre seis y ocho días después.",
+   "p": {
+    "numero": "1.000",
+    "size": 0.85,
+    "etiqueta": "huevos en cada puesta 🐠"
+   }
+  },
+  {
+   "id": "t9",
+   "plantilla": "comentario",
+   "text": "Ahora ya sabes que este pez nace siendo macho. ¿Lo sabías? Déjame un no sabía aquí abajo.",
+   "p": {
+    "heroe": "payaso",
+    "giroHeroe": 0,
+    "escalaPez": 1.5,
+    "palabra": "NO SABÍA"
+   }
+  }
+ ],
+ "durations": [
+  4.016,
+  2.68,
+  3.61,
+  2.61,
+  3.428,
+  3.202,
+  3.632,
+  3.229,
+  3.674
+ ],
+ "words": [
+  [
+   {
+    "s": 0.0,
+    "e": 0.24
+   },
+   {
+    "s": 0.24,
+    "e": 0.54
+   },
+   {
+    "s": 0.54,
+    "e": 0.96
+   },
+   {
+    "s": 0.96,
+    "e": 1.28
+   },
+   {
+    "s": 1.28,
+    "e": 1.68
+   },
+   {
+    "s": 1.68,
+    "e": 2.0
+   },
+   {
+    "s": 2.0,
+    "e": 2.06
+   },
+   {
+    "s": 2.06,
+    "e": 2.2
+   },
+   {
+    "s": 2.2,
+    "e": 2.44
+   },
+   {
+    "s": 2.44,
+    "e": 2.84
+   },
+   {
+    "s": 2.84,
+    "e": 2.96
+   },
+   {
+    "s": 2.96,
+    "e": 3.06
+   },
+   {
+    "s": 3.06,
+    "e": 3.32
+   },
+   {
+    "s": 3.32,
+    "e": 3.54
+   },
+   {
+    "s": 3.54,
+    "e": 3.66
+   },
+   {
+    "s": 3.66,
+    "e": 3.9
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.5
+   },
+   {
+    "s": 0.84,
+    "e": 0.92
+   },
+   {
+    "s": 0.92,
+    "e": 1.04
+   },
+   {
+    "s": 1.04,
+    "e": 1.24
+   },
+   {
+    "s": 1.24,
+    "e": 1.78
+   },
+   {
+    "s": 1.9,
+    "e": 2.0
+   },
+   {
+    "s": 2.0,
+    "e": 2.3
+   },
+   {
+    "s": 2.3,
+    "e": 2.38
+   },
+   {
+    "s": 2.38,
+    "e": 2.56
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "s": 0.2,
+    "e": 0.44
+   },
+   {
+    "s": 0.44,
+    "e": 0.58
+   },
+   {
+    "s": 0.58,
+    "e": 0.84
+   },
+   {
+    "s": 0.84,
+    "e": 0.98
+   },
+   {
+    "s": 0.98,
+    "e": 1.34
+   },
+   {
+    "s": 1.34,
+    "e": 1.48
+   },
+   {
+    "s": 1.48,
+    "e": 1.8
+   },
+   {
+    "s": 1.8,
+    "e": 1.98
+   },
+   {
+    "s": 1.98,
+    "e": 2.06
+   },
+   {
+    "s": 2.06,
+    "e": 2.14
+   },
+   {
+    "s": 2.14,
+    "e": 2.26
+   },
+   {
+    "s": 2.26,
+    "e": 2.5
+   },
+   {
+    "s": 2.5,
+    "e": 2.92
+   },
+   {
+    "s": 2.92,
+    "e": 3.06
+   },
+   {
+    "s": 3.06,
+    "e": 3.2
+   },
+   {
+    "s": 3.2,
+    "e": 3.28
+   },
+   {
+    "s": 3.28,
+    "e": 3.58
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.28
+   },
+   {
+    "s": 0.48,
+    "e": 0.58
+   },
+   {
+    "s": 0.58,
+    "e": 0.84
+   },
+   {
+    "s": 0.84,
+    "e": 0.98
+   },
+   {
+    "s": 0.98,
+    "e": 1.2
+   },
+   {
+    "s": 1.2,
+    "e": 1.38
+   },
+   {
+    "s": 1.38,
+    "e": 1.66
+   },
+   {
+    "s": 1.66,
+    "e": 1.68
+   },
+   {
+    "s": 1.68,
+    "e": 1.88
+   },
+   {
+    "s": 1.88,
+    "e": 2.08
+   },
+   {
+    "s": 2.08,
+    "e": 2.28
+   },
+   {
+    "s": 2.28,
+    "e": 2.46
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.28
+   },
+   {
+    "s": 0.28,
+    "e": 0.4
+   },
+   {
+    "s": 0.4,
+    "e": 0.5
+   },
+   {
+    "s": 0.5,
+    "e": 0.94
+   },
+   {
+    "s": 0.94,
+    "e": 1.06
+   },
+   {
+    "s": 1.06,
+    "e": 1.16
+   },
+   {
+    "s": 1.16,
+    "e": 1.44
+   },
+   {
+    "s": 1.44,
+    "e": 1.54
+   },
+   {
+    "s": 1.54,
+    "e": 1.8
+   },
+   {
+    "s": 2.06,
+    "e": 2.2
+   },
+   {
+    "s": 2.2,
+    "e": 2.32
+   },
+   {
+    "s": 2.32,
+    "e": 2.6
+   },
+   {
+    "s": 2.6,
+    "e": 2.68
+   },
+   {
+    "s": 2.68,
+    "e": 2.88
+   },
+   {
+    "s": 2.88,
+    "e": 2.94
+   },
+   {
+    "s": 2.94,
+    "e": 3.32
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.18
+   },
+   {
+    "s": 0.18,
+    "e": 0.24
+   },
+   {
+    "s": 0.24,
+    "e": 0.34
+   },
+   {
+    "s": 0.34,
+    "e": 0.86
+   },
+   {
+    "s": 1.02,
+    "e": 1.14
+   },
+   {
+    "s": 1.14,
+    "e": 1.3
+   },
+   {
+    "s": 1.3,
+    "e": 1.52
+   },
+   {
+    "s": 1.52,
+    "e": 1.68
+   },
+   {
+    "s": 1.68,
+    "e": 1.74
+   },
+   {
+    "s": 1.74,
+    "e": 2.02
+   },
+   {
+    "s": 2.02,
+    "e": 2.22
+   },
+   {
+    "s": 2.22,
+    "e": 2.32
+   },
+   {
+    "s": 2.32,
+    "e": 2.5
+   },
+   {
+    "s": 2.5,
+    "e": 2.6
+   },
+   {
+    "s": 2.6,
+    "e": 3.02
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.18
+   },
+   {
+    "s": 0.18,
+    "e": 0.22
+   },
+   {
+    "s": 0.22,
+    "e": 0.54
+   },
+   {
+    "s": 0.54,
+    "e": 0.66
+   },
+   {
+    "s": 0.66,
+    "e": 0.76
+   },
+   {
+    "s": 0.76,
+    "e": 0.84
+   },
+   {
+    "s": 0.84,
+    "e": 1.06
+   },
+   {
+    "s": 1.06,
+    "e": 1.16
+   },
+   {
+    "s": 1.16,
+    "e": 1.5
+   },
+   {
+    "s": 1.78,
+    "e": 1.88
+   },
+   {
+    "s": 1.88,
+    "e": 2.24
+   },
+   {
+    "s": 2.24,
+    "e": 2.34
+   },
+   {
+    "s": 2.34,
+    "e": 2.44
+   },
+   {
+    "s": 2.44,
+    "e": 2.82
+   },
+   {
+    "s": 2.82,
+    "e": 3.04
+   },
+   {
+    "s": 3.04,
+    "e": 3.16
+   },
+   {
+    "s": 3.16,
+    "e": 3.52
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "s": 0.2,
+    "e": 0.48
+   },
+   {
+    "s": 0.48,
+    "e": 0.64
+   },
+   {
+    "s": 0.64,
+    "e": 0.78
+   },
+   {
+    "s": 0.78,
+    "e": 0.96
+   },
+   {
+    "s": 0.96,
+    "e": 1.32
+   },
+   {
+    "s": 1.32,
+    "e": 1.56
+   },
+   {
+    "s": 1.56,
+    "e": 1.8
+   },
+   {
+    "s": 1.8,
+    "e": 1.96
+   },
+   {
+    "s": 1.96,
+    "e": 2.22
+   },
+   {
+    "s": 2.22,
+    "e": 2.42
+   },
+   {
+    "s": 2.42,
+    "e": 2.62
+   },
+   {
+    "s": 2.62,
+    "e": 2.7
+   },
+   {
+    "s": 2.7,
+    "e": 2.96
+   }
+  ],
+  null
+ ]
+}

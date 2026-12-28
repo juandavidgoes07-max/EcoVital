@@ -325,6 +325,14 @@ def efectos(ev, dur, sr=44100):
             for k2, dt in enumerate([0, .07, .12]):
                 m = (t >= st + dt) & (t < st + dt + .04); tt = t[m] - st - dt
                 sig[m] += (.5 / (k2 + 1)) * np.exp(-tt * 160) * (np.sin(2 * np.pi * 2300 * tt) + .6 * rng.standard_normal(m.sum()))
+        elif e["tipo"] == "cajita":  # (2026-12-28) caja de música de la caja sorpresa: notas de campanita que suben y bajan (melodía original) mientras gira la manivela
+            L = e.get("d", 2.0); notas = (784, 659, 784, 880, 784, 659, 523, 587, 659, 784, 698, 587)
+            for j, kk in enumerate(np.arange(st, st + L, .17)):
+                f0 = notas[j % len(notas)]; m = (t >= kk) & (t < kk + .5); tt = t[m] - kk
+                sig[m] += .1 * np.exp(-tt * 7) * (np.sin(2 * np.pi * f0 * 2 * tt) + .4 * np.sin(2 * np.pi * f0 * 4.02 * tt) + .2 * np.sin(2 * np.pi * f0 * 6.1 * tt))
+        elif e["tipo"] == "resorte":  # (2026-12-28) ¡BOING! del resorte: tono que vibra y baja con cola + chasquido metálico
+            L = .9; m = (t >= st) & (t < st + L); tt = t[m] - st; f = 260 + 140 * np.exp(-tt * 3) * np.sin(2 * np.pi * 11 * tt) - 60 * tt; ph = 2 * np.pi * np.cumsum(f) / sr
+            sig[m] += .32 * np.exp(-tt * 3.2) * (np.sin(ph) + .35 * np.sin(2 * ph) + .2 * np.sin(3.01 * ph)) + .3 * rng.standard_normal(m.sum()) * np.exp(-tt * 90)
         elif e["tipo"] == "teclas":
             for kk in np.arange(st, st + e.get("d", 1), .11):
                 m = (t >= kk) & (t < kk + .03); sig[m] += .35 * rng.standard_normal(m.sum()) * np.exp(-(t[m] - kk) * 200)
