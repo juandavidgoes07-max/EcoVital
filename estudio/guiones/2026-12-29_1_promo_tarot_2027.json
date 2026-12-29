@@ -1,0 +1,616 @@
+{
+ "formato": "v2",
+ "tipo": "promo",
+ "paleta": "noche",
+ "pasos": 3,
+ "marca": true,
+ "resaltar": [
+  "cartas",
+  "2027",
+  "seca",
+  "poquito",
+  "aluminio",
+  "sudor",
+  "lavanda",
+  "pagas",
+  "citronela"
+ ],
+ "scenes": [
+  {
+   "id": "a1",
+   "plantilla": "tarot",
+   "paso": 0,
+   "text": "Le leí las cartas a mi novio para el 2027, y la última carta lo cambió todo.",
+   "p": {
+    "modo": "gancho",
+    "cartas": [
+     {
+      "titulo": "LA TOALLA",
+      "num": "I",
+      "icono": "toalla",
+      "fondo": "#cdefff"
+     },
+     {
+      "titulo": "EL ALUMINIO",
+      "num": "XIII",
+      "icono": "aerosol",
+      "fondo": "#e6e6ee"
+     },
+     {
+      "titulo": "LA LAVANDA",
+      "num": "XXI",
+      "icono": "frasco",
+      "fondo": "#eadcff"
+     }
+    ],
+    "persona": {
+     "tono": 1,
+     "peinado": "rizos",
+     "barba": true,
+     "ropa": "#2f7a5a",
+     "pelo": "#1a120c"
+    },
+    "accion": "pensar",
+    "titulo": "Sus cartas para el <b>2027</b> 🔮"
+   }
+  },
+  {
+   "id": "a2",
+   "plantilla": "quiz",
+   "paso": 0,
+   "text": "Adivina: ¿qué crees que le salió en la primera carta?",
+   "p": {
+    "pregunta": "¿Qué le salió en la <b>primera</b>?",
+    "opciones": [
+     "Un viaje ✈️",
+     "Oler rico 🌿"
+    ],
+    "correcta": 1,
+    "heroe": "bolaCristal",
+    "giroHeroe": 0,
+    "alzar": 0.75,
+    "escalaBola": 1.25
+   }
+  },
+  {
+   "id": "a3",
+   "plantilla": "tarot",
+   "paso": 1,
+   "text": "Carta uno, la toalla: en el 2027 se seca muy bien las axilas antes de aplicarlo.",
+   "p": {
+    "modo": "carta",
+    "n": 1,
+    "cartas": [
+     {
+      "titulo": "LA TOALLA",
+      "num": "I",
+      "icono": "toalla",
+      "fondo": "#cdefff"
+     },
+     {
+      "titulo": "EL ALUMINIO",
+      "num": "XIII",
+      "icono": "aerosol",
+      "fondo": "#e6e6ee"
+     },
+     {
+      "titulo": "LA LAVANDA",
+      "num": "XXI",
+      "icono": "frasco",
+      "fondo": "#eadcff"
+     }
+    ],
+    "persona": {
+     "tono": 1,
+     "peinado": "rizos",
+     "barba": true,
+     "ropa": "#2f7a5a",
+     "pelo": "#1a120c"
+    },
+    "accion": "sorpresa",
+    "sticker": "¡BIEN SECAS! 🧺"
+   }
+  },
+  {
+   "id": "a4",
+   "plantilla": "persona",
+   "paso": 1,
+   "text": "Después del baño, con la piel limpia, solo un poquito en cada axila.",
+   "p": {
+    "escenario": "baño",
+    "accion": "aplicar",
+    "frasco": true,
+    "aroma": "lavanda",
+    "persona": {
+     "tono": 1,
+     "peinado": "rizos",
+     "barba": true,
+     "ropa": "#2f7a5a",
+     "pelo": "#1a120c"
+    },
+    "sticker": "¡UN POQUITO! ✨",
+    "stickerY": 1700,
+    "stickerT": 0.7
+   }
+  },
+  {
+   "id": "a5",
+   "plantilla": "tarot",
+   "paso": 2,
+   "text": "Carta dos, al revés: el antitranspirante con aluminio se queda en el 2026.",
+   "p": {
+    "modo": "carta",
+    "n": 2,
+    "vistas": [
+     1
+    ],
+    "invertida": true,
+    "cartas": [
+     {
+      "titulo": "LA TOALLA",
+      "num": "I",
+      "icono": "toalla",
+      "fondo": "#cdefff"
+     },
+     {
+      "titulo": "EL ALUMINIO",
+      "num": "XIII",
+      "icono": "aerosol",
+      "fondo": "#e6e6ee"
+     },
+     {
+      "titulo": "LA LAVANDA",
+      "num": "XXI",
+      "icono": "frasco",
+      "fondo": "#eadcff"
+     }
+    ],
+    "persona": {
+     "tono": 1,
+     "peinado": "rizos",
+     "barba": true,
+     "ropa": "#2f7a5a",
+     "pelo": "#1a120c"
+    },
+    "accion": "señalar",
+    "sticker": "SE QUEDA EN 2026 ❌",
+    "stickerCls": "alerta"
+   }
+  },
+  {
+   "id": "a6",
+   "plantilla": "versus",
+   "paso": 2,
+   "text": "Porque el natural no tapa el sudor: te deja sudar, y cuida el olor.",
+   "p": {
+    "a": "frasco",
+    "b": "aerosol",
+    "aromaA": "lavanda",
+    "etA": "Cuida el olor 🌿",
+    "etB": "Tapa el sudor"
+   }
+  },
+  {
+   "id": "a7",
+   "plantilla": "tarot",
+   "paso": 3,
+   "text": "Y la tercera, la lavanda: su propio desodorante natural, sin aluminio.",
+   "p": {
+    "modo": "carta",
+    "n": 3,
+    "vistas": [
+     1,
+     2
+    ],
+    "invertidas": [
+     2
+    ],
+    "cartas": [
+     {
+      "titulo": "LA TOALLA",
+      "num": "I",
+      "icono": "toalla",
+      "fondo": "#cdefff"
+     },
+     {
+      "titulo": "EL ALUMINIO",
+      "num": "XIII",
+      "icono": "aerosol",
+      "fondo": "#e6e6ee"
+     },
+     {
+      "titulo": "LA LAVANDA",
+      "num": "XXI",
+      "icono": "frasco",
+      "fondo": "#eadcff"
+     }
+    ],
+    "persona": {
+     "tono": 1,
+     "peinado": "rizos",
+     "barba": true,
+     "ropa": "#2f7a5a",
+     "pelo": "#1a120c"
+    },
+    "accion": "celebrar",
+    "sticker": "SIN ALUMINIO 💜"
+   }
+  },
+  {
+   "id": "a8",
+   "plantilla": "tarot",
+   "paso": 3,
+   "text": "La bola de cristal ya lo vio llegando a tu casa. Lo enviamos a toda Colombia, y lo pagas cuando te llega a la puerta.",
+   "p": {
+    "modo": "cierre",
+    "aroma": "lavanda",
+    "sticker": "PAGAS AL RECIBIR 💵",
+    "stickerY": 1660,
+    "cae": 0.42
+   }
+  },
+  {
+   "id": "a9",
+   "plantilla": "comentario",
+   "paso": 3,
+   "text": "¿Y tú qué carta sacarías para el 2027? Comenta lavanda o citronela.",
+   "p": {
+    "heroe": "frasco2",
+    "palabra": "LAVANDA",
+    "encima": "¿Qué carta sacas tú? 🔮"
+   }
+  }
+ ],
+ "durations": [
+  3.879,
+  2.757,
+  4.052,
+  3.111,
+  3.824,
+  3.031,
+  3.176,
+  4.912,
+  3.626
+ ],
+ "words": [
+  [
+   {
+    "s": 0.0,
+    "e": 0.22
+   },
+   {
+    "s": 0.22,
+    "e": 0.4
+   },
+   {
+    "s": 0.4,
+    "e": 0.54
+   },
+   {
+    "s": 0.54,
+    "e": 0.82
+   },
+   {
+    "s": 0.82,
+    "e": 0.92
+   },
+   {
+    "s": 0.92,
+    "e": 1.0
+   },
+   {
+    "s": 1.0,
+    "e": 1.22
+   },
+   {
+    "s": 1.22,
+    "e": 1.36
+   },
+   {
+    "s": 1.36,
+    "e": 1.44
+   },
+   {
+    "s": 1.44,
+    "e": 2.12
+   },
+   {
+    "s": 2.12,
+    "e": 2.48
+   },
+   {
+    "s": 2.48,
+    "e": 2.56
+   },
+   {
+    "s": 2.56,
+    "e": 2.74
+   },
+   {
+    "s": 2.74,
+    "e": 3.1
+   },
+   {
+    "s": 3.1,
+    "e": 3.24
+   },
+   {
+    "s": 3.24,
+    "e": 3.52
+   },
+   {
+    "s": 3.52,
+    "e": 3.68
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.18
+   },
+   {
+    "s": 0.18,
+    "e": 0.48
+   },
+   {
+    "s": 0.86,
+    "e": 0.94
+   },
+   {
+    "s": 0.94,
+    "e": 1.14
+   },
+   {
+    "s": 1.14,
+    "e": 1.2
+   },
+   {
+    "s": 1.2,
+    "e": 1.3
+   },
+   {
+    "s": 1.3,
+    "e": 1.52
+   },
+   {
+    "s": 1.52,
+    "e": 1.6
+   },
+   {
+    "s": 1.6,
+    "e": 1.78
+   },
+   {
+    "s": 1.78,
+    "e": 2.06
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.3
+   },
+   {
+    "s": 0.3,
+    "e": 0.52
+   },
+   {
+    "s": 0.72,
+    "e": 0.8
+   },
+   {
+    "s": 0.8,
+    "e": 1.08
+   },
+   {
+    "s": 1.26,
+    "e": 1.34
+   },
+   {
+    "s": 1.34,
+    "e": 1.42
+   },
+   {
+    "s": 1.42,
+    "e": 2.04
+   },
+   {
+    "s": 2.04,
+    "e": 2.32
+   },
+   {
+    "s": 2.32,
+    "e": 2.52
+   },
+   {
+    "s": 2.52,
+    "e": 2.64
+   },
+   {
+    "s": 2.64,
+    "e": 2.78
+   },
+   {
+    "s": 2.78,
+    "e": 2.88
+   },
+   {
+    "s": 2.88,
+    "e": 3.26
+   },
+   {
+    "s": 3.26,
+    "e": 3.48
+   },
+   {
+    "s": 3.48,
+    "e": 3.58
+   },
+   {
+    "s": 3.58,
+    "e": 3.94
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.3
+   },
+   {
+    "s": 0.3,
+    "e": 0.52
+   },
+   {
+    "s": 0.52,
+    "e": 0.82
+   },
+   {
+    "s": 1.04,
+    "e": 1.06
+   },
+   {
+    "s": 1.06,
+    "e": 1.16
+   },
+   {
+    "s": 1.16,
+    "e": 1.28
+   },
+   {
+    "s": 1.28,
+    "e": 1.72
+   },
+   {
+    "s": 1.88,
+    "e": 2.0
+   },
+   {
+    "s": 2.0,
+    "e": 2.1
+   },
+   {
+    "s": 2.1,
+    "e": 2.32
+   },
+   {
+    "s": 2.32,
+    "e": 2.5
+   },
+   {
+    "s": 2.5,
+    "e": 2.66
+   },
+   {
+    "s": 2.66,
+    "e": 2.96
+   }
+  ],
+  null,
+  [
+   {
+    "s": 0.0,
+    "e": 0.26
+   },
+   {
+    "s": 0.26,
+    "e": 0.38
+   },
+   {
+    "s": 0.38,
+    "e": 0.62
+   },
+   {
+    "s": 0.62,
+    "e": 0.82
+   },
+   {
+    "s": 0.82,
+    "e": 1.0
+   },
+   {
+    "s": 1.0,
+    "e": 1.14
+   },
+   {
+    "s": 1.14,
+    "e": 1.48
+   },
+   {
+    "s": 1.62,
+    "e": 1.72
+   },
+   {
+    "s": 1.72,
+    "e": 1.92
+   },
+   {
+    "s": 1.92,
+    "e": 2.32
+   },
+   {
+    "s": 2.32,
+    "e": 2.46
+   },
+   {
+    "s": 2.46,
+    "e": 2.68
+   },
+   {
+    "s": 2.68,
+    "e": 2.76
+   },
+   {
+    "s": 2.76,
+    "e": 2.94
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.18
+   },
+   {
+    "s": 0.18,
+    "e": 0.24
+   },
+   {
+    "s": 0.24,
+    "e": 0.6
+   },
+   {
+    "s": 0.76,
+    "e": 0.84
+   },
+   {
+    "s": 0.84,
+    "e": 1.2
+   },
+   {
+    "s": 1.36,
+    "e": 1.46
+   },
+   {
+    "s": 1.46,
+    "e": 1.66
+   },
+   {
+    "s": 1.66,
+    "e": 2.14
+   },
+   {
+    "s": 2.14,
+    "e": 2.44
+   },
+   {
+    "s": 2.62,
+    "e": 2.72
+   },
+   {
+    "s": 2.72,
+    "e": 3.08
+   }
+  ],
+  null,
+  null
+ ]
+}

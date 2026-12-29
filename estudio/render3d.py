@@ -333,6 +333,14 @@ def efectos(ev, dur, sr=44100):
         elif e["tipo"] == "resorte":  # (2026-12-28) ¡BOING! del resorte: tono que vibra y baja con cola + chasquido metálico
             L = .9; m = (t >= st) & (t < st + L); tt = t[m] - st; f = 260 + 140 * np.exp(-tt * 3) * np.sin(2 * np.pi * 11 * tt) - 60 * tt; ph = 2 * np.pi * np.cumsum(f) / sr
             sig[m] += .32 * np.exp(-tt * 3.2) * (np.sin(ph) + .35 * np.sin(2 * ph) + .2 * np.sin(3.01 * ph)) + .3 * rng.standard_normal(m.sum()) * np.exp(-tt * 90)
+        elif e["tipo"] == "mistico":  # (2026-12-29) tarot: brillo místico = arpegio de arpa que sube (acorde menor con séptima) + campanitas con cola larga
+            for j, f0 in enumerate((440, 523.25, 659.25, 783.99, 880, 1046.5, 1318.5)):
+                kk = st + j * .07; m = (t >= kk) & (t < kk + 1.6); tt = t[m] - kk
+                sig[m] += .09 * np.exp(-tt * 2.6) * (np.sin(2 * np.pi * f0 * tt) + .3 * np.sin(2 * np.pi * f0 * 2.01 * tt)) * np.minimum(1, tt / .01)
+            m = (t >= st) & (t < st + 1.8); tt = t[m] - st; sig[m] += .03 * np.sin(2 * np.pi * 2093 * tt) * np.exp(-tt * 1.5) * (.5 + .5 * np.sin(2 * np.pi * 7 * tt))
+        elif e["tipo"] == "carta":  # (2026-12-29) carta de tarot que se voltea: roce de papel corto + chasquido
+            m = (t >= st) & (t < st + .16); tt = t[m] - st; n = rng.standard_normal(m.sum()); sig[m] += .35 * n * np.sin(np.pi * tt / .16) ** 2 * (.5 + .5 * np.sin(2 * np.pi * 60 * tt))
+            m = (t >= st + .15) & (t < st + .19); tt = t[m] - st - .15; sig[m] += .5 * np.exp(-tt * 220) * (np.sin(2 * np.pi * 1800 * tt) + .5 * rng.standard_normal(m.sum()))
         elif e["tipo"] == "teclas":
             for kk in np.arange(st, st + e.get("d", 1), .11):
                 m = (t >= kk) & (t < kk + .03); sig[m] += .35 * rng.standard_normal(m.sum()) * np.exp(-(t[m] - kk) * 200)
