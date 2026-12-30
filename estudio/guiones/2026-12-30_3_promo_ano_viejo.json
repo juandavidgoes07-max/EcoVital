@@ -1,0 +1,537 @@
+{
+ "formato": "v2",
+ "tipo": "promo",
+ "paleta": "noche",
+ "marca": true,
+ "pasos": 3,
+ "resaltar": [
+  "año",
+  "viejo",
+  "aluminio",
+  "sudor",
+  "mojada",
+  "seca",
+  "poquito",
+  "lavanda",
+  "citronela",
+  "pagas"
+ ],
+ "scenes": [
+  {
+   "id": "a1",
+   "plantilla": "anoViejo",
+   "paso": 0,
+   "text": "Mi novio armó su muñeco de año viejo, y le metió todo lo que se va con el 2026.",
+   "p": {
+    "modo": "gancho",
+    "texto": "SE VA CON EL 2026 👋",
+    "persona": {
+     "tono": 0,
+     "peinado": "corto",
+     "barba": true,
+     "ropa": "#2a9d8f",
+     "pelo": "#4a3020"
+    },
+    "accion": "señalar"
+   }
+  },
+  {
+   "id": "a2",
+   "plantilla": "quiz",
+   "paso": 0,
+   "text": "Adivina: ¿qué fue lo primero que le metió? ¿Sus medias rotas, o su antitranspirante?",
+   "p": {
+    "pregunta": "¿Qué le <b>metió</b> primero? 🤔",
+    "opciones": [
+     "Sus medias rotas",
+     "Su antitranspirante ✅"
+    ],
+    "correcta": 1,
+    "heroe": "aerosol"
+   }
+  },
+  {
+   "id": "a3",
+   "plantilla": "anoViejo",
+   "paso": 1,
+   "text": "Número uno: su antitranspirante con aluminio. Adiós a taparse el sudor.",
+   "p": {
+    "modo": "mete",
+    "objeto": "aerosol",
+    "escalaObj": 0.34,
+    "texto": "SE VA CON EL 2026",
+    "cartel": [
+     "ADIÓS",
+     "2026"
+    ],
+    "persona": {
+     "tono": 0,
+     "peinado": "corto",
+     "barba": true,
+     "ropa": "#2a9d8f",
+     "pelo": "#4a3020"
+    }
+   }
+  },
+  {
+   "id": "a4",
+   "plantilla": "versus",
+   "paso": 1,
+   "text": "El desodorante natural no tapa el sudor: te deja sudar, y se encarga del olor.",
+   "p": {
+    "a": "frasco",
+    "b": "aerosol",
+    "aromaA": "citronela",
+    "etA": "Cuida el olor 🌿",
+    "etB": "Tapa el sudor"
+   }
+  },
+  {
+   "id": "a5",
+   "plantilla": "anoViejo",
+   "paso": 2,
+   "text": "Número dos: la costumbre de echárselo con la axila mojada.",
+   "p": {
+    "modo": "mete",
+    "objeto": "toalla",
+    "escalaObj": 0.4,
+    "texto": "AXILA MOJADA: SE VA",
+    "persona": {
+     "tono": 0,
+     "peinado": "corto",
+     "barba": true,
+     "ropa": "#2a9d8f",
+     "pelo": "#4a3020"
+    }
+   }
+  },
+  {
+   "id": "a6",
+   "plantilla": "persona",
+   "paso": 2,
+   "text": "Ahora se seca muy bien, y se aplica solo un poquito en cada axila.",
+   "p": {
+    "escenario": "baño",
+    "accion": "aplicar",
+    "frasco": true,
+    "aroma": "citronela",
+    "persona": {
+     "tono": 0,
+     "peinado": "corto",
+     "barba": true,
+     "ropa": "#2a9d8f",
+     "pelo": "#4a3020"
+    },
+    "sticker": "¡BIEN SECA! ✨",
+    "stickerY": 1700,
+    "stickerT": 0.8
+   }
+  },
+  {
+   "id": "a7",
+   "plantilla": "anoViejo",
+   "paso": 3,
+   "text": "Y el tres: quiso meterle mi desodorante de lavanda, y el frasco se le salió del muñeco.",
+   "p": {
+    "modo": "salta",
+    "aroma": "lavanda",
+    "tm": 0.35,
+    "texto": "ESE SE QUEDA",
+    "sticker": "¡ESE NO! 🙅",
+    "stickerY": 1650,
+    "persona": {
+     "tono": 0,
+     "peinado": "corto",
+     "barba": true,
+     "ropa": "#2a9d8f",
+     "pelo": "#4a3020"
+    }
+   }
+  },
+  {
+   "id": "a8",
+   "plantilla": "anoViejo",
+   "paso": 3,
+   "text": "Que tu año nuevo huela rico. Lo enviamos a toda Colombia, y pagas cuando te llega a la puerta.",
+   "p": {
+    "modo": "cierre",
+    "aroma": "citronela",
+    "cae": 0.45,
+    "sticker": "PAGAS AL RECIBIR 💵",
+    "stickerY": 1420,
+    "titulo": "¡Feliz <b>2027</b>! 🎆"
+   }
+  },
+  {
+   "id": "a9",
+   "plantilla": "comentario",
+   "paso": 3,
+   "text": "Comenta lavanda o citronela, y cuéntame qué le metes tú a tu año viejo.",
+   "p": {
+    "heroe": "frasco2",
+    "palabra": "CITRONELA",
+    "encima": "¿Qué le metes a tu año viejo? 👇"
+   }
+  }
+ ],
+ "durations": [
+  4.417,
+  3.655,
+  3.489,
+  3.578,
+  3.344,
+  3.12,
+  4.474,
+  4.859,
+  3.39
+ ],
+ "words": [
+  [
+   {
+    "s": 0.0,
+    "e": 0.22
+   },
+   {
+    "s": 0.22,
+    "e": 0.6
+   },
+   {
+    "s": 0.6,
+    "e": 0.84
+   },
+   {
+    "s": 0.84,
+    "e": 0.94
+   },
+   {
+    "s": 0.94,
+    "e": 1.3
+   },
+   {
+    "s": 1.3,
+    "e": 1.42
+   },
+   {
+    "s": 1.42,
+    "e": 1.56
+   },
+   {
+    "s": 1.56,
+    "e": 1.96
+   },
+   {
+    "s": 1.96,
+    "e": 2.22
+   },
+   {
+    "s": 2.22,
+    "e": 2.32
+   },
+   {
+    "s": 2.32,
+    "e": 2.62
+   },
+   {
+    "s": 2.62,
+    "e": 2.84
+   },
+   {
+    "s": 2.84,
+    "e": 3.02
+   },
+   {
+    "s": 3.02,
+    "e": 3.12
+   },
+   {
+    "s": 3.12,
+    "e": 3.24
+   },
+   {
+    "s": 3.24,
+    "e": 3.34
+   },
+   {
+    "s": 3.34,
+    "e": 3.48
+   },
+   {
+    "s": 3.48,
+    "e": 3.54
+   },
+   {
+    "s": 3.54,
+    "e": 4.18
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.48
+   },
+   {
+    "s": 0.48,
+    "e": 0.7
+   },
+   {
+    "s": 0.7,
+    "e": 0.8
+   },
+   {
+    "s": 0.8,
+    "e": 0.86
+   },
+   {
+    "s": 0.86,
+    "e": 1.06
+   },
+   {
+    "s": 1.06,
+    "e": 1.2
+   },
+   {
+    "s": 1.2,
+    "e": 1.28
+   },
+   {
+    "s": 1.28,
+    "e": 1.5
+   },
+   {
+    "s": 1.5,
+    "e": 1.98
+   },
+   {
+    "s": 1.98,
+    "e": 2.26
+   },
+   {
+    "s": 2.26,
+    "e": 2.6
+   },
+   {
+    "s": 2.6,
+    "e": 2.78
+   },
+   {
+    "s": 2.78,
+    "e": 2.86
+   },
+   {
+    "s": 2.86,
+    "e": 3.48
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.46
+   },
+   {
+    "s": 0.46,
+    "e": 0.62
+   },
+   {
+    "s": 0.82,
+    "e": 1.04
+   },
+   {
+    "s": 1.04,
+    "e": 1.6
+   },
+   {
+    "s": 1.6,
+    "e": 1.74
+   },
+   {
+    "s": 1.74,
+    "e": 2.18
+   },
+   {
+    "s": 2.36,
+    "e": 2.66
+   },
+   {
+    "s": 2.66,
+    "e": 2.7
+   },
+   {
+    "s": 2.7,
+    "e": 3.02
+   },
+   {
+    "s": 3.02,
+    "e": 3.14
+   },
+   {
+    "s": 3.14,
+    "e": 3.38
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.22
+   },
+   {
+    "s": 0.22,
+    "e": 0.68
+   },
+   {
+    "s": 0.68,
+    "e": 0.98
+   },
+   {
+    "s": 0.98,
+    "e": 1.18
+   },
+   {
+    "s": 1.18,
+    "e": 1.36
+   },
+   {
+    "s": 1.36,
+    "e": 1.5
+   },
+   {
+    "s": 1.5,
+    "e": 1.82
+   },
+   {
+    "s": 2.02,
+    "e": 2.12
+   },
+   {
+    "s": 2.12,
+    "e": 2.28
+   },
+   {
+    "s": 2.28,
+    "e": 2.64
+   },
+   {
+    "s": 2.64,
+    "e": 2.78
+   },
+   {
+    "s": 2.78,
+    "e": 2.86
+   },
+   {
+    "s": 2.86,
+    "e": 3.16
+   },
+   {
+    "s": 3.16,
+    "e": 3.28
+   },
+   {
+    "s": 3.28,
+    "e": 3.48
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.42
+   },
+   {
+    "s": 0.42,
+    "e": 0.58
+   },
+   {
+    "s": 0.88,
+    "e": 1.02
+   },
+   {
+    "s": 1.02,
+    "e": 1.44
+   },
+   {
+    "s": 1.44,
+    "e": 1.54
+   },
+   {
+    "s": 1.54,
+    "e": 1.92
+   },
+   {
+    "s": 1.92,
+    "e": 2.02
+   },
+   {
+    "s": 2.02,
+    "e": 2.12
+   },
+   {
+    "s": 2.12,
+    "e": 2.4
+   },
+   {
+    "s": 2.4,
+    "e": 2.72
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.34
+   },
+   {
+    "s": 0.34,
+    "e": 0.5
+   },
+   {
+    "s": 0.5,
+    "e": 0.76
+   },
+   {
+    "s": 0.76,
+    "e": 0.9
+   },
+   {
+    "s": 0.9,
+    "e": 1.12
+   },
+   {
+    "s": 1.12,
+    "e": 1.38
+   },
+   {
+    "s": 1.38,
+    "e": 1.48
+   },
+   {
+    "s": 1.48,
+    "e": 1.74
+   },
+   {
+    "s": 1.74,
+    "e": 1.92
+   },
+   {
+    "s": 1.92,
+    "e": 2.06
+   },
+   {
+    "s": 2.06,
+    "e": 2.3
+   },
+   {
+    "s": 2.3,
+    "e": 2.52
+   },
+   {
+    "s": 2.52,
+    "e": 2.68
+   },
+   {
+    "s": 2.68,
+    "e": 3.0
+   }
+  ],
+  null,
+  null,
+  null
+ ]
+}

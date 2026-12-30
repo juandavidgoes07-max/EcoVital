@@ -341,6 +341,17 @@ def efectos(ev, dur, sr=44100):
         elif e["tipo"] == "carta":  # (2026-12-29) carta de tarot que se voltea: roce de papel corto + chasquido
             m = (t >= st) & (t < st + .16); tt = t[m] - st; n = rng.standard_normal(m.sum()); sig[m] += .35 * n * np.sin(np.pi * tt / .16) ** 2 * (.5 + .5 * np.sin(2 * np.pi * 60 * tt))
             m = (t >= st + .15) & (t < st + .19); tt = t[m] - st - .15; sig[m] += .5 * np.exp(-tt * 220) * (np.sin(2 * np.pi * 1800 * tt) + .5 * rng.standard_normal(m.sum()))
+        elif e["tipo"] == "cohete":  # (2026-12-30) fuegos artificiales: silbido que sube (.55 s) + estallido grave + crepitar de chispas que se apaga
+            m = (t >= st) & (t < st + .55); tt = t[m] - st; f = 900 + 1900 * tt; ph = 2 * np.pi * np.cumsum(f) / sr
+            sig[m] += .06 * np.sin(ph) * np.minimum(1, tt / .05) + .05 * rng.standard_normal(m.sum()) * tt
+            kb = st + .55; m = (t >= kb) & (t < kb + 1.0); tt = t[m] - kb; n = rng.standard_normal(m.sum()); y = np.zeros_like(n); acc = 0
+            for j in range(len(n)): acc += .08 * (n[j] - acc); y[j] = acc
+            sig[m] += .9 * y * np.exp(-tt * 5) + .35 * np.sin(2 * np.pi * (70 - 25 * tt) * tt) * np.exp(-tt * 6)
+            for kk in kb + .12 + np.sort(rng.random(26)) * 1.1:
+                m = (t >= kk) & (t < kk + .015); tt = t[m] - kk; sig[m] += .18 * rng.standard_normal(m.sum()) * np.exp(-tt * 300) * np.exp(-(kk - kb) * 1.5)
+        elif e["tipo"] == "relleno":  # (2026-12-30) ropa que se rellena: roce de tela + golpecito sordo de aserrín/papel
+            m = (t >= st) & (t < st + .3); tt = t[m] - st; sig[m] += .3 * rng.standard_normal(m.sum()) * np.sin(np.pi * tt / .3) ** 2 * (.6 + .4 * np.sin(2 * np.pi * 35 * tt))
+            m = (t >= st + .28) & (t < st + .4); tt = t[m] - st - .28; sig[m] += .5 * np.exp(-tt * 40) * np.sin(2 * np.pi * 110 * tt)
         elif e["tipo"] == "teclas":
             for kk in np.arange(st, st + e.get("d", 1), .11):
                 m = (t >= kk) & (t < kk + .03); sig[m] += .35 * rng.standard_normal(m.sum()) * np.exp(-(t[m] - kk) * 200)
