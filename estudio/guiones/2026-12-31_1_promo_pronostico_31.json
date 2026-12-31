@@ -1,0 +1,580 @@
+{
+ "formato": "v2",
+ "tipo": "promo",
+ "paleta": "menta",
+ "pasos": 3,
+ "marca": true,
+ "resaltar": [
+  "pronóstico",
+  "abrazos",
+  "seca",
+  "poquito",
+  "aluminio",
+  "olor",
+  "lavanda",
+  "recibir"
+ ],
+ "scenes": [
+  {
+   "id": "a1",
+   "plantilla": "clima",
+   "paso": 0,
+   "text": "Mi novio dio el pronóstico para la noche del treinta y uno: cien por ciento de abrazos.",
+   "p": {
+    "ciudades": [
+     [
+      "Barranquilla",
+      "28°",
+      "sol"
+     ],
+     [
+      "Cartagena",
+      "28°",
+      "sol"
+     ],
+     [
+      "Cali",
+      "24°",
+      "nube"
+     ],
+     [
+      "Medellín",
+      "20°",
+      "nube"
+     ],
+     [
+      "Bogotá",
+      "12°",
+      "lluvia"
+     ]
+    ],
+    "titulo": "PRONÓSTICO DEL 31",
+    "dia": "100 % DE ABRAZOS",
+    "alerta": "ALERTA DE ABRAZOS",
+    "linea": "Noche de Año Nuevo",
+    "hora": "31 DIC",
+    "persona": {
+     "tono": 4,
+     "peinado": "rizos",
+     "barba": true,
+     "ropa": "#1d3557",
+     "pelo": "#120c08"
+    },
+    "accion": "señalar",
+    "sticker": "🤗 100 % ABRAZOS",
+    "stickerY": 1720,
+    "stickerT": 2.2
+   }
+  },
+  {
+   "id": "a2",
+   "plantilla": "quiz",
+   "paso": 0,
+   "text": "Adivina: a las doce, ¿cuántos abrazos te vas a dar? ¿Uno, cinco, o más de diez?",
+   "p": {
+    "pregunta": "A las 12, ¿cuántos <b>abrazos</b>? 🤗",
+    "opciones": [
+     "Uno",
+     "Cinco",
+     "Más de diez"
+    ],
+    "correcta": 2,
+    "heroe": "uvas12Alto"
+   }
+  },
+  {
+   "id": "a3",
+   "plantilla": "clima",
+   "paso": 1,
+   "text": "Uno: entre baile y abrazos sube el calor, así que báñate y sécate muy bien.",
+   "p": {
+    "ciudades": [
+     [
+      "Barranquilla",
+      "28°",
+      "sol"
+     ],
+     [
+      "Cali",
+      "24°",
+      "nube"
+     ],
+     [
+      "Medellín",
+      "20°",
+      "nube"
+     ]
+    ],
+    "titulo": "RECOMENDACIÓN 1",
+    "dia": "SÉCATE MUY BIEN",
+    "linea": "Recomendación 1: sécate bien",
+    "termometro": true,
+    "sube": 0.2,
+    "nivel": 0.92,
+    "heroe": "toalla",
+    "escalaHeroe2": 0.6,
+    "persona": {
+     "tono": 4,
+     "peinado": "rizos",
+     "barba": true,
+     "ropa": "#1d3557",
+     "pelo": "#120c08"
+    },
+    "accion": "hablar",
+    "hora": "31 DIC"
+   }
+  },
+  {
+   "id": "a4",
+   "plantilla": "persona",
+   "paso": 2,
+   "text": "Dos: solo un poquito de desodorante en cada axila, con la piel bien seca.",
+   "p": {
+    "escenario": "habitacion",
+    "accion": "aplicar",
+    "persona": {
+     "tono": 4,
+     "peinado": "rizos",
+     "barba": true,
+     "ropa": "#1d3557",
+     "pelo": "#120c08"
+    },
+    "frasco": true,
+    "aroma": "lavanda",
+    "sticker": "¡UN POQUITO! 🤏",
+    "stickerY": 1680,
+    "stickerT": 0.7
+   }
+  },
+  {
+   "id": "a5",
+   "plantilla": "versus",
+   "paso": 2,
+   "text": "Es natural: no tapa el sudor con aluminio. Te deja sudar, y cuida el olor.",
+   "p": {
+    "a": "aerosol",
+    "b": "frasco",
+    "aromaB": "lavanda",
+    "etA": "Tapa el sudor",
+    "etB": "Cuida el olor 🌿"
+   }
+  },
+  {
+   "id": "a6",
+   "plantilla": "clima",
+   "paso": 3,
+   "text": "Tres: con tu aroma favorito, la probabilidad de mal olor baja, baja y baja.",
+   "p": {
+    "ciudades": [
+     [
+      "Santa Marta",
+      "28°",
+      "sol"
+     ],
+     [
+      "Bucaramanga",
+      "22°",
+      "nube"
+     ],
+     [
+      "Pereira",
+      "20°",
+      "nube"
+     ]
+    ],
+    "titulo": "RECOMENDACIÓN 3",
+    "dia": "ELIGE TU AROMA",
+    "linea": "Probabilidad de mal olor",
+    "prob": {
+     "texto": "PROBABILIDAD DE MAL OLOR",
+     "valor": 0.08,
+     "final": "BAJA"
+    },
+    "heroe": "frasco2",
+    "escalaHeroe2": 0.42,
+    "persona": {
+     "tono": 4,
+     "peinado": "rizos",
+     "barba": true,
+     "ropa": "#1d3557",
+     "pelo": "#120c08"
+    },
+    "accion": "celebrar",
+    "hora": "31 DIC"
+   }
+  },
+  {
+   "id": "a7",
+   "plantilla": "ingredientes",
+   "paso": 3,
+   "text": "Lavanda con manzanilla para la fiesta, o citronela con árbol de té si hace calor.",
+   "p": {
+    "aroma": "lavanda",
+    "chips": [
+     "💜 Lavanda",
+     "🌿 Citronela"
+    ]
+   }
+  },
+  {
+   "id": "a8",
+   "plantilla": "timbre",
+   "paso": 3,
+   "text": "Pídelo hoy y te llega a la puerta. Envíos a toda Colombia, y pagas al recibir.",
+   "p": {
+    "aroma": "lavanda",
+    "cliente": {
+     "tono": 1,
+     "peinado": "moño",
+     "ropa": "#2a9d8f",
+     "pelo": "#2a1a10"
+    },
+    "sticker": "PAGAS AL RECIBIR 📦",
+    "stickerY": 1650
+   }
+  },
+  {
+   "id": "a9",
+   "plantilla": "comentario",
+   "paso": 3,
+   "text": "Comenta lavanda o citronela, y dime en qué ciudad vas a dar tus abrazos del treinta y uno.",
+   "p": {
+    "heroe": "frasco",
+    "aroma": "lavanda",
+    "palabra": "LAVANDA",
+    "encima": "¿LAVANDA o CITRONELA?"
+   }
+  }
+ ],
+ "durations": [
+  3.53,
+  4.614,
+  4.077,
+  3.647,
+  3.851,
+  3.846,
+  3.408,
+  4.025,
+  3.781
+ ],
+ "words": [
+  null,
+  [
+   {
+    "s": 0.0,
+    "e": 0.52
+   },
+   {
+    "s": 0.52,
+    "e": 0.74
+   },
+   {
+    "s": 0.74,
+    "e": 0.86
+   },
+   {
+    "s": 0.86,
+    "e": 1.08
+   },
+   {
+    "s": 1.08,
+    "e": 1.62
+   },
+   {
+    "s": 1.62,
+    "e": 1.88
+   },
+   {
+    "s": 1.88,
+    "e": 2.0
+   },
+   {
+    "s": 2.0,
+    "e": 2.12
+   },
+   {
+    "s": 2.12,
+    "e": 2.22
+   },
+   {
+    "s": 2.22,
+    "e": 2.38
+   },
+   {
+    "s": 2.38,
+    "e": 3.04
+   },
+   {
+    "s": 3.04,
+    "e": 3.56
+   },
+   {
+    "s": 3.56,
+    "e": 3.98
+   },
+   {
+    "s": 3.98,
+    "e": 4.12
+   },
+   {
+    "s": 4.12,
+    "e": 4.22
+   },
+   {
+    "s": 4.22,
+    "e": 4.4
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.28
+   },
+   {
+    "s": 0.6,
+    "e": 0.74
+   },
+   {
+    "s": 0.74,
+    "e": 1.02
+   },
+   {
+    "s": 1.02,
+    "e": 1.12
+   },
+   {
+    "s": 1.12,
+    "e": 1.46
+   },
+   {
+    "s": 1.46,
+    "e": 1.88
+   },
+   {
+    "s": 1.88,
+    "e": 1.96
+   },
+   {
+    "s": 1.96,
+    "e": 2.18
+   },
+   {
+    "s": 2.42,
+    "e": 2.54
+   },
+   {
+    "s": 2.54,
+    "e": 2.7
+   },
+   {
+    "s": 2.7,
+    "e": 3.16
+   },
+   {
+    "s": 3.16,
+    "e": 3.32
+   },
+   {
+    "s": 3.32,
+    "e": 3.62
+   },
+   {
+    "s": 3.62,
+    "e": 3.78
+   },
+   {
+    "s": 3.78,
+    "e": 3.94
+   }
+  ],
+  null,
+  [
+   {
+    "s": 0.0,
+    "e": 0.22
+   },
+   {
+    "s": 0.22,
+    "e": 0.54
+   },
+   {
+    "s": 0.84,
+    "e": 1.0
+   },
+   {
+    "s": 1.0,
+    "e": 1.2
+   },
+   {
+    "s": 1.2,
+    "e": 1.32
+   },
+   {
+    "s": 1.32,
+    "e": 1.56
+   },
+   {
+    "s": 1.56,
+    "e": 1.68
+   },
+   {
+    "s": 1.68,
+    "e": 2.16
+   },
+   {
+    "s": 2.44,
+    "e": 2.56
+   },
+   {
+    "s": 2.56,
+    "e": 2.74
+   },
+   {
+    "s": 2.74,
+    "e": 3.1
+   },
+   {
+    "s": 3.1,
+    "e": 3.22
+   },
+   {
+    "s": 3.22,
+    "e": 3.44
+   },
+   {
+    "s": 3.44,
+    "e": 3.52
+   },
+   {
+    "s": 3.52,
+    "e": 3.74
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.24
+   },
+   {
+    "s": 0.48,
+    "e": 0.54
+   },
+   {
+    "s": 0.54,
+    "e": 0.66
+   },
+   {
+    "s": 0.66,
+    "e": 0.78
+   },
+   {
+    "s": 0.78,
+    "e": 1.28
+   },
+   {
+    "s": 1.7,
+    "e": 1.76
+   },
+   {
+    "s": 1.76,
+    "e": 2.34
+   },
+   {
+    "s": 2.34,
+    "e": 2.42
+   },
+   {
+    "s": 2.42,
+    "e": 2.58
+   },
+   {
+    "s": 2.58,
+    "e": 2.78
+   },
+   {
+    "s": 2.78,
+    "e": 3.02
+   },
+   {
+    "s": 3.2,
+    "e": 3.42
+   },
+   {
+    "s": 3.42,
+    "e": 3.52
+   },
+   {
+    "s": 3.52,
+    "e": 3.66
+   }
+  ],
+  null,
+  [
+   {
+    "s": 0.0,
+    "e": 0.44
+   },
+   {
+    "s": 0.44,
+    "e": 0.66
+   },
+   {
+    "s": 0.66,
+    "e": 0.8
+   },
+   {
+    "s": 0.8,
+    "e": 0.92
+   },
+   {
+    "s": 0.92,
+    "e": 1.16
+   },
+   {
+    "s": 1.16,
+    "e": 1.18
+   },
+   {
+    "s": 1.18,
+    "e": 1.24
+   },
+   {
+    "s": 1.24,
+    "e": 1.5
+   },
+   {
+    "s": 1.9,
+    "e": 2.3
+   },
+   {
+    "s": 2.3,
+    "e": 2.42
+   },
+   {
+    "s": 2.42,
+    "e": 2.54
+   },
+   {
+    "s": 2.54,
+    "e": 2.94
+   },
+   {
+    "s": 2.94,
+    "e": 3.2
+   },
+   {
+    "s": 3.2,
+    "e": 3.48
+   },
+   {
+    "s": 3.48,
+    "e": 3.58
+   },
+   {
+    "s": 3.58,
+    "e": 3.82
+   }
+  ],
+  null
+ ]
+}

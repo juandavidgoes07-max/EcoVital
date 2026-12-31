@@ -349,6 +349,16 @@ def efectos(ev, dur, sr=44100):
             sig[m] += .9 * y * np.exp(-tt * 5) + .35 * np.sin(2 * np.pi * (70 - 25 * tt) * tt) * np.exp(-tt * 6)
             for kk in kb + .12 + np.sort(rng.random(26)) * 1.1:
                 m = (t >= kk) & (t < kk + .015); tt = t[m] - kk; sig[m] += .18 * rng.standard_normal(m.sum()) * np.exp(-tt * 300) * np.exp(-(kk - kb) * 1.5)
+        elif e["tipo"] == "gemido":  # (2026-12-31) perro asustado: gemido nasal agudo que baja (2 quejidos cortos)
+            for k0, L in ((0, .45), (.55, .6)):
+                m = (t >= st + k0) & (t < st + k0 + L); tt = t[m] - st - k0; f = (980 - 380 * tt / L) * (1 + .03 * np.sin(2 * np.pi * 7 * tt)); ph = 2 * np.pi * np.cumsum(f) / sr
+                env = np.clip(np.sin(np.pi * tt / L), 0, 1) ** .6; sig[m] += .16 * env * (np.sin(ph) + .45 * np.sin(2 * ph) + .2 * np.sin(3 * ph))
+        elif e["tipo"] == "agudo":  # (2026-12-31) pito muy agudo (silbato para perros): tono fino que titila, casi en el límite del oído
+            d_ = e.get("d", 1.2); m = (t >= st) & (t < st + d_); tt = t[m] - st; env = np.minimum(1, tt / .08) * np.minimum(1, (d_ - tt) / .15)
+            sig[m] += .035 * env * np.sin(2 * np.pi * 9800 * tt) * (.7 + .3 * np.sin(2 * np.pi * 9 * tt))
+        elif e["tipo"] == "error":  # (2026-12-31) respuesta incorrecta: chicharra de concurso (2 tonos graves cuadrados)
+            for k0, f0 in ((0, 190), (.22, 150)):
+                m = (t >= st + k0) & (t < st + k0 + .24); tt = t[m] - st - k0; sig[m] += .22 * np.sign(np.sin(2 * np.pi * f0 * tt)) * np.minimum(1, tt / .01) * np.minimum(1, (.24 - tt) / .03)
         elif e["tipo"] == "relleno":  # (2026-12-30) ropa que se rellena: roce de tela + golpecito sordo de aserrín/papel
             m = (t >= st) & (t < st + .3); tt = t[m] - st; sig[m] += .3 * rng.standard_normal(m.sum()) * np.sin(np.pi * tt / .3) ** 2 * (.6 + .4 * np.sin(2 * np.pi * 35 * tt))
             m = (t >= st + .28) & (t < st + .4); tt = t[m] - st - .28; sig[m] += .5 * np.exp(-tt * 40) * np.sin(2 * np.pi * 110 * tt)
