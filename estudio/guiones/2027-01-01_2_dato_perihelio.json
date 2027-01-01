@@ -1,0 +1,442 @@
+{
+ "formato": "v2",
+ "tipo": "tip",
+ "paleta": "noche",
+ "pasos": 0,
+ "marca": false,
+ "resaltar": [
+  "sol",
+  "cerca",
+  "inclinación",
+  "invierno",
+  "rápido",
+  "millones",
+  "luz"
+ ],
+ "scenes": [
+  {
+   "id": "t1",
+   "plantilla": "dato",
+   "text": "Mañana en la noche, nuestro planeta va a estar más cerca del sol que en todo el año.",
+   "p": {
+    "objeto": "orbitaSol",
+    "modo": "acerca",
+    "viaje": 2.8,
+    "giro": 0,
+    "escala": 0.8,
+    "y": 1.5,
+    "centra": 1.2
+   }
+  },
+  {
+   "id": "t2",
+   "plantilla": "quiz",
+   "text": "¿Y entonces por qué en el norte es pleno invierno? ¿Por las nubes, la inclinación, o la luna?",
+   "p": {
+    "pregunta": "¿Por qué en el <b>norte</b> es invierno?",
+    "opciones": [
+     "Por las nubes",
+     "Por la inclinación",
+     "Por la luna"
+    ],
+    "correcta": 1,
+    "heroe": "tierra",
+    "alzar": 1.2,
+    "radio": 0.9
+   }
+  },
+  {
+   "id": "t3",
+   "plantilla": "dato",
+   "text": "La órbita no es un círculo perfecto: mañana pasamos a unos ciento cuarenta y siete millones de kilómetros.",
+   "p": {
+    "objeto": "orbitaSol",
+    "modo": "fija",
+    "giro": 0,
+    "escala": 0.8,
+    "y": 1.5,
+    "centra": 1.2
+   }
+  },
+  {
+   "id": "t4",
+   "plantilla": "contador",
+   "text": "En julio estamos unos cinco millones de kilómetros más lejos: apenas un tres por ciento.",
+   "p": {
+    "desde": 0,
+    "hasta": 3,
+    "sufijo": "%",
+    "palabra": "APENAS"
+   }
+  },
+  {
+   "id": "t5",
+   "plantilla": "dato",
+   "text": "Las estaciones las hace la inclinación: el eje de la Tierra está torcido veintitrés grados y medio.",
+   "p": {
+    "objeto": "tierraEstaciones",
+    "modo": "eje",
+    "giro": 0,
+    "escala": 1.0,
+    "y": 1.5
+   }
+  },
+  {
+   "id": "t6",
+   "plantilla": "dato",
+   "text": "En enero, el norte apunta lejos del sol, y allá la luz llega de lado: es invierno.",
+   "p": {
+    "objeto": "tierraEstaciones",
+    "modo": "enero",
+    "giro": 0,
+    "escala": 1.0,
+    "y": 1.5
+   }
+  },
+  {
+   "id": "t7",
+   "plantilla": "persona",
+   "text": "Y como está más cerca, la Tierra va más rápido: a unos treinta kilómetros por segundo.",
+   "p": {
+    "escenario": "gimnasio",
+    "accion": "sorpresa",
+    "persona": {
+     "tono": 2,
+     "peinado": "moño",
+     "ropa": "#5a189a",
+     "pelo": "#2a1a10"
+    },
+    "objeto": "solTierra",
+    "objetoPos": [
+     1.15,
+     1.3,
+     1.3
+    ],
+    "objetoEscala": 0.36,
+    "sticker": "¡VA MÁS RÁPIDO! 🚀",
+    "stickerY": 1650,
+    "stickerT": 1.2
+   }
+  },
+  {
+   "id": "t8",
+   "plantilla": "contador",
+   "text": "Y la luz del sol que nos llega es casi un siete por ciento más fuerte que en julio.",
+   "p": {
+    "desde": 0,
+    "hasta": 7,
+    "sufijo": "%",
+    "palabra": "MÁS LUZ"
+   }
+  },
+  {
+   "id": "t9",
+   "plantilla": "comentario",
+   "text": "Así que mañana en la noche, cuando estemos más cerca del sol, déjame un no sabía aquí abajo.",
+   "p": {
+    "heroe": "tierra",
+    "radio": 0.9,
+    "palabra": "NO SABÍA",
+    "encima": "¿LO SABÍAS?"
+   }
+  }
+ ],
+ "durations": [
+  3.77,
+  4.218,
+  4.85,
+  4.08,
+  4.505,
+  4.059,
+  3.718,
+  3.804,
+  4.122
+ ],
+ "words": [
+  [
+   {
+    "s": 0.0,
+    "e": 0.4
+   },
+   {
+    "s": 0.4,
+    "e": 0.5
+   },
+   {
+    "s": 0.5,
+    "e": 0.56
+   },
+   {
+    "s": 0.56,
+    "e": 0.82
+   },
+   {
+    "s": 0.82,
+    "e": 1.14
+   },
+   {
+    "s": 1.14,
+    "e": 1.56
+   },
+   {
+    "s": 1.56,
+    "e": 1.72
+   },
+   {
+    "s": 1.72,
+    "e": 1.8
+   },
+   {
+    "s": 1.8,
+    "e": 1.86
+   },
+   {
+    "s": 1.86,
+    "e": 2.12
+   },
+   {
+    "s": 2.12,
+    "e": 2.42
+   },
+   {
+    "s": 2.42,
+    "e": 2.6
+   },
+   {
+    "s": 2.6,
+    "e": 2.84
+   },
+   {
+    "s": 2.84,
+    "e": 3.06
+   },
+   {
+    "s": 3.06,
+    "e": 3.18
+   },
+   {
+    "s": 3.18,
+    "e": 3.34
+   },
+   {
+    "s": 3.34,
+    "e": 3.52
+   },
+   {
+    "s": 3.52,
+    "e": 3.66
+   }
+  ],
+  null,
+  null,
+  null,
+  [
+   {
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "s": 0.2,
+    "e": 0.66
+   },
+   {
+    "s": 0.66,
+    "e": 0.84
+   },
+   {
+    "s": 0.84,
+    "e": 1.04
+   },
+   {
+    "s": 1.04,
+    "e": 1.12
+   },
+   {
+    "s": 1.12,
+    "e": 1.64
+   },
+   {
+    "s": 1.88,
+    "e": 2.14
+   },
+   {
+    "s": 2.14,
+    "e": 2.28
+   },
+   {
+    "s": 2.28,
+    "e": 2.42
+   },
+   {
+    "s": 2.42,
+    "e": 2.46
+   },
+   {
+    "s": 2.46,
+    "e": 2.62
+   },
+   {
+    "s": 2.62,
+    "e": 2.86
+   },
+   {
+    "s": 2.86,
+    "e": 3.26
+   },
+   {
+    "s": 3.26,
+    "e": 3.54
+   },
+   {
+    "s": 3.54,
+    "e": 4.08
+   },
+   {
+    "s": 4.08,
+    "e": 4.16
+   },
+   {
+    "s": 4.16,
+    "e": 4.3
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.22
+   },
+   {
+    "s": 0.22,
+    "e": 0.48
+   },
+   {
+    "s": 0.8,
+    "e": 0.92
+   },
+   {
+    "s": 0.92,
+    "e": 1.1
+   },
+   {
+    "s": 1.1,
+    "e": 1.4
+   },
+   {
+    "s": 1.4,
+    "e": 1.64
+   },
+   {
+    "s": 1.64,
+    "e": 1.78
+   },
+   {
+    "s": 1.78,
+    "e": 2.0
+   },
+   {
+    "s": 2.0,
+    "e": 2.38
+   },
+   {
+    "s": 2.38,
+    "e": 2.5
+   },
+   {
+    "s": 2.5,
+    "e": 2.62
+   },
+   {
+    "s": 2.62,
+    "e": 2.76
+   },
+   {
+    "s": 2.76,
+    "e": 2.92
+   },
+   {
+    "s": 2.92,
+    "e": 3.04
+   },
+   {
+    "s": 3.04,
+    "e": 3.26
+   },
+   {
+    "s": 3.42,
+    "e": 3.52
+   },
+   {
+    "s": 3.52,
+    "e": 3.84
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.18
+   },
+   {
+    "s": 0.18,
+    "e": 0.32
+   },
+   {
+    "s": 0.32,
+    "e": 0.46
+   },
+   {
+    "s": 0.46,
+    "e": 0.62
+   },
+   {
+    "s": 0.62,
+    "e": 0.82
+   },
+   {
+    "s": 1.08,
+    "e": 1.14
+   },
+   {
+    "s": 1.14,
+    "e": 1.3
+   },
+   {
+    "s": 1.3,
+    "e": 1.5
+   },
+   {
+    "s": 1.5,
+    "e": 1.62
+   },
+   {
+    "s": 1.62,
+    "e": 1.88
+   },
+   {
+    "s": 2.18,
+    "e": 2.32
+   },
+   {
+    "s": 2.32,
+    "e": 2.44
+   },
+   {
+    "s": 2.44,
+    "e": 2.66
+   },
+   {
+    "s": 2.66,
+    "e": 3.06
+   },
+   {
+    "s": 3.06,
+    "e": 3.24
+   },
+   {
+    "s": 3.24,
+    "e": 3.52
+   }
+  ],
+  null,
+  null
+ ]
+}

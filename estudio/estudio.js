@@ -8549,3 +8549,144 @@ def('callejera', (p) => {
 SFX.callejera = (st, d, p) => { const e = [{ t: st + .1, tipo: 'whoosh' }, { t: st + .4 - .55 < 0 ? st : st + .4 - .55, tipo: 'cohete' }, { t: st + d * (p.tResp ?? .3), tipo: 'teclas', d: Math.min(1.4, d * .3) }];
   if (p.veredicto) { const tV = d * (p.tVer ?? .62); e.push(p.veredicto === 'si' ? { t: st + tV, tipo: 'ding' } : { t: st + tV, tipo: 'error' }, { t: st + tV + .02, tipo: 'golpe' }); } if (p.sticker) e.push({ t: st + (p.stickerT ?? d * .7), tipo: 'pop' }); return e; };
 Object.assign(API, { microfono }); // (2026-12-31)
+
+// ===================== 2027-01-01: RACHA 2027 (plantilla `racha`: tablero de hábitos "día 1 de 365" con año en píxeles y llama de racha) + TIERRA Y SOL 3D (perihelio) =====================
+// racha — p = {modo:'intro'|'habito'|'cierre', titulo ('MI 2027'), nombre ('HÁBITOS DE MI NOVIO'), habitos:[3 textos ≤ 22 letras], hechos:[índices ya marcados],
+//   activo (índice que se marca EN VIVO), marca (fracción en que se marca, .35), dia (1), heroe (OBJETOS / 'frasco' / 'frasco2' / 'toalla' que aparece junto al tablero), aroma,
+//   persona {…}, accion ('señalar'), accionFin ('celebrar'), sinPersona, llama:true, sticker, stickerY, stickerT, tCaja (fracción en que cae la caja en 'cierre', .58)}
+// Habitación de mañana (1 de enero): pared, ventana con amanecer, repisa con matica; TABLERO 3D de corcho con marco de madera y hoja "MI 2027": lista de 3 hábitos con casillas
+// que se marcan a mano EN VIVO (trazo del ✓) + "AÑO EN PÍXELES" (12 filas de meses × 31 días) donde se encienden los días; LLAMA DE RACHA 3D que titila, crece con cada
+// hábito y muestra el contador; 'cierre' = time-lapse del año entero (los 365 días se llenan, la llama crece, confeti) y cae la caja de envío de la que sale el frasco.
+const _DMES27 = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31], _LMES27 = ['E', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
+function _texRacha(p) { return canvasTex(1024, 1024, (c, w, h, st = { checks: [0, 0, 0], n: 1 }) => {
+  c.fillStyle = '#fffdf6'; rr(c, 0, 0, w, h, 38); c.fill(); c.fillStyle = 'rgba(0,0,0,.035)'; for (let y = 0; y < h; y += 36) c.fillRect(0, y, w, 2);
+  c.fillStyle = '#1b1b1b'; c.font = '900 92px P'; c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.fillText(p.titulo || 'MI 2027', 52, 122);
+  c.fillStyle = '#6b6b6b'; c.font = '800 34px P'; c.fillText(p.nombre || 'HÁBITOS DE MI NOVIO', 56, 172);
+  const txt = 'DÍA ' + st.n + ' / 365'; c.font = '900 44px P'; const tw = c.measureText(txt).width; c.fillStyle = PAL.acento; rr(c, w - tw - 110, 58, tw + 60, 84, 42); c.fill(); c.fillStyle = '#ffffff'; c.textAlign = 'center'; c.fillText(txt, w - 80 - tw / 2, 116);
+  const hab = p.habitos || ['Secarme muy bien', 'Un poquito y listo', 'Mi propio aroma'];
+  hab.forEach((tx, i) => { const y = 228 + i * 104; const k = st.checks[i] || 0; c.strokeStyle = '#1b1b1b'; c.lineWidth = 7; rr(c, 60, y, 76, 76, 14); c.stroke(); if (k >= 1) { c.fillStyle = PAL.acento; c.globalAlpha = .22; rr(c, 60, y, 76, 76, 14); c.fill(); c.globalAlpha = 1; }
+    if (k > 0) { c.strokeStyle = PAL.acento; c.lineWidth = 15; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); const a = [72, y + 38], b = [96, y + 64], e = [152, y - 6]; const k1 = clamp(k / .35), k2 = clamp((k - .35) / .65); c.moveTo(...a); c.lineTo(a[0] + (b[0] - a[0]) * k1, a[1] + (b[1] - a[1]) * k1); if (k2 > 0) c.lineTo(b[0] + (e[0] - b[0]) * k2, b[1] + (e[1] - b[1]) * k2); c.stroke(); }
+    c.fillStyle = k >= 1 ? '#1b1b1b' : '#3a3a3a'; c.font = '800 56px P'; c.textAlign = 'left'; let fs = 56; while (c.measureText(tx).width > 800 && fs > 36) { fs -= 2; c.font = `800 ${fs}px P`; } c.fillText(tx, 170, y + 58); });
+  // año en píxeles
+  const gx = 96, gy = 566, cw = 28.4, ch = 36; c.font = '800 24px P'; c.textAlign = 'center'; let cuenta = 0;
+  for (let m = 0; m < 12; m++) { c.fillStyle = '#8a8a8a'; c.fillText(_LMES27[m], gx - 30, gy + m * ch + 25); for (let d = 0; d < 31; d++) { const x = gx + d * cw, y = gy + m * ch; if (d >= _DMES27[m]) continue; cuenta++; const on = cuenta <= st.n; const ult = cuenta === st.n;
+    c.fillStyle = on ? (ult ? '#ffb21e' : PAL.acento) : '#d3cbbb'; rr(c, x + 2, y + 3, cw - 5, ch - 7, 6); c.fill(); } }
+  c.fillStyle = '#8a8a8a'; c.font = '800 26px P'; c.textAlign = 'left'; c.fillText('AÑO EN PÍXELES', 60, 1010); }); }
+function llamaRacha() { const g = new THREE.Group(); const u = g.userData; const perfil = (W_, H_) => { const pts = []; for (let i = 0; i <= 20; i++) { const k = i / 20; pts.push(new THREE.Vector2(Math.sin(Math.pow(k, .8) * Math.PI) * W_ * (1 - k * .35) + .001, k * H_)); } return pts; };
+  const ext = mesh(new THREE.LatheGeometry(perfil(.42, 1.35), 32), new THREE.MeshStandardMaterial({ color: col('#ff5a1f'), emissive: col('#ff3d00'), emissiveIntensity: 1.2, roughness: .4, transparent: true, opacity: .95 })); g.add(ext);
+  const med = mesh(new THREE.LatheGeometry(perfil(.3, 1.0), 28), new THREE.MeshStandardMaterial({ color: col('#ffb21e'), emissive: col('#ff9500'), emissiveIntensity: 1.4, roughness: .4 }), 0, .02, .08); g.add(med);
+  const cen = mesh(new THREE.LatheGeometry(perfil(.16, .58), 24), new THREE.MeshBasicMaterial({ color: col('#fff3b0') }), 0, .04, .16); g.add(cen);
+  const gl = glow('#ff8a1f', 3.2, .55); gl.position.y = .6; g.add(gl); const ojos = [-1, 1].map(s => { const o_ = mesh(new THREE.SphereGeometry(.055, 12, 10), M.std('#2a1206', .3), s * .12, .42, .4); g.add(o_); return o_; });
+  const boca = mesh(new THREE.TorusGeometry(.08, .022, 8, 16, Math.PI), M.std('#2a1206', .3), 0, .3, .41); boca.rotation.z = Math.PI; g.add(boca);
+  u.anim = (t, nivel = 1, on = 1) => { const f = 1 + Math.sin(t * 13) * .04 + Math.sin(t * 7.3) * .03; const s = (.35 + .65 * on) * nivel * (u.esc || 1); g.scale.set(s * (2 - f), s * f, s * (2 - f)); ext.rotation.y = t * 1.5; med.rotation.y = -t * 2; ext.rotation.z = Math.sin(t * 5) * .05; gl.material.opacity = .25 + .35 * on; ojos.forEach(o_ => o_.scale.y = Math.sin(t * 1.7) > .96 ? .15 : 1); [ext, med].forEach(m => m.material.emissiveIntensity = (.4 + on) * (m === ext ? 1.1 : 1.3)); };
+  return g; }
+OBJETOS.llamaRacha = p => { const w = new THREE.Group(); const l = llamaRacha(); l.position.y = p.alzar ?? -.7; w.add(l); w.userData.tick = t => l.userData.anim(t, p.nivelLlama || 1.3, 1); return w; };
+def('racha', (p) => {
+  const modo = p.modo || 'intro'; const E = estudio({ bg: '#1c1424', fogNear: 18, fogFar: 40, halo: PAL.acento }); const sc = E.sc, cam = E.cam; const cp = capa(); cam.userData.off = 0; E.piso.visible = false; E.motas.visible = false; E.halo.visible = false;
+  const pared = mesh(new THREE.PlaneGeometry(16, 11), new THREE.MeshStandardMaterial({ map: canvasTex(512, 512, (c, w, h) => { const gr = c.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, p.colorPared || '#e9d9c4'); gr.addColorStop(1, '#c9b49a'); c.fillStyle = gr; c.fillRect(0, 0, w, h); c.globalAlpha = .06; for (let i = 0; i < 18; i++) { c.fillStyle = i % 2 ? '#ffffff' : '#7a5a3a'; c.fillRect(i * 29, 0, 12, h); } }), roughness: .95 }), 0, 3.6, -2.2); sc.add(pared);
+  const piso = mesh(new THREE.PlaneGeometry(16, 10), new THREE.MeshStandardMaterial({ map: canvasTex(256, 256, (c, w, h) => { c.fillStyle = '#8a6240'; c.fillRect(0, 0, w, h); for (let i = 0; i < 8; i++) { c.fillStyle = i % 2 ? 'rgba(0,0,0,.08)' : 'rgba(255,255,255,.05)'; c.fillRect(0, i * 32, w, 30); } }), roughness: .6 })); piso.rotation.x = -Math.PI / 2; sc.add(piso);
+  // ventana con amanecer (primer día del año)
+  const ven = new THREE.Group(); ven.position.set(-2.55, 4.9, -2.15); sc.add(ven); ven.add(mesh(new THREE.PlaneGeometry(1.5, 1.7), new THREE.MeshBasicMaterial({ map: canvasTex(256, 256, (c, w, h) => { const gr = c.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#6fa8dc'); gr.addColorStop(.55, '#ffc98a'); gr.addColorStop(1, '#ff8f6b'); c.fillStyle = gr; c.fillRect(0, 0, w, h); c.fillStyle = '#fff1b8'; c.beginPath(); c.arc(w * .55, h * .78, 30, 0, 7); c.fill(); c.fillStyle = '#4f6b8a'; for (let i = 0; i < 9; i++) c.fillRect(i * 30, h - 30 - (i * 37) % 40, 26, 80); }) })));
+  [[0, .88, 1.62, .08], [0, -.88, 1.62, .08], [.78, 0, .08, 1.84], [-.78, 0, .08, 1.84], [0, 0, .05, 1.7], [0, 0, 1.55, .05]].forEach(([x, y, ww, hh]) => ven.add(mesh(new THREE.BoxGeometry(ww, hh, .06), M.std('#f5efe2', .6), x, y, .03)));
+  { const gl_ = glow('#ffd59a', 3.4, .35); gl_.position.set(-2.55, 4.6, -2.0); sc.add(gl_); }
+  // tablero de corcho
+  const tab = new THREE.Group(); tab.position.set(.55, 3.55, -1.9); sc.add(tab); const TW = 3.35;
+  tab.add(mesh(rbox(TW + .32, TW + .32, .12, .04), M.std('#8a5a36', .55), 0, 0, -.04)); tab.add(mesh(new THREE.PlaneGeometry(TW + .12, TW + .12), M.std('#c99a63', .95), 0, 0, .025));
+  const tx = _texRacha(p); const hoja = mesh(new THREE.PlaneGeometry(TW, TW), new THREE.MeshStandardMaterial({ map: tx, roughness: .85 }), 0, 0, .04); tab.add(hoja);
+  [[-1.5, 1.5], [1.5, 1.5]].forEach(([x, y]) => tab.add(mesh(new THREE.SphereGeometry(.07, 12, 10), M.std('#e63946', .35), x, y, .09)));
+  const pinGlow = glow('#ffb21e', .5, 0); tab.add(pinGlow);
+  // repisa con matica
+  const rep = mesh(rbox(1.3, .08, .45, .02), M.std('#f5efe2', .6), -2.55, 3.55, -1.85); sc.add(rep); { const mat = mesh(new THREE.CylinderGeometry(.17, .13, .3, 16), M.std('#c86b4a', .7), -2.75, 3.74, -1.8); sc.add(mat); for (let i = 0; i < 7; i++) { const hj = mesh(new THREE.SphereGeometry(.13, 10, 8), M.std('#3f9a4b', .6), -2.75 + Math.cos(i) * .12, 3.98 + (i % 3) * .07, -1.8 + Math.sin(i) * .1); hj.scale.set(.7, 1.3, .4); hj.rotation.z = Math.cos(i) * .6; sc.add(hj); } }
+  // llama de racha
+  const llama = llamaRacha(); llama.userData.esc = 1.15; llama.position.set(1.7, .25, 1.1); sc.add(llama);
+  let per = null; if (!p.sinPersona) { per = persona(p.persona || {}); per.scale.setScalar(.82); per.position.set(-1.2, 0, .9); per.rotation.y = .4; sc.add(per); }
+  let H = null; if (p.heroe) { if (p.heroe === 'frasco' || p.heroe === 'frasco2') { H = new THREE.Group(); const f1 = frasco({ aroma: p.aroma || 'citronela' }); f1.scale.setScalar(.34); H.add(f1); H.userData.fr = [f1]; if (p.heroe === 'frasco2') { f1.position.x = -.3; const f2 = frasco({ aroma: (p.aroma || 'citronela') === 'lavanda' ? 'citronela' : 'lavanda' }); f2.scale.setScalar(.34); f2.position.x = .3; H.add(f2); H.userData.fr.push(f2); } }
+    else { H = new THREE.Group(); const o_ = (OBJETOS[p.heroe] || OBJETOS.hoja)(p); o_.scale.setScalar(p.escalaHeroe || .4); H.add(o_); H.userData.obj = o_; } H.position.set(.3, 1.0, 1.0); sc.add(H); }
+  let cj = null, fr = null; if (modo === 'cierre') { cj = cajaEnvio({}); cj.scale.setScalar(.36); cj.userData.abrir(0); cj.userData.cinta.scale.x = 1; cj.userData.cinta2.scale.y = 1; cj.rotation.y = -.2; sc.add(cj); fr = frasco({ aroma: p.aroma || 'lavanda' }); fr.scale.setScalar(.32); fr.visible = false; sc.add(fr); }
+  const conf = confeti(sc, 60); const ch = chispasN(sc, 20);
+  const luz = new THREE.PointLight(col('#ffe2b8'), 16, 16, 1.4); luz.position.set(-1.2, 4.2, 4); sc.add(luz); const luzL = new THREE.PointLight(col('#ff8a1f'), 0, 6, 1.6); luzL.position.set(1.6, 1.6, 1.6); sc.add(luzL);
+  const cont = el('div', 'sticker', cp, ''); Object.assign(cont.style, { left: '800px', top: '1130px', fontSize: '50px', padding: '12px 30px', transform: 'translate(-50%,-50%) rotate(4deg)', background: '#ff8a1f', color: '#fff' });
+  const st = p.sticker ? sticker(cp, p.sticker, { y: p.stickerY || 1660, cls: 'grande', rot: -5 }) : null;
+  const hechos = p.hechos || []; let key = '';
+  return { sc, cam, cp, upd(t, d) { E.tick(t);
+    const tm = d * (p.marca ?? .35); const checks = [0, 1, 2].map(i => hechos.includes(i) ? 1 : (i === p.activo ? clamp((t - tm) / .55) : 0)); let n = p.dia || 1; let nivel = 1 + hechos.length * .12 + (checks[p.activo] || 0) * .12; let on = 1;
+    if (modo === 'intro') { on = clamp((t - tm) / .3); nivel = 1; }
+    if (modo === 'cierre') { const kf = ease(win(t, .15, d * (p.tFin ?? .5))); n = Math.max(1, Math.round(1 + 364 * kf)); nivel = 1.1 + kf * .35; checks[0] = checks[1] = checks[2] = 1; }
+    const k2 = checks.map(x => x.toFixed(2)).join(',') + '|' + n; if (k2 !== key) { key = k2; redraw(tx, { checks, n }); }
+    llama.userData.anim(t, nivel, on); luzL.intensity = 10 * on * nivel;
+    // destello del día actual
+    { let c_ = 0, mm = 0, dd = 0; for (let m = 0; m < 12; m++) { if (c_ + _DMES27[m] >= n) { mm = m; dd = n - c_ - 1; break; } c_ += _DMES27[m]; } const px = (96 + dd * 28.4 + 14) / 1024, py = (566 + mm * 36 + 18) / 1024; pinGlow.position.set((px - .5) * TW, (.5 - py) * TW, .12); pinGlow.material.opacity = .5 + .4 * Math.sin(t * 8); }
+    cont.innerHTML = '🔥 RACHA: <b style="color:#fff">' + n + (n === 1 ? ' DÍA' : ' DÍAS') + '</b>'; cont.style.opacity = modo === 'intro' ? on : 1;
+    if (per) { const fin = (modo === 'habito' && t > tm + .5) || (modo === 'intro' && t > tm + .2) || (modo === 'cierre' && t > d * .5); animPersona(per, t, { accion: fin ? (p.accionFin || 'celebrar') : (p.accion || 'señalar'), hablar: fin ? 0 : .6 }); }
+    if (H) { const kh = back(win(t, .25, .65)); H.scale.setScalar(Math.max(.001, kh)); H.position.y = 1.0 + Math.sin(t * 2) * .05; H.rotation.y = Math.sin(t) * .3; (H.userData.fr || []).forEach((f, i) => animFrasco(f, t, { expr: 'feliz', fase: i, saluda: t > tm + .5 && i === 0, hablar: .1 })); H.userData.obj?.userData.tick?.(t); }
+    if (modo === 'habito' || modo === 'intro') { animChispas(ch, tm + .45, t, 1.45, 1.6, 1.2); }
+    if (modo === 'cierre') { const tf = d * (p.tFin ?? .5); animConfeti(conf, tf, t, .5, .5, 5); const tl = d * (p.tCaja ?? .58); const cx = .15, cz = 1.5; const kD = win(t, tl - .45, tl); cj.visible = t > tl - .45; cj.position.set(cx, .0 + (1 - kD) * 3.6, cz); const kL = win(t, tl, tl + .45); if (kL > 0 && kL < 1) cj.position.y += Math.abs(Math.sin(kL * Math.PI * 2)) * .14 * (1 - kL);
+      const kA = ease(win(t, tl + .45, tl + .85)); cj.userData.abrir(kA); if (kA > 0) { cj.userData.cinta.scale.x = 1 - kA; cj.userData.cinta2.scale.y = 1 - kA; } const kF = win(t, tl + .65, tl + 1.15); fr.visible = kF > 0; fr.position.set(cx, .1 + lerp(0, .62, back(kF)), cz + .1); fr.rotation.y = Math.sin(t * 2) * .15; animFrasco(fr, t, { expr: 'feliz', saluda: kF >= 1, hablar: .1 }); animChispas(ch, tl + .7, t, cx, .9, cz); }
+    const kc = ease(win(t, 0, d)); const sh = (modo !== 'cierre' && t > tm + .5 && t < tm + .8) ? Math.exp(-(t - tm - .5) * 9) * .05 : 0;
+    const z0 = modo === 'cierre' ? 12.6 : 12.0, z1 = modo === 'cierre' ? 12.1 : 11.4; cam.position.set(lerp(.35, .15, kc) + Math.sin(t * 50) * sh, lerp(3.2, 3.1, kc), lerp(z0, z1, kc)); cam.lookAt(.2, 3.05, 0);
+    if (st) { const tS = p.stickerT ?? (modo === 'cierre' ? d * (p.tCaja ?? .58) + 1.0 : tm + .6); st.set(win(t, tS, tS + .3)); } } };
+});
+SFX.racha = (st, d, p) => { const modo = p.modo || 'intro'; const tm = d * (p.marca ?? .35); const e = [{ t: st + .1, tipo: 'whoosh' }];
+  if (modo === 'intro') e.push({ t: st + tm, tipo: 'fosforo' }, { t: st + tm + .25, tipo: 'ding' });
+  if (modo === 'habito') e.push({ t: st + tm, tipo: 'esfero' }, { t: st + tm + .5, tipo: 'correcto' });
+  if (modo === 'cierre') { const tf = d * (p.tFin ?? .5), tl = d * (p.tCaja ?? .58); e.push({ t: st + .15, tipo: 'teclas', d: Math.max(.3, tf - .2) }, { t: st + tf, tipo: 'ding' }, { t: st + tf + .05, tipo: 'aplausos' }, { t: st + tl, tipo: 'golpe' }, { t: st + tl + .45, tipo: 'cinta' }, { t: st + tl + .7, tipo: 'pop' }); }
+  if (p.sticker) e.push({ t: st + (p.stickerT ?? (modo === 'cierre' ? d * (p.tCaja ?? .58) + 1.0 : tm + .6)), tipo: 'pop' }); return e; };
+
+// ---------------------- TIERRA Y SOL 3D (perihelio, 2 de enero) ----------------------
+// tierraModel(o) {r, nubes:true, eje:true, inclina (rad, 23,5° por defecto), pin:'colombia'}: mapa pintado en canvas (continentes por coordenadas, hielo, océano con degradado),
+// capa de nubes que gira aparte, atmósfera (glow azul), EJE dorado que atraviesa los polos y la inclinación real de 23,5°. u.gira(t) hace rotar el planeta sobre su eje.
+const _CONT = { na: [[-168, 65], [-140, 70], [-95, 72], [-80, 64], [-62, 50], [-72, 42], [-80, 30], [-82, 25], [-97, 20], [-90, 16], [-83, 9], [-78, 8], [-105, 20], [-115, 30], [-124, 40], [-125, 49], [-135, 57], [-152, 60], [-165, 58]],
+  sa: [[-78, 8], [-72, 12], [-62, 11], [-52, 5], [-50, 0], [-35, -6], [-39, -15], [-41, -22], [-48, -26], [-53, -34], [-58, -38], [-65, -42], [-68, -50], [-70, -55], [-74, -50], [-73, -38], [-71, -25], [-70, -18], [-76, -14], [-81, -6], [-80, 0], [-77, 4]],
+  af: [[-17, 21], [-13, 28], [-6, 35], [10, 37], [20, 32], [32, 31], [35, 24], [43, 12], [51, 11], [42, 0], [40, -12], [35, -24], [32, -28], [20, -35], [15, -28], [12, -18], [13, -6], [9, 4], [-3, 5], [-8, 5], [-15, 11], [-17, 15]],
+  eu: [[-10, 36], [-9, 43], [-2, 48], [0, 50], [8, 54], [5, 58], [10, 63], [22, 70], [40, 68], [60, 70], [80, 73], [100, 77], [120, 73], [140, 72], [160, 70], [180, 68], [178, 62], [160, 60], [150, 52], [142, 46], [135, 42], [128, 38], [122, 31], [118, 24], [108, 20], [106, 10], [100, 8], [100, 14], [96, 17], [92, 22], [88, 22], [80, 15], [77, 8], [72, 20], [66, 25], [57, 25], [52, 28], [48, 30], [50, 24], [56, 22], [52, 13], [43, 13], [35, 28], [35, 36], [28, 37], [26, 40], [20, 40], [15, 38], [12, 44], [5, 43], [-2, 43]],
+  au: [[114, -22], [122, -18], [130, -12], [137, -12], [142, -11], [146, -19], [153, -26], [151, -34], [146, -39], [140, -38], [135, -34], [128, -32], [115, -34]],
+  gr: [[-52, 60], [-42, 60], [-20, 70], [-18, 78], [-30, 83], [-60, 82], [-72, 77], [-55, 68]], mad: [[44, -13], [50, -15], [48, -25], [44, -24]], ind: [[96, 4], [106, -6], [115, -8], [120, -10], [124, -9], [118, -5], [110, -2], [104, 2]], jp: [[130, 31], [136, 34], [141, 41], [145, 44], [141, 38], [135, 33]] };
+function texPlaneta() { return canvasTex(2048, 1024, (c, w, h) => { const X = lo => (lo + 180) / 360 * w, Y = la => (90 - la) / 180 * h;
+  const gr = c.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#174a7c'); gr.addColorStop(.5, '#1f6fb0'); gr.addColorStop(1, '#174a7c'); c.fillStyle = gr; c.fillRect(0, 0, w, h);
+  c.globalAlpha = .12; for (let i = 0; i < 300; i++) { c.fillStyle = i % 2 ? '#5fb3e6' : '#0c3156'; c.beginPath(); c.arc((i * 137) % w, (i * 71) % h, 20 + (i % 5) * 8, 0, 7); c.fill(); } c.globalAlpha = 1;
+  Object.entries(_CONT).forEach(([k, pts]) => { const gg = c.createLinearGradient(0, Y(60), 0, Y(-40)); gg.addColorStop(0, '#5f8a3a'); gg.addColorStop(.35, '#3f7f3a'); gg.addColorStop(.55, '#b59a5a'); gg.addColorStop(.75, '#3f8a3a'); gg.addColorStop(1, '#6a8a4a');
+    c.fillStyle = k === 'gr' ? '#eef4f8' : gg; c.beginPath(); pts.forEach(([lo, la], i) => i ? c.lineTo(X(lo), Y(la)) : c.moveTo(X(lo), Y(la))); c.closePath(); c.fill(); c.strokeStyle = 'rgba(255,255,255,.18)'; c.lineWidth = 3; c.stroke(); });
+  c.fillStyle = '#f2f7fb'; c.fillRect(0, Y(-68), w, h - Y(-68)); c.fillRect(0, 0, w, Y(80)); }); }
+function texNubes() { return canvasTex(1024, 512, (c, w, h) => { c.clearRect(0, 0, w, h); let s = 7; const r = () => (s = (s * 9301 + 49297) % 233280) / 233280; for (let i = 0; i < 140; i++) { const x = r() * w, y = h * (.15 + r() * .7), L = 20 + r() * 60; c.fillStyle = `rgba(255,255,255,${.08 + r() * .16})`; c.beginPath(); c.ellipse(x, y, L, 6 + r() * 10, 0, 0, 7); c.fill(); } }); }
+export function tierraModel(o = {}) { const g = new THREE.Group(); const u = g.userData; const R = o.r || 1;
+  const inc = new THREE.Group(); inc.rotation.z = -(o.inclina ?? 23.5 * Math.PI / 180); g.add(inc); u.inc = inc; const spin = new THREE.Group(); inc.add(spin); u.spin = spin;
+  const mat = new THREE.MeshStandardMaterial({ map: texPlaneta(), roughness: .75, metalness: 0, emissive: col('#0a1a30'), emissiveIntensity: .25 }); const esf = mesh(new THREE.SphereGeometry(R, 64, 40), mat); spin.add(esf);
+  if (o.nubes !== false) { const nb = mesh(new THREE.SphereGeometry(R * 1.015, 48, 32), new THREE.MeshStandardMaterial({ map: texNubes(), transparent: true, depthWrite: false, roughness: 1 })); spin.add(nb); u.nubes = nb; }
+  const at = glow('#6cc4ff', R * 3.0, .35); g.add(at); u.at = at;
+  if (o.eje !== false) { const ej = mesh(new THREE.CylinderGeometry(R * .025, R * .025, R * 3.1, 10), new THREE.MeshBasicMaterial({ color: col('#ffd166') })); inc.add(ej); u.eje = ej; const pn = glow('#ffd166', R * .5, .8); pn.position.y = R * 1.55; inc.add(pn); }
+  if (o.pin !== false) { const la = 4 * Math.PI / 180, lo = -74 * Math.PI / 180; const pp = new THREE.Vector3(Math.cos(la) * Math.cos(-lo), Math.sin(la), Math.cos(la) * Math.sin(-lo)).multiplyScalar(R * 1.02); const pin = glow('#ff3b3b', R * .35, .95); pin.position.copy(pp); spin.add(pin); u.pin = pin; }
+  u.gira = (t, v = .5) => { spin.rotation.y = t * v + (o.fase ?? 1.2); if (u.nubes) u.nubes.rotation.y = t * .05; if (u.pin) u.pin.material.opacity = .6 + .35 * Math.sin(t * 6); };
+  return g; }
+function texSol() { return canvasTex(512, 256, (c, w, h) => { c.fillStyle = '#ffb300'; c.fillRect(0, 0, w, h); let s = 3; const r = () => (s = (s * 9301 + 49297) % 233280) / 233280; for (let i = 0; i < 900; i++) { c.fillStyle = ['rgba(255,240,160,.5)', 'rgba(255,120,0,.45)', 'rgba(255,200,60,.5)'][i % 3]; c.beginPath(); c.arc(r() * w, r() * h, 2 + r() * 9, 0, 7); c.fill(); } }); }
+export function solModel(o = {}) { const g = new THREE.Group(); const R = o.r || 1; const esf = mesh(new THREE.SphereGeometry(R, 48, 32), new THREE.MeshBasicMaterial({ map: texSol(), toneMapped: false })); g.add(esf);
+  const g1 = glow('#ffcc33', R * 4.2, .8), g2 = glow('#ff7a00', R * 7, .35); g.add(g1); g.add(g2); const luz = new THREE.PointLight(col('#fff1d0'), o.luz ?? 90, 40, 1.2); g.add(luz); g.userData.luz = luz;
+  g.userData.tick = t => { esf.rotation.y = t * .15; g1.material.opacity = .7 + .1 * Math.sin(t * 3); g2.scale.setScalar(R * (7 + .4 * Math.sin(t * 1.7))); }; return g; }
+function _estrellas(n = 500, R = 30) { const geo = new THREE.BufferGeometry(); const a = new Float32Array(n * 3); let s = 5; const r = () => (s = (s * 9301 + 49297) % 233280) / 233280; for (let i = 0; i < n; i++) { a[i * 3] = (r() - .5) * R * 1.6; a[i * 3 + 1] = (r() - .35) * R; a[i * 3 + 2] = -R * (.3 + r() * .4); } geo.setAttribute('position', new THREE.BufferAttribute(a, 3)); return new THREE.Points(geo, new THREE.PointsMaterial({ color: col('#ffffff'), size: .07, transparent: true, opacity: .85 })); }
+// orbitaSol — {modo:'acerca' (la Tierra viaja de JULIO a ENERO y se acerca al sol) | 'fija' (queda en ENERO) | 'rapida' (da la vuelta con estela: más rápido cerca del sol), viaje (s), etiquetas:true, et1 ('ENERO · 147 M km'), et2 ('JULIO · 152 M km')}
+// elipse EXAGERADA a propósito (la real casi es un círculo) con el sol en un foco, línea punteada que brilla, la Tierra con su eje inclinado y letreros en el punto más cerca y más lejos.
+OBJETOS.orbitaSol = p => { const w = new THREE.Group(); const u = w.userData; w.add(_estrellas()); const orb = new THREE.Group(); orb.rotation.x = .95; orb.position.x = -(p.centra ?? 1.45); w.add(orb);
+  const A = 2.45, B = 1.95, Cf = Math.sqrt(A * A - B * B); const sol = solModel({ r: .55, luz: 70 }); orb.add(sol); sol.rotation.x = -.95;
+  const pos = th => new THREE.Vector3(Cf + A * Math.cos(th), 0, B * Math.sin(th)); // foco en el origen: perihelio en th=π (x = Cf - A)
+  const pts = []; for (let i = 0; i <= 160; i++) pts.push(pos(i / 160 * Math.PI * 2)); const dots = []; for (let i = 0; i < 80; i++) { const d_ = mesh(new THREE.SphereGeometry(.028, 8, 6), new THREE.MeshBasicMaterial({ color: col('#ffffff'), transparent: true, opacity: .55 })); d_.position.copy(pos(i / 80 * Math.PI * 2)); orb.add(d_); dots.push(d_); }
+  const tie = tierraModel({ r: .36, pin: false }); orb.add(tie); tie.rotation.x = -.95; const estela = []; for (let i = 0; i < 14; i++) { const e_ = glow('#6cc4ff', .35 - i * .018, .5 - i * .03); orb.add(e_); estela.push(e_); }
+  const mk = (txt, fondo) => { const m = textoPlano(txt, { alto: .26, fondo, color: '#101410' }); w.add(m); return m; }; const e1 = p.etiquetas === false ? null : mk(p.et1 || 'ENERO · 147 M km', '#ffd166'), e2 = p.etiquetas === false ? null : mk(p.et2 || 'JULIO · 152 M km', '#9ad1ff');
+  const ang = t => { const m_ = p.modo || 'acerca'; const V = p.viaje ?? 3; if (m_ === 'fija') return Math.PI; if (m_ === 'rapida') { let th = 0; const n = Math.floor(t * 60); for (let i = 0; i < n; i++) { const r_ = pos(th).length(); th += (1 / 60) * 1.7 / (r_ * r_) ; } return th; } const k = ease(clamp(t / V)); return lerp(0, Math.PI, k); };
+  const tmp = new THREE.Vector3();
+  u.tick = t => { _ocultaPiso(w); sol.userData.tick(t); const th = ang(t); tie.position.copy(pos(th)); tie.userData.gira(t, 1.2); estela.forEach((e_, i) => { e_.position.copy(pos(th - (i + 1) * .06 * (1.2 / Math.max(.6, pos(th).length())))); e_.visible = (p.modo === 'rapida') || (p.modo !== 'fija' && t > .2); });
+    dots.forEach((d_, i) => d_.material.opacity = .3 + .4 * Math.max(0, Math.sin(t * 3 - i * .3)));
+    w.updateMatrixWorld(); const vis = k => Math.min(1, Math.max(0, k)); if (e1) { tmp.copy(pos(Math.PI)).add(new THREE.Vector3(.05, 0, 0)); orb.localToWorld(tmp); w.worldToLocal(tmp); e1.position.set(tmp.x + .85, tmp.y + .72, tmp.z + .5); e1.material.opacity = vis((t - (p.modo === 'acerca' ? (p.viaje ?? 3) * .8 : .3)) * 3); }
+    if (e2) { tmp.copy(pos(0)); orb.localToWorld(tmp); w.worldToLocal(tmp); e2.position.set(tmp.x - .95, tmp.y + .62, tmp.z + .5); e2.material.opacity = vis((t - .3) * 3); } };
+  return w; };
+// tierraEstaciones — {modo:'eje' (Tierra grande con el eje de 23,5° y un arco que marca el ángulo) | 'enero' (el sol a la derecha: el NORTE apunta lejos = INVIERNO, el SUR hacia el sol = VERANO)}
+OBJETOS.tierraEstaciones = p => { const w = new THREE.Group(); w.add(_estrellas(400)); const R = p.radio || 1.15; const tie = tierraModel({ r: R }); w.add(tie); const modo = p.modo || 'eje';
+  const at = []; let sol = null; if (modo === 'enero') { sol = solModel({ r: .7, luz: 0 }); sol.position.set(-2.55, 1.9, -1.2); w.add(sol); tie.userData.inc.rotation.z = (23.5 * Math.PI / 180); const dl = new THREE.DirectionalLight(col('#fff1d0'), 3.2); dl.position.set(-6, 0, 1); w.add(dl); w.add(dl.target);
+    for (let i = 0; i < 7; i++) { const ry = mesh(new THREE.CylinderGeometry(.018, .018, 2.2, 6), new THREE.MeshBasicMaterial({ color: col('#ffd166'), transparent: true, opacity: .6 })); ry.rotation.z = Math.PI / 2; ry.position.set(-2.1, -1 + i * .33, .3); w.add(ry); at.push(ry); } }
+  else { const dl = new THREE.DirectionalLight(col('#fff1d0'), 2.6); dl.position.set(-4, 2, 4); w.add(dl); const vert = mesh(new THREE.CylinderGeometry(.012, .012, R * 3, 6), new THREE.MeshBasicMaterial({ color: col('#ffffff'), transparent: true, opacity: .45 })); w.add(vert);
+    const arcP = []; const a0 = Math.PI / 2, a1 = Math.PI / 2 + 23.5 * Math.PI / 180; for (let i = 0; i <= 20; i++) { const a = lerp(a0, a1, i / 20); arcP.push(new THREE.Vector3(Math.cos(a) * R * 1.35, Math.sin(a) * R * 1.35, 0)); } const arc = mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(arcP), 20, .025, 6), new THREE.MeshBasicMaterial({ color: col('#ffd166') })); w.add(arc); at.push(arc); }
+  const lab = []; const mk = (txt, fondo, x, y) => { const m = textoPlano(txt, { alto: .3, fondo, color: '#101410' }); m.position.set(x, y, 1.3); w.add(m); lab.push(m); return m; };
+  if (modo === 'enero') { mk(p.et1 || 'NORTE: INVIERNO', '#9ad1ff', .35, R + .55); mk(p.et2 || 'SUR: VERANO', '#ffd166', .35, -R - .5); } else mk(p.et1 || '23,5°', '#ffd166', -.55, R * 1.75);
+  w.userData.tick = t => { _ocultaPiso(w); tie.userData.gira(t, .6); if (sol) sol.userData.tick(t); at.forEach((a, i) => { if (a.material) a.material.opacity = .35 + .4 * Math.max(0, Math.sin(t * 4 - i * .6)); }); lab.forEach((m, i) => { m.material.opacity = clamp((t - .5 - i * .5) * 3); }); };
+  return w; };
+OBJETOS.tierra = p => { const w = new THREE.Group(); const tie = tierraModel({ r: p.radio || 1.1, pin: p.pin }); tie.position.y = p.alzar || 0; w.add(tie); w.userData.tick = t => tie.userData.gira(t, .6); return w; };
+OBJETOS.solTierra = p => { const w = new THREE.Group(); const s = solModel({ r: .7, luz: 40 }); s.position.set(-.9, .55, -.6); w.add(s); const tie = tierraModel({ r: .5, pin: false }); tie.position.set(.75, -.35, .4); w.add(tie); w.userData.tick = t => { s.userData.tick(t); tie.userData.gira(t, .8); }; return w; };
+Object.assign(API, { racha: true, llamaRacha, tierraModel, solModel, texPlaneta }); // (2027-01-01)
