@@ -1,0 +1,604 @@
+{
+ "formato": "v2",
+ "tipo": "tip",
+ "paleta": "bosque",
+ "pasos": 0,
+ "marca": false,
+ "resaltar": [
+  "cinco",
+  "horas",
+  "alas",
+  "caliente",
+  "uno",
+  "tres",
+  "escudo",
+  "plumas",
+  "huevo"
+ ],
+ "scenes": [
+  {
+   "id": "c1",
+   "plantilla": "dato",
+   "text": "Este pájaro voló cinco horas seguidas, más de ciento sesenta kilómetros, sin mover las alas ni una vez.",
+   "p": {
+    "objeto": "condorVuela",
+    "giro": 0,
+    "escala": 1.0,
+    "y": 1.5,
+    "etiqueta": "⏱️ 5 horas sin aletear"
+   }
+  },
+  {
+   "id": "c2",
+   "plantilla": "quiz",
+   "text": "Pregunta rápida: ¿cómo se mantiene allá arriba? ¿Con viento del mar, con aire caliente, o aleteando?",
+   "p": {
+    "pregunta": "¿Cómo se queda<br>en el <b>aire</b>?",
+    "opciones": [
+     "Viento del mar",
+     "Aire caliente",
+     "Aleteando"
+    ],
+    "correcta": 1,
+    "heroe": "condorSolo",
+    "alzar": 1.0,
+    "escalaCondor": 1.5
+   }
+  },
+  {
+   "id": "c3",
+   "plantilla": "dato",
+   "text": "Busca columnas de aire caliente que suben, y da vueltas subiendo sin gastar casi nada de fuerza.",
+   "p": {
+    "objeto": "condorTermica",
+    "giro": 0,
+    "escala": 1.0,
+    "y": 1.5,
+    "etiqueta": "🔥 Aire caliente que sube"
+   }
+  },
+  {
+   "id": "c4",
+   "plantilla": "contador",
+   "text": "Solo aletea el uno por ciento del tiempo que vuela, y casi siempre es para despegar.",
+   "p": {
+    "desde": 0,
+    "hasta": 1,
+    "sufijo": "%",
+    "palabra": "ALETEA"
+   }
+  },
+  {
+   "id": "c5",
+   "plantilla": "dato",
+   "text": "Es el cóndor de los Andes: con sus alas abiertas mide más de tres metros, y puede pesar quince kilos.",
+   "p": {
+    "objeto": "condorAlas",
+    "giro": 0,
+    "escala": 1.0,
+    "y": 1.5,
+    "abre": 0.6,
+    "texto": "3,2 METROS"
+   }
+  },
+  {
+   "id": "c6",
+   "plantilla": "persona",
+   "text": "Y es el ave que aparece en el escudo de Colombia, y también en los de Bolivia, Chile y Ecuador.",
+   "p": {
+    "escenario": "cocina",
+    "accion": "sorpresa",
+    "persona": {
+     "tono": 4,
+     "peinado": "rizos",
+     "gafas": true,
+     "ropa": "#2d6a4f",
+     "pelo": "#140d08"
+    },
+    "objeto": "condorSolo",
+    "objetoPos": [
+     1.2,
+     1.0,
+     1.3
+    ],
+    "objetoEscala": 0.6,
+    "roca": false,
+    "sticker": "¡ESTÁ EN EL ESCUDO! 🇨🇴",
+    "stickerY": 1650,
+    "stickerT": 1.4
+   }
+  },
+  {
+   "id": "c7",
+   "plantilla": "dato",
+   "text": "Su cabeza no tiene plumas: así no se le ensucia cuando mete la cabeza para comer.",
+   "p": {
+    "objeto": "condorCabeza",
+    "giro": 0,
+    "escala": 1.0,
+    "y": 1.5,
+    "etiqueta": "Sin plumas 🪶"
+   }
+  },
+  {
+   "id": "c8",
+   "plantilla": "dato",
+   "text": "Y una pareja pone un solo huevo cada dos años. Por eso cuesta tanto que haya más cóndores.",
+   "p": {
+    "objeto": "condorNido",
+    "giro": 0,
+    "escala": 1.0,
+    "y": 1.5,
+    "etiqueta": "🥚 1 huevo cada 2 años"
+   }
+  },
+  {
+   "id": "c9",
+   "plantilla": "comentario",
+   "text": "¿Sabías que podía volar cinco horas sin aletear? Déjame un no sabía aquí abajo.",
+   "p": {
+    "heroe": "condorSolo",
+    "alzar": 0.4,
+    "palabra": "NO SABÍA",
+    "encima": "¿LO SABÍAS?",
+    "escalaCondor": 1.5
+   }
+  }
+ ],
+ "durations": [
+  5.113,
+  4.639,
+  4.155,
+  3.716,
+  4.836,
+  4.08,
+  3.35,
+  3.599,
+  3.8
+ ],
+ "words": [
+  null,
+  [
+   {
+    "s": 0.0,
+    "e": 0.5
+   },
+   {
+    "s": 0.5,
+    "e": 0.82
+   },
+   {
+    "s": 1.12,
+    "e": 1.26
+   },
+   {
+    "s": 1.26,
+    "e": 1.4
+   },
+   {
+    "s": 1.4,
+    "e": 1.68
+   },
+   {
+    "s": 1.68,
+    "e": 1.8
+   },
+   {
+    "s": 1.8,
+    "e": 2.06
+   },
+   {
+    "s": 2.3,
+    "e": 2.44
+   },
+   {
+    "s": 2.44,
+    "e": 2.7
+   },
+   {
+    "s": 2.7,
+    "e": 2.82
+   },
+   {
+    "s": 2.82,
+    "e": 2.98
+   },
+   {
+    "s": 3.26,
+    "e": 3.32
+   },
+   {
+    "s": 3.32,
+    "e": 3.44
+   },
+   {
+    "s": 3.44,
+    "e": 3.86
+   },
+   {
+    "s": 3.86,
+    "e": 4.1
+   },
+   {
+    "s": 4.1,
+    "e": 4.46
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.34
+   },
+   {
+    "s": 0.34,
+    "e": 0.8
+   },
+   {
+    "s": 0.8,
+    "e": 0.88
+   },
+   {
+    "s": 0.88,
+    "e": 1.0
+   },
+   {
+    "s": 1.0,
+    "e": 1.34
+   },
+   {
+    "s": 1.34,
+    "e": 1.46
+   },
+   {
+    "s": 1.46,
+    "e": 1.82
+   },
+   {
+    "s": 1.82,
+    "e": 2.04
+   },
+   {
+    "s": 2.04,
+    "e": 2.14
+   },
+   {
+    "s": 2.14,
+    "e": 2.34
+   },
+   {
+    "s": 2.34,
+    "e": 2.76
+   },
+   {
+    "s": 2.76,
+    "e": 2.92
+   },
+   {
+    "s": 2.92,
+    "e": 3.26
+   },
+   {
+    "s": 3.26,
+    "e": 3.38
+   },
+   {
+    "s": 3.38,
+    "e": 3.6
+   },
+   {
+    "s": 3.6,
+    "e": 3.76
+   },
+   {
+    "s": 3.76,
+    "e": 3.88
+   }
+  ],
+  null,
+  [
+   {
+    "s": 0.0,
+    "e": 0.24
+   },
+   {
+    "s": 0.24,
+    "e": 0.32
+   },
+   {
+    "s": 0.32,
+    "e": 0.6
+   },
+   {
+    "s": 0.6,
+    "e": 0.68
+   },
+   {
+    "s": 0.68,
+    "e": 0.76
+   },
+   {
+    "s": 0.76,
+    "e": 1.14
+   },
+   {
+    "s": 1.28,
+    "e": 1.4
+   },
+   {
+    "s": 1.4,
+    "e": 1.5
+   },
+   {
+    "s": 1.5,
+    "e": 1.78
+   },
+   {
+    "s": 1.78,
+    "e": 2.16
+   },
+   {
+    "s": 2.16,
+    "e": 2.38
+   },
+   {
+    "s": 2.38,
+    "e": 2.52
+   },
+   {
+    "s": 2.52,
+    "e": 2.66
+   },
+   {
+    "s": 2.66,
+    "e": 2.8
+   },
+   {
+    "s": 2.8,
+    "e": 3.08
+   },
+   {
+    "s": 3.08,
+    "e": 3.48
+   },
+   {
+    "s": 3.48,
+    "e": 3.62
+   },
+   {
+    "s": 3.62,
+    "e": 3.92
+   },
+   {
+    "s": 3.92,
+    "e": 4.3
+   },
+   {
+    "s": 4.3,
+    "e": 4.56
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "s": 0.2,
+    "e": 0.3
+   },
+   {
+    "s": 0.3,
+    "e": 0.4
+   },
+   {
+    "s": 0.4,
+    "e": 0.52
+   },
+   {
+    "s": 0.52,
+    "e": 0.64
+   },
+   {
+    "s": 0.64,
+    "e": 0.94
+   },
+   {
+    "s": 0.94,
+    "e": 1.18
+   },
+   {
+    "s": 1.18,
+    "e": 1.26
+   },
+   {
+    "s": 1.26,
+    "e": 1.52
+   },
+   {
+    "s": 1.52,
+    "e": 1.6
+   },
+   {
+    "s": 1.6,
+    "e": 1.92
+   },
+   {
+    "s": 1.92,
+    "e": 2.26
+   },
+   {
+    "s": 2.26,
+    "e": 2.46
+   },
+   {
+    "s": 2.46,
+    "e": 2.64
+   },
+   {
+    "s": 2.64,
+    "e": 2.68
+   },
+   {
+    "s": 2.68,
+    "e": 2.76
+   },
+   {
+    "s": 2.76,
+    "e": 3.12
+   },
+   {
+    "s": 3.24,
+    "e": 3.4
+   },
+   {
+    "s": 3.4,
+    "e": 3.64
+   },
+   {
+    "s": 3.64,
+    "e": 3.8
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.18
+   },
+   {
+    "s": 0.18,
+    "e": 0.36
+   },
+   {
+    "s": 0.36,
+    "e": 0.56
+   },
+   {
+    "s": 0.56,
+    "e": 0.7
+   },
+   {
+    "s": 0.7,
+    "e": 1.08
+   },
+   {
+    "s": 1.34,
+    "e": 1.54
+   },
+   {
+    "s": 1.54,
+    "e": 1.66
+   },
+   {
+    "s": 1.66,
+    "e": 1.74
+   },
+   {
+    "s": 1.74,
+    "e": 1.82
+   },
+   {
+    "s": 1.82,
+    "e": 2.1
+   },
+   {
+    "s": 2.1,
+    "e": 2.26
+   },
+   {
+    "s": 2.26,
+    "e": 2.44
+   },
+   {
+    "s": 2.44,
+    "e": 2.58
+   },
+   {
+    "s": 2.58,
+    "e": 2.82
+   },
+   {
+    "s": 2.82,
+    "e": 3.0
+   },
+   {
+    "s": 3.0,
+    "e": 3.18
+   }
+  ],
+  [
+   {
+    "s": 0.0,
+    "e": 0.18
+   },
+   {
+    "s": 0.18,
+    "e": 0.28
+   },
+   {
+    "s": 0.28,
+    "e": 0.58
+   },
+   {
+    "s": 0.58,
+    "e": 0.76
+   },
+   {
+    "s": 0.76,
+    "e": 0.86
+   },
+   {
+    "s": 0.86,
+    "e": 1.04
+   },
+   {
+    "s": 1.04,
+    "e": 1.28
+   },
+   {
+    "s": 1.28,
+    "e": 1.4
+   },
+   {
+    "s": 1.4,
+    "e": 1.58
+   },
+   {
+    "s": 1.58,
+    "e": 1.8
+   },
+   {
+    "s": 2.0,
+    "e": 2.08
+   },
+   {
+    "s": 2.08,
+    "e": 2.22
+   },
+   {
+    "s": 2.22,
+    "e": 2.5
+   },
+   {
+    "s": 2.5,
+    "e": 2.7
+   },
+   {
+    "s": 2.7,
+    "e": 2.86
+   },
+   {
+    "s": 2.86,
+    "e": 2.98
+   },
+   {
+    "s": 2.98,
+    "e": 3.14
+   },
+   {
+    "s": 3.14,
+    "e": 3.46
+   }
+  ],
+  null
+ ]
+}
